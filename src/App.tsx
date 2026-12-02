@@ -436,7 +436,7 @@ export default function App() {
 
             {/* Global Year Selector */}
             {yearly.length > 0 && (
-              <div className="shrink-0">
+              <div className="shrink-0 max-sm:w-full">
                 <label
                   htmlFor="global-year-select"
                   className="block font-mono-ed text-[10px] font-medium uppercase tracking-[0.14em] text-ed-ink-3 mb-1.5"
@@ -447,7 +447,7 @@ export default function App() {
                   id="global-year-select"
                   value={selectedYear}
                   onChange={(e) => setSelectedYear(Number(e.target.value))}
-                  className="h-11 border border-ed-ink bg-white px-4 font-mono-ed text-xs font-medium text-ed-ink focus:outline-none focus:ring-2 focus:ring-ed-navy/20"
+                  className="h-11 max-sm:w-full border border-ed-ink bg-white px-4 font-mono-ed text-xs font-medium text-ed-ink focus:outline-none focus:ring-2 focus:ring-ed-navy/20"
                 >
                   <option value={0}>All Years (2012–2025)</option>
                   {[...yearly].reverse().map((y) => (
@@ -462,7 +462,7 @@ export default function App() {
 
           {/* Headline Stats */}
           {!loading && !error && (
-            <dl className="mt-8 grid grid-cols-4 border-y border-ed-ink bg-white divide-x divide-ed-rule max-lg:grid-cols-2 max-lg:divide-y max-sm:grid-cols-1">
+            <dl className="mt-8 grid grid-cols-4 border-y border-ed-ink bg-white divide-x divide-ed-rule max-lg:grid-cols-2 max-lg:divide-y max-sm:grid-cols-1 max-sm:divide-x-0">
               <div className="p-5">
                 <dt className="font-mono-ed text-[11px] font-medium uppercase tracking-[0.14em] text-ed-ink-3">
                   Import Transactions
@@ -567,7 +567,7 @@ export default function App() {
               <div
                 role="tablist"
                 aria-label="Customs data views"
-                className="flex flex-wrap border-b border-ed-ink"
+                className="flex flex-wrap border-b border-ed-ink max-sm:grid max-sm:grid-cols-2 max-sm:gap-1.5 max-sm:border-b-0"
               >
                 {(
                   [
@@ -577,17 +577,19 @@ export default function App() {
                     ['countries', 'Origin Countries & Ports'],
                     ['notes', 'Data Notes & Outliers'],
                   ] as [TabId, string][]
-                ).map(([id, label]) => (
+                ).map(([id, label], idx, arr) => (
                   <button
                     key={id}
                     type="button"
                     role="tab"
                     aria-selected={activeTab === id}
                     onClick={() => setActiveTab(id)}
-                    className={`cursor-pointer px-5 py-3 font-serif-ed text-sm font-semibold transition-colors border-t border-x -mb-px ${
+                    className={`cursor-pointer px-5 py-3 max-sm:px-3 max-sm:py-2.5 max-sm:text-xs font-serif-ed text-sm font-semibold transition-colors border-t border-x sm:-mb-px max-sm:border ${
+                      idx === arr.length - 1 ? 'max-sm:col-span-2' : ''
+                    } ${
                       activeTab === id
                         ? 'border-ed-ink bg-ed-navy text-white'
-                        : 'border-transparent bg-transparent text-ed-ink-2 hover:bg-ed-navy-tint hover:text-ed-navy'
+                        : 'border-transparent max-sm:border-ed-rule bg-transparent text-ed-ink-2 hover:bg-ed-navy-tint hover:text-ed-navy'
                     }`}
                   >
                     {label}
@@ -844,11 +846,11 @@ export default function App() {
                       />
                     </div>
 
-                    <div className="inline-flex border border-ed-ink shrink-0">
+                    <div className="inline-flex border border-ed-ink shrink-0 max-sm:w-full">
                       <button
                         type="button"
                         onClick={() => setCommoditySort('value')}
-                        className={`cursor-pointer h-11 px-3.5 font-mono-ed text-[11px] uppercase tracking-[0.08em] transition-colors ${
+                        className={`cursor-pointer h-11 px-3.5 max-sm:flex-1 max-sm:px-2 font-mono-ed text-[11px] uppercase tracking-[0.08em] transition-colors ${
                           commoditySort === 'value'
                             ? 'bg-ed-navy text-white'
                             : 'bg-white text-ed-ink-2 hover:bg-ed-navy-tint'
@@ -859,7 +861,7 @@ export default function App() {
                       <button
                         type="button"
                         onClick={() => setCommoditySort('spread')}
-                        className={`cursor-pointer h-11 px-3.5 font-mono-ed text-[11px] uppercase tracking-[0.08em] border-l border-ed-ink transition-colors ${
+                        className={`cursor-pointer h-11 px-3.5 max-sm:flex-1 max-sm:px-2 font-mono-ed text-[11px] uppercase tracking-[0.08em] border-l border-ed-ink transition-colors ${
                           commoditySort === 'spread'
                             ? 'bg-ed-navy text-white'
                             : 'bg-white text-ed-ink-2 hover:bg-ed-navy-tint'
@@ -870,7 +872,7 @@ export default function App() {
                       <button
                         type="button"
                         onClick={() => setCommoditySort('low_tax')}
-                        className={`cursor-pointer h-11 px-3.5 font-mono-ed text-[11px] uppercase tracking-[0.08em] border-l border-ed-ink transition-colors ${
+                        className={`cursor-pointer h-11 px-3.5 max-sm:flex-1 max-sm:px-2 font-mono-ed text-[11px] uppercase tracking-[0.08em] border-l border-ed-ink transition-colors ${
                           commoditySort === 'low_tax'
                             ? 'bg-ed-navy text-white'
                             : 'bg-white text-ed-ink-2 hover:bg-ed-navy-tint'
@@ -1282,7 +1284,7 @@ export default function App() {
           <aside
             aria-label="HS Code Detail"
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-lg bg-white border-l-2 border-ed-ink h-full overflow-y-auto p-6 flex flex-col gap-6"
+            className="w-full max-w-lg bg-white border-l-2 border-ed-ink h-full overflow-y-auto p-6 max-sm:p-4 flex flex-col gap-6"
           >
             <div className="flex items-start justify-between gap-4 border-b border-ed-ink pb-4">
               <div>

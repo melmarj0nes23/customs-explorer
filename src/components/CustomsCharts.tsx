@@ -165,10 +165,10 @@ export function YearlyTrendChart({ data }: YearlyTrendChartProps) {
         )}
       </div>
 
-      <div className="mt-2 overflow-x-auto">
+      <div className="mt-2">
         <svg
           viewBox={`0 0 ${width} ${height}`}
-          className="w-full min-w-[600px] h-auto select-none"
+          className="w-full h-auto select-none"
           role="img"
           aria-label="Annual Philippine Customs import trends from 2012 to 2025"
         >
@@ -539,9 +539,12 @@ export function RankedShareChart({
           return (
             <div
               key={item.label}
-              className="py-2.5 grid grid-cols-[minmax(95px,150px)_1fr_84px_48px] items-center gap-3 text-xs"
+              className="py-2.5 grid grid-cols-[minmax(95px,150px)_1fr_84px_48px] items-center gap-3 text-xs max-sm:grid-cols-[1fr_auto_auto] max-sm:gap-2"
             >
-              <span className="font-mono-ed font-medium text-ed-ink truncate" title={item.label}>
+              <span
+                className="font-mono-ed font-medium text-ed-ink truncate max-sm:col-span-3"
+                title={item.label}
+              >
                 {item.label}
               </span>
               <div className="h-2 bg-ed-paper-3 overflow-hidden">
@@ -729,10 +732,10 @@ export function MultiLineTrendChart({
         )}
       </div>
 
-      <div className="mt-2 overflow-x-auto">
+      <div className="mt-2">
         <svg
           viewBox={`0 0 ${width} ${height}`}
-          className="w-full min-w-[600px] h-auto select-none"
+          className="w-full h-auto select-none"
           role="img"
           aria-label={title}
         >
