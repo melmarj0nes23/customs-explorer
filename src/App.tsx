@@ -9,10 +9,13 @@ import {
 import {
   CommoditySparkline,
   CountriesAndPortsCharts,
+  MiniRowSparkline,
+  MultiLineTrendChart,
   PriceDispersionChart,
   QuarterlySeasonalityChart,
   RankedShareChart,
   YearlyTrendChart,
+  type LineSeries,
 } from './components/CustomsCharts';
 import type {
   CommoditySummary,
@@ -285,6 +288,68 @@ export default function App() {
       zeroFineYears,
     };
   }, [commodities, activePorts, activeHeadline.dutiablePhp, yearly]);
+
+  const allYearsList = useMemo(() => yearly.map((y) => y.year), [yearly]);
+
+  const chapterLineSeries: LineSeries[] = useMemo(() => {
+    const top5 = chapters.filter((c) => c.year === 0).slice(0, 5);
+    return top5.map((ch) => {
+      const valuesByYear: Record<number, number> = {};
+      chapters
+        .filter((r) => r.hs_chapter === ch.hs_chapter && r.year > 0)
+        .forEach((r) => {
+          valuesByYear[r.year] = r.total_dutiable_php;
+        });
+      return {
+        id: ch.hs_chapter,
+        label: `Ch. ${ch.hs_chapter}: ${getHsChapterLabel(ch.hs_chapter)}`,
+        valuesByYear,
+      };
+    });
+  }, [chapters]);
+
+  const commodityLineSeries: LineSeries[] = useMemo(() => {
+    return filteredCommodities
+      .filter((c) => c.yearly_trend && c.yearly_trend.length > 0)
+      .slice(0, 5)
+      .map((c) => {
+        const valuesByYear: Record<number, number> = {};
+        (c.yearly_trend ?? []).forEach((pt) => {
+          valuesByYear[pt.year] = pt.total_dutiable_php;
+        });
+        return {
+          id: c.hs_code,
+          label: `${c.hs_code}: ${(c.sample_description ?? '').slice(0, 24)}`,
+          valuesByYear,
+        };
+      });
+  }, [filteredCommodities]);
+
+  const countryLineSeries: LineSeries[] = useMemo(() => {
+    const top5 = countries.filter((c) => (c.year ?? 0) === 0).slice(0, 5);
+    return top5.map((co) => {
+      const valuesByYear: Record<number, number> = {};
+      countries
+        .filter((r) => r.country_origin === co.country_origin && (r.year ?? 0) > 0)
+        .forEach((r) => {
+          if (r.year) valuesByYear[r.year] = r.total_dutiable_php;
+        });
+      return {
+        id: co.country_origin,
+        label: co.country_origin,
+        valuesByYear,
+      };
+    });
+  }, [countries]);
+
+  const finesLineSeries: LineSeries[] = useMemo(() => {
+    if (yearly.length === 0) return [];
+    const valuesByYear: Record<number, number> = {};
+    yearly.forEach((y) => {
+      valuesByYear[y.year] = y.total_fines_php;
+    });
+    return [{ id: 'fines', label: 'Recorded Fines & Penalties (PHP)', valuesByYear }];
+  }, [yearly]);
 
   return (
     <div className="min-h-svh flex flex-col bg-ed-paper font-sans-ed text-ed-ink antialiased">
@@ -618,6 +683,16 @@ export default function App() {
               {/* Tab 2: HS Chapters & Trade Agreements */}
               {activeTab === 'chapters' && (
                 <section aria-label="HS Chapters and Trade Agreements" className="space-y-10">
+                  {chapterLineSeries.length > 0 && (
+                    <MultiLineTrendChart
+                      eyebrow="Yearly Trajectory"
+                      title="Top 5 HS Chapters Over Time (2012–2025)"
+                      subtitle="Dutiable Value (PHP)"
+                      years={allYearsList}
+                      series={chapterLineSeries}
+                    />
+                  )}
+
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
                     <RankedShareChart
                       title={`Top 10 HS Chapters (${selectedYear > 0 ? `CY ${selectedYear}` : 'All Years'})`}
@@ -806,6 +881,16 @@ export default function App() {
                     </div>
                   </div>
 
+                  {commodityLineSeries.length > 0 && (
+                    <MultiLineTrendChart
+                      eyebrow="Yearly Trajectory"
+                      title="Top 5 Matching HS Codes Over Time (2012–2025)"
+                      subtitle="Updates with search & sort"
+                      years={allYearsList}
+                      series={commodityLineSeries}
+                    />
+                  )}
+
                   {filteredCommodities.length > 0 && (
                     <PriceDispersionChart
                       commodities={filteredCommodities}
@@ -831,6 +916,7 @@ export default function App() {
                           <tr>
                             <th className="px-4 py-3">HS Code</th>
                             <th className="px-4 py-3">Sample Description</th>
+                            <th className="px-4 py-3 text-center">2012–2025</th>
                             <th className="px-4 py-3 text-right">Shipments</th>
                             <th className="px-4 py-3 text-right">Dutiable Value</th>
                             <th className="px-4 py-3 text-right">P05 Unit</th>
@@ -853,6 +939,9 @@ export default function App() {
                                 title={c.sample_description ?? ''}
                               >
                                 {c.sample_description || '—'}
+                              </td>
+                              <td className="px-4 py-3 text-center">
+                                <MiniRowSparkline points={c.yearly_trend} />
                               </td>
                               <td className="px-4 py-3 text-right font-mono-ed text-xs tabular-nums text-ed-ink-2">
                                 {formatNumber(c.shipments)}
@@ -881,6 +970,15 @@ export default function App() {
               {/* Tab 4: Origin Countries & Ports */}
               {activeTab === 'countries' && (
                 <section aria-label="Origin Countries and Ports of Entry" className="space-y-10">
+                  {countryLineSeries.length > 0 && (
+                    <MultiLineTrendChart
+                      eyebrow="Yearly Trajectory"
+                      title="Top 5 Origin Countries Over Time (2012–2025)"
+                      subtitle="Dutiable Value (PHP)"
+                      years={allYearsList}
+                      series={countryLineSeries}
+                    />
+                  )}
                   <CountriesAndPortsCharts
                     countries={activeCountries}
                     ports={activePorts}
@@ -1008,6 +1106,17 @@ export default function App() {
                       more closely.
                     </p>
                   </div>
+
+                  {/* Annual Fines Trend */}
+                  {finesLineSeries.length > 0 && (
+                    <MultiLineTrendChart
+                      eyebrow="Reporting Pattern"
+                      title="Annual Recorded Fines & Penalties (2012–2025)"
+                      subtitle="Highlights 2014–2017 vs. ₱0 years"
+                      years={allYearsList}
+                      series={finesLineSeries}
+                    />
+                  )}
 
                   <div>
                     <div className="mb-5 flex flex-wrap items-baseline gap-x-4 gap-y-1">

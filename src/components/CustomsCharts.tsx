@@ -632,3 +632,220 @@ export function CommoditySparkline({ points }: { points: CommodityTrendPoint[] }
     </svg>
   );
 }
+
+const SERIES_COLORS = ['#0b4fd9', '#c8102e', '#08286e', '#4a6b5a', '#b8893a'];
+
+export interface LineSeries {
+  id: string;
+  label: string;
+  valuesByYear: Record<number, number>;
+}
+
+interface MultiLineTrendChartProps {
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  years: number[];
+  series: LineSeries[];
+  valueFormatter?: (val: number) => string;
+}
+
+export function MultiLineTrendChart({
+  eyebrow,
+  title,
+  subtitle,
+  years,
+  series,
+  valueFormatter = formatCompactPhp,
+}: MultiLineTrendChartProps) {
+  const [hoveredYearIdx, setHoveredYearIdx] = useState<number | null>(null);
+
+  if (years.length === 0 || series.length === 0) return null;
+
+  const width = 920;
+  const height = 270;
+  const pad = { top: 20, right: 24, bottom: 34, left: 70 };
+  const plotW = width - pad.left - pad.right;
+  const plotH = height - pad.top - pad.bottom;
+
+  const allValues = series.flatMap((s) => years.map((y) => s.valuesByYear[y] ?? 0));
+  const maxVal = Math.max(1, ...allValues);
+  const ticks = [0, 0.25, 0.5, 0.75, 1];
+
+  const xAt = (idx: number) =>
+    years.length === 1
+      ? pad.left + plotW / 2
+      : pad.left + (idx / (years.length - 1)) * plotW;
+  const yAt = (val: number) => pad.top + plotH * (1 - val / maxVal);
+
+  const hoveredYear = hoveredYearIdx !== null ? years[hoveredYearIdx] : null;
+
+  return (
+    <div className="border border-ed-ink bg-white p-6 max-md:p-4">
+      <div className="flex flex-wrap items-baseline justify-between gap-2 pb-3 border-b border-ed-rule">
+        <div>
+          <p className="font-mono-ed text-[11px] font-medium uppercase tracking-[0.14em] text-ed-navy">
+            {eyebrow}
+          </p>
+          <h3 className="mt-1 font-serif-ed text-lg font-semibold text-ed-ink">{title}</h3>
+        </div>
+        <span className="font-mono-ed text-[11px] uppercase tracking-[0.1em] text-ed-ink-3">
+          {subtitle}
+        </span>
+      </div>
+
+      {/* Legend */}
+      <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1.5 font-mono-ed text-[11px] text-ed-ink-2">
+        {series.map((s, idx) => (
+          <span key={s.id} className="inline-flex items-center gap-1.5">
+            <span
+              className="inline-block w-3 h-[3px]"
+              style={{ backgroundColor: SERIES_COLORS[idx % SERIES_COLORS.length] }}
+            />
+            <span className="truncate max-w-[220px]" title={s.label}>
+              {s.label}
+            </span>
+          </span>
+        ))}
+      </div>
+
+      {/* Hover Readout */}
+      <div className="mt-2 min-h-[26px] font-mono-ed text-[11px] text-ed-ink">
+        {hoveredYear !== null ? (
+          <div className="inline-flex flex-wrap items-center gap-x-4 gap-y-1 bg-ed-paper-2 border border-ed-rule px-2.5 py-1 tabular-nums">
+            <strong>CY {hoveredYear}</strong>
+            {series.map((s, idx) => (
+              <span key={s.id} className="inline-flex items-center gap-1">
+                <span
+                  className="inline-block w-2 h-2"
+                  style={{ backgroundColor: SERIES_COLORS[idx % SERIES_COLORS.length] }}
+                />
+                {s.label.split(':')[0].slice(0, 18)}: {valueFormatter(s.valuesByYear[hoveredYear] ?? 0)}
+              </span>
+            ))}
+          </div>
+        ) : (
+          <span className="text-ed-ink-3">Hover any year to compare values across series</span>
+        )}
+      </div>
+
+      <div className="mt-2 overflow-x-auto">
+        <svg
+          viewBox={`0 0 ${width} ${height}`}
+          className="w-full min-w-[600px] h-auto select-none"
+          role="img"
+          aria-label={title}
+        >
+          {ticks.map((t) => {
+            const yPos = pad.top + plotH * (1 - t);
+            return (
+              <g key={t}>
+                <line
+                  x1={pad.left}
+                  y1={yPos}
+                  x2={width - pad.right}
+                  y2={yPos}
+                  stroke={t === 0 ? '#0c1b33' : '#dbe3ef'}
+                  strokeWidth={t === 0 ? 1.5 : 1}
+                />
+                <text
+                  x={pad.left - 8}
+                  y={yPos + 4}
+                  textAnchor="end"
+                  className="fill-[#252629] font-mono-ed text-[10px]"
+                >
+                  {valueFormatter(maxVal * t)}
+                </text>
+              </g>
+            );
+          })}
+
+          {/* Hover vertical crosshair */}
+          {hoveredYearIdx !== null && (
+            <line
+              x1={xAt(hoveredYearIdx)}
+              y1={pad.top}
+              x2={xAt(hoveredYearIdx)}
+              y2={pad.top + plotH}
+              stroke="#9fb2cc"
+              strokeWidth={1}
+              strokeDasharray="3 3"
+            />
+          )}
+
+          {/* Lines */}
+          {series.map((s, sIdx) => {
+            const color = SERIES_COLORS[sIdx % SERIES_COLORS.length];
+            const pathD = years
+              .map((y, yIdx) => `${yIdx === 0 ? 'M' : 'L'} ${xAt(yIdx)} ${yAt(s.valuesByYear[y] ?? 0)}`)
+              .join(' ');
+            return (
+              <g key={s.id}>
+                <path d={pathD} fill="none" stroke={color} strokeWidth={2.2} />
+                {years.map((y, yIdx) => (
+                  <circle
+                    key={y}
+                    cx={xAt(yIdx)}
+                    cy={yAt(s.valuesByYear[y] ?? 0)}
+                    r={hoveredYearIdx === yIdx ? 4 : 2.5}
+                    fill={color}
+                  />
+                ))}
+              </g>
+            );
+          })}
+
+          {/* X-axis labels & invisible hover columns */}
+          {years.map((y, yIdx) => {
+            const colW = years.length > 1 ? plotW / (years.length - 1) : plotW;
+            return (
+              <g key={y}>
+                <text
+                  x={xAt(yIdx)}
+                  y={height - 10}
+                  textAnchor="middle"
+                  className="fill-[#0c1b33] font-mono-ed text-[10px] font-medium"
+                >
+                  {y}
+                </text>
+                <rect
+                  x={xAt(yIdx) - colW / 2}
+                  y={pad.top}
+                  width={colW}
+                  height={plotH}
+                  fill="transparent"
+                  className="cursor-pointer"
+                  onMouseEnter={() => setHoveredYearIdx(yIdx)}
+                  onMouseLeave={() => setHoveredYearIdx(null)}
+                />
+              </g>
+            );
+          })}
+        </svg>
+      </div>
+    </div>
+  );
+}
+
+export function MiniRowSparkline({ points }: { points?: CommodityTrendPoint[] }) {
+  if (!points || points.length < 2) {
+    return <span className="font-mono-ed text-[10px] text-ed-ink-4">—</span>;
+  }
+  const w = 84;
+  const h = 22;
+  const maxVal = Math.max(1, ...points.map((p) => p.total_dutiable_php));
+  const d = points
+    .map((p, idx) => {
+      const x = (idx / (points.length - 1)) * (w - 4) + 2;
+      const y = h - 2 - (p.total_dutiable_php / maxVal) * (h - 4);
+      return `${idx === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${y.toFixed(1)}`;
+    })
+    .join(' ');
+
+  return (
+    <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} className="inline-block align-middle">
+      <path d={d} fill="none" stroke="#0b4fd9" strokeWidth={1.6} />
+    </svg>
+  );
+}
+
