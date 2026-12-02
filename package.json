@@ -1,0 +1,26 @@
+{
+  "name": "open-customs-explorer",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Interactive explorer for BetterGov.ph Open Customs Data (65M+ Philippine BOC import transactions, 2012–2025)",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "lucide-react": "^0.469.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.0",
+    "@types/react": "^18.3.1",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "tailwindcss": "^4.0.0",
+    "typescript": "~5.6.2",
+    "vite": "^6.0.5"
+  }
+}

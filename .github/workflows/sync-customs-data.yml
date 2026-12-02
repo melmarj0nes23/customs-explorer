@@ -1,0 +1,51 @@
+name: Sync BetterGov Open Customs Data
+
+on:
+  schedule:
+    # Check weekly on Mondays at 03:00 UTC (11:00 AM PHT)
+    - cron: '0 3 * * 1'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Force re-aggregation even if Hugging Face SHA is unchanged'
+        required: false
+        default: 'false'
+
+permissions:
+  contents: write
+
+jobs:
+  sync-data:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install Python dependencies
+        run: pip install -r pipeline/requirements.txt
+
+      - name: Run DuckDB aggregation against Hugging Face Parquet
+        run: |
+          if [ "${{ github.event.inputs.force }}" = "true" ]; then
+            python pipeline/aggregate_customs.py --output-dir public/data --force
+          else
+            python pipeline/aggregate_customs.py --output-dir public/data
+          fi
+
+      - name: Commit and push if data changed
+        run: |
+          if [ -n "$(git status --porcelain public/data)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add public/data
+            git commit -m "chore(data): sync BetterGov Open Customs Data ($(date -u +%Y-%m-%d))"
+            git push
+          else
+            echo "Hugging Face dataset SHA unchanged. Skipping commit."
+          fi

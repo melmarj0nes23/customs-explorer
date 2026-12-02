@@ -1,0 +1,12 @@
+[
+  {
+    "year": 2012,
+    "shipments": 250000,
+    "total_dutiable_php": 440859212919.0,
+    "total_fob_usd": 9787314370.6,
+    "total_duties_taxes_php": 55351497274.0,
+    "total_fines_php": 0.0,
+    "unique_hs_codes": 8033,
+    "unique_countries": 139
+  }
+]

@@ -1,0 +1,1202 @@
+[
+  {
+    "hs_code": "27090010000",
+    "sample_description": "ESPO CRUDE OIL",
+    "shipments": 27,
+    "total_dutiable_php": 78618642307.0,
+    "total_duties_taxes_php": 9465921365.0,
+    "p05_unit_price": 0.8269,
+    "median_unit_price": 0.8686,
+    "p95_unit_price": 6.0907
+  },
+  {
+    "hs_code": "27101971200",
+    "sample_description": "168,194 BBLS AT 60 DEG F- DIESEL A",
+    "shipments": 30,
+    "total_dutiable_php": 15167403439.0,
+    "total_duties_taxes_php": 1828174499.0,
+    "p05_unit_price": 0.9331,
+    "median_unit_price": 1.0079,
+    "p95_unit_price": 2.2005
+  },
+  {
+    "hs_code": "88024010000",
+    "sample_description": "AIRCRAFT A320-200",
+    "shipments": 6,
+    "total_dutiable_php": 12228334985.0,
+    "total_duties_taxes_php": 0.0,
+    "p05_unit_price": 553.9098,
+    "median_unit_price": 2250313265.1948,
+    "p95_unit_price": 4663165952.0
+  },
+  {
+    "hs_code": "85171200000",
+    "sample_description": "MOBILE PHONE MT6252 64 MB",
+    "shipments": 795,
+    "total_dutiable_php": 6931685363.0,
+    "total_duties_taxes_php": 833540226.0,
+    "p05_unit_price": 84.6089,
+    "median_unit_price": 486.3685,
+    "p95_unit_price": 2182.8089
+  },
+  {
+    "hs_code": "72071100000",
+    "sample_description": "PRIME STEEL BILLETS",
+    "shipments": 49,
+    "total_dutiable_php": 6327489867.0,
+    "total_duties_taxes_php": 790033327.0,
+    "p05_unit_price": 0.5884,
+    "median_unit_price": 0.6243,
+    "p95_unit_price": 0.675
+  },
+  {
+    "hs_code": "30049099000",
+    "sample_description": "AMLODIPINE BESILATE, CEFALEXIN, AMPICILLIN,",
+    "shipments": 1629,
+    "total_dutiable_php": 5600127213.0,
+    "total_duties_taxes_php": 960676091.0,
+    "p05_unit_price": 4.6039,
+    "median_unit_price": 102.5744,
+    "p95_unit_price": 2113.4283
+  },
+  {
+    "hs_code": "85177099000",
+    "sample_description": "TELECOMMUNICATIONS EQUIPMENT",
+    "shipments": 804,
+    "total_dutiable_php": 4742037865.0,
+    "total_duties_taxes_php": 570633612.0,
+    "p05_unit_price": 12.432,
+    "median_unit_price": 213.223,
+    "p95_unit_price": 4193.8052
+  },
+  {
+    "hs_code": "27101913000",
+    "sample_description": "116,786.41 BBLS JET A-1",
+    "shipments": 11,
+    "total_dutiable_php": 4391792663.0,
+    "total_duties_taxes_php": 477607781.0,
+    "p05_unit_price": 0.9736,
+    "median_unit_price": 1.0064,
+    "p95_unit_price": 1.0677
+  },
+  {
+    "hs_code": "15119090000",
+    "sample_description": "REFINED BLEACHED DEODORIZED PALM OLEIN",
+    "shipments": 191,
+    "total_dutiable_php": 4342123859.0,
+    "total_duties_taxes_php": 523649437.0,
+    "p05_unit_price": 0.3741,
+    "median_unit_price": 1.1235,
+    "p95_unit_price": 1.605
+  },
+  {
+    "hs_code": "27011900000",
+    "sample_description": "7,562 MT INDONESIAN STEAMING COAL IN BULK",
+    "shipments": 37,
+    "total_dutiable_php": 3562135559.0,
+    "total_duties_taxes_php": 442873652.0,
+    "p05_unit_price": 0.0473,
+    "median_unit_price": 0.0862,
+    "p95_unit_price": 0.3616
+  },
+  {
+    "hs_code": "87033351200",
+    "sample_description": "PORSCHE 911 CARRERA S 3.8 CUP SPECIAL YEAR M",
+    "shipments": 111,
+    "total_dutiable_php": 3305807502.0,
+    "total_duties_taxes_php": 1055857038.0,
+    "p05_unit_price": 10.6781,
+    "median_unit_price": 15.785,
+    "p95_unit_price": 100.8599
+  },
+  {
+    "hs_code": "27101112200",
+    "sample_description": "140,396 BBLS AT 60 DEG F- BOB GASOLINE 90 RO",
+    "shipments": 5,
+    "total_dutiable_php": 3277330321.0,
+    "total_duties_taxes_php": 868920479.0,
+    "p05_unit_price": 1.0003,
+    "median_unit_price": 1.0657,
+    "p95_unit_price": 1.1331
+  },
+  {
+    "hs_code": "10019099000",
+    "sample_description": "AUSTRALIAN FEED WHEAT",
+    "shipments": 132,
+    "total_dutiable_php": 3024677813.0,
+    "total_duties_taxes_php": 591499.0,
+    "p05_unit_price": 0.198,
+    "median_unit_price": 0.2395,
+    "p95_unit_price": 0.2923
+  },
+  {
+    "hs_code": "27111900000",
+    "sample_description": "BMW PARTS AND ACCESSORIES(PROPANE GA)",
+    "shipments": 57,
+    "total_dutiable_php": 3007337505.0,
+    "total_duties_taxes_php": 362105059.0,
+    "p05_unit_price": 0.805,
+    "median_unit_price": 1.0311,
+    "p95_unit_price": 2.0786
+  },
+  {
+    "hs_code": "02023000000",
+    "sample_description": "BUFFALO FOREQUARTERS MEAT",
+    "shipments": 686,
+    "total_dutiable_php": 2650167309.0,
+    "total_duties_taxes_php": 166631559.0,
+    "p05_unit_price": 1.5,
+    "median_unit_price": 2.5339,
+    "p95_unit_price": 4.2068
+  },
+  {
+    "hs_code": "04021030000",
+    "sample_description": "1500 CT NIDO SMPR LITE 12X800G",
+    "shipments": 142,
+    "total_dutiable_php": 2513448542.0,
+    "total_duties_taxes_php": 310988603.0,
+    "p05_unit_price": 3.0833,
+    "median_unit_price": 3.354,
+    "p95_unit_price": 5.0305
+  },
+  {
+    "hs_code": "72072019000",
+    "sample_description": "IRON COVERED BUCKLE",
+    "shipments": 20,
+    "total_dutiable_php": 2408960751.0,
+    "total_duties_taxes_php": 291720602.0,
+    "p05_unit_price": 0.6104,
+    "median_unit_price": 0.6175,
+    "p95_unit_price": 0.6839
+  },
+  {
+    "hs_code": "87119090200",
+    "sample_description": "B/NEW KD PARTS FOR THE ASSEMBLY OF MOTORCYCL",
+    "shipments": 386,
+    "total_dutiable_php": 2399995516.0,
+    "total_duties_taxes_php": 308412706.0,
+    "p05_unit_price": 0.9418,
+    "median_unit_price": 7.6331,
+    "p95_unit_price": 72.883
+  },
+  {
+    "hs_code": "27101943000",
+    "sample_description": "ASSORTED LUBRICANTS",
+    "shipments": 526,
+    "total_dutiable_php": 2143148238.0,
+    "total_duties_taxes_php": 421593402.0,
+    "p05_unit_price": 1.06,
+    "median_unit_price": 1.9354,
+    "p95_unit_price": 6.1237
+  },
+  {
+    "hs_code": "31021000000",
+    "sample_description": "UREA",
+    "shipments": 49,
+    "total_dutiable_php": 2129938978.0,
+    "total_duties_taxes_php": 11663929.0,
+    "p05_unit_price": 0.3741,
+    "median_unit_price": 0.42,
+    "p95_unit_price": 0.5114
+  },
+  {
+    "hs_code": "72091700000",
+    "sample_description": "STEEL SHEETS IN COIL",
+    "shipments": 160,
+    "total_dutiable_php": 1889162677.0,
+    "total_duties_taxes_php": 220130137.0,
+    "p05_unit_price": 0.43,
+    "median_unit_price": 0.6774,
+    "p95_unit_price": 0.9077
+  },
+  {
+    "hs_code": "23099020000",
+    "sample_description": "PROCIMAX AND PRODUCT BROCHURES AND GIFT",
+    "shipments": 702,
+    "total_dutiable_php": 1867455393.0,
+    "total_duties_taxes_php": 29654430.0,
+    "p05_unit_price": 0.281,
+    "median_unit_price": 1.4022,
+    "p95_unit_price": 11.6869
+  },
+  {
+    "hs_code": "10019019000",
+    "sample_description": "AUSTRALIAN FEED WHEAT",
+    "shipments": 19,
+    "total_dutiable_php": 1815380772.0,
+    "total_duties_taxes_php": 0.0,
+    "p05_unit_price": 0.2094,
+    "median_unit_price": 0.261,
+    "p95_unit_price": 0.384
+  },
+  {
+    "hs_code": "27101114200",
+    "sample_description": "NAPHTHA",
+    "shipments": 13,
+    "total_dutiable_php": 1773227006.0,
+    "total_duties_taxes_php": 468614660.0,
+    "p05_unit_price": 0.9873,
+    "median_unit_price": 1.0679,
+    "p95_unit_price": 1.1709
+  },
+  {
+    "hs_code": "29012100000",
+    "sample_description": "ETHYLENE C2",
+    "shipments": 10,
+    "total_dutiable_php": 1757190780.0,
+    "total_duties_taxes_php": 71437529.0,
+    "p05_unit_price": 0.9432,
+    "median_unit_price": 1.0,
+    "p95_unit_price": 1.1522
+  },
+  {
+    "hs_code": "23040000000",
+    "sample_description": "SOYBEAN MEAL",
+    "shipments": 199,
+    "total_dutiable_php": 1732045000.0,
+    "total_duties_taxes_php": 11106199.0,
+    "p05_unit_price": 0.287,
+    "median_unit_price": 0.381,
+    "p95_unit_price": 0.4804
+  },
+  {
+    "hs_code": "87039051200",
+    "sample_description": "11X40 CNTR STC PARTS FOR AUTOMOBILE HONDA",
+    "shipments": 285,
+    "total_dutiable_php": 1636081885.0,
+    "total_duties_taxes_php": 202287818.0,
+    "p05_unit_price": 4.4012,
+    "median_unit_price": 14.1592,
+    "p95_unit_price": 39.1132
+  },
+  {
+    "hs_code": "21011200200",
+    "sample_description": "COFFEE 3 N 1",
+    "shipments": 130,
+    "total_dutiable_php": 1589025442.0,
+    "total_duties_taxes_php": 198485267.0,
+    "p05_unit_price": 2.8207,
+    "median_unit_price": 3.376,
+    "p95_unit_price": 11.1222
+  },
+  {
+    "hs_code": "39019090000",
+    "sample_description": "AFFINITY GA 1950",
+    "shipments": 556,
+    "total_dutiable_php": 1518500178.0,
+    "total_duties_taxes_php": 215984456.0,
+    "p05_unit_price": 0.6734,
+    "median_unit_price": 0.8748,
+    "p95_unit_price": 3.1825
+  },
+  {
+    "hs_code": "85287290000",
+    "sample_description": "3X20 AND 6X40 CNTRS STC COLOUR TELEVISION AN",
+    "shipments": 250,
+    "total_dutiable_php": 1495297254.0,
+    "total_duties_taxes_php": 186865349.0,
+    "p05_unit_price": 0.3204,
+    "median_unit_price": 16.4778,
+    "p95_unit_price": 45.2254
+  },
+  {
+    "hs_code": "87032219200",
+    "sample_description": "TOYOTA VEHICLES AVANZA",
+    "shipments": 48,
+    "total_dutiable_php": 1488983686.0,
+    "total_duties_taxes_php": 356091845.0,
+    "p05_unit_price": 4.2792,
+    "median_unit_price": 11.1469,
+    "p95_unit_price": 11.6298
+  },
+  {
+    "hs_code": "84713020000",
+    "sample_description": "1 X 20 CNTR STC NOTE PC",
+    "shipments": 524,
+    "total_dutiable_php": 1437662631.0,
+    "total_duties_taxes_php": 173186558.0,
+    "p05_unit_price": 55.9939,
+    "median_unit_price": 165.6559,
+    "p95_unit_price": 382.4359
+  },
+  {
+    "hs_code": "04022190000",
+    "sample_description": "WHOLE MILK POWDER....",
+    "shipments": 86,
+    "total_dutiable_php": 1409533951.0,
+    "total_duties_taxes_php": 171403651.0,
+    "p05_unit_price": 0.9729,
+    "median_unit_price": 3.3862,
+    "p95_unit_price": 3.9756
+  },
+  {
+    "hs_code": "87029099200",
+    "sample_description": "KD COMPONENT PARTS",
+    "shipments": 129,
+    "total_dutiable_php": 1396610749.0,
+    "total_duties_taxes_php": 178423408.0,
+    "p05_unit_price": 5.7677,
+    "median_unit_price": 8.3471,
+    "p95_unit_price": 49.4212
+  },
+  {
+    "hs_code": "27101190000",
+    "sample_description": "ALKYLAYE",
+    "shipments": 11,
+    "total_dutiable_php": 1395828371.0,
+    "total_duties_taxes_php": 167796728.0,
+    "p05_unit_price": 0.8966,
+    "median_unit_price": 2.4276,
+    "p95_unit_price": 18.6697
+  },
+  {
+    "hs_code": "10063030100",
+    "sample_description": "MILLED RICE",
+    "shipments": 268,
+    "total_dutiable_php": 1368903814.0,
+    "total_duties_taxes_php": 547584020.0,
+    "p05_unit_price": 0.1,
+    "median_unit_price": 0.27,
+    "p95_unit_price": 0.31
+  },
+  {
+    "hs_code": "87032351200",
+    "sample_description": "TOYOTA VEHICLES COROLLA",
+    "shipments": 66,
+    "total_dutiable_php": 1354576030.0,
+    "total_duties_taxes_php": 475120996.0,
+    "p05_unit_price": 3.3017,
+    "median_unit_price": 7.4892,
+    "p95_unit_price": 11.7111
+  },
+  {
+    "hs_code": "27101979000",
+    "sample_description": "GASOIL 0.05 PCT SULPHUR",
+    "shipments": 5,
+    "total_dutiable_php": 1318302056.0,
+    "total_duties_taxes_php": 158688713.0,
+    "p05_unit_price": 0.7655,
+    "median_unit_price": 0.9861,
+    "p95_unit_price": 1.0053
+  },
+  {
+    "hs_code": "87049090200",
+    "sample_description": "S.T.C. LUBRICATION PARTS",
+    "shipments": 152,
+    "total_dutiable_php": 1313036257.0,
+    "total_duties_taxes_php": 163702211.0,
+    "p05_unit_price": 1.488,
+    "median_unit_price": 10.1033,
+    "p95_unit_price": 78.0935
+  },
+  {
+    "hs_code": "27011290000",
+    "sample_description": "7,694.968 MT INDONESIAN STEAM COAL",
+    "shipments": 29,
+    "total_dutiable_php": 1284190444.0,
+    "total_duties_taxes_php": 161068237.0,
+    "p05_unit_price": 0.056,
+    "median_unit_price": 0.0907,
+    "p95_unit_price": 0.1516
+  },
+  {
+    "hs_code": "72083900000",
+    "sample_description": "HARDWARE ITEMS",
+    "shipments": 70,
+    "total_dutiable_php": 1253106387.0,
+    "total_duties_taxes_php": 150989786.0,
+    "p05_unit_price": 0.5213,
+    "median_unit_price": 0.6437,
+    "p95_unit_price": 0.9222
+  },
+  {
+    "hs_code": "87039052120",
+    "sample_description": "KD PARTS",
+    "shipments": 106,
+    "total_dutiable_php": 1243656778.0,
+    "total_duties_taxes_php": 151147188.0,
+    "p05_unit_price": 4.2428,
+    "median_unit_price": 8.8202,
+    "p95_unit_price": 12.084
+  },
+  {
+    "hs_code": "24012010000",
+    "sample_description": "UNPROCESSED RAW FCV TOBACCO LEAVES",
+    "shipments": 99,
+    "total_dutiable_php": 1239352160.0,
+    "total_duties_taxes_php": 126225495.0,
+    "p05_unit_price": 0.68,
+    "median_unit_price": 5.0249,
+    "p95_unit_price": 7.4797
+  },
+  {
+    "hs_code": "72254000000",
+    "sample_description": "HOT ROLLED ALLOY STEEL PLATES",
+    "shipments": 63,
+    "total_dutiable_php": 1156590123.0,
+    "total_duties_taxes_php": 130300990.0,
+    "p05_unit_price": 0.5977,
+    "median_unit_price": 0.6205,
+    "p95_unit_price": 4.6956
+  },
+  {
+    "hs_code": "21069030000",
+    "sample_description": "380 BG COFFEE-MATE COFFEE CREAMER (CM100) 1X",
+    "shipments": 221,
+    "total_dutiable_php": 1140640474.0,
+    "total_duties_taxes_php": 153209126.0,
+    "p05_unit_price": 1.35,
+    "median_unit_price": 1.8954,
+    "p95_unit_price": 2.32
+  },
+  {
+    "hs_code": "21069051000",
+    "sample_description": "136 UNITS TROPICANA ORANGE W/ PULP",
+    "shipments": 73,
+    "total_dutiable_php": 1140252128.0,
+    "total_duties_taxes_php": 145506235.0,
+    "p05_unit_price": 2.9051,
+    "median_unit_price": 13.9513,
+    "p95_unit_price": 41.9695
+  },
+  {
+    "hs_code": "39011090000",
+    "sample_description": "LLDPE 8450 BK",
+    "shipments": 355,
+    "total_dutiable_php": 1123001499.0,
+    "total_duties_taxes_php": 132732379.0,
+    "p05_unit_price": 0.399,
+    "median_unit_price": 1.2935,
+    "p95_unit_price": 1.7501
+  },
+  {
+    "hs_code": "39076090000",
+    "sample_description": "24X20 JADE BRAND POLYESTER CHIPS CZ-302",
+    "shipments": 122,
+    "total_dutiable_php": 1115379985.0,
+    "total_duties_taxes_php": 136917659.0,
+    "p05_unit_price": 0.7495,
+    "median_unit_price": 1.5174,
+    "p95_unit_price": 1.6846
+  },
+  {
+    "hs_code": "72279000000",
+    "sample_description": "ROD",
+    "shipments": 55,
+    "total_dutiable_php": 1077240550.0,
+    "total_duties_taxes_php": 130437707.0,
+    "p05_unit_price": 0.6156,
+    "median_unit_price": 0.651,
+    "p95_unit_price": 320.61
+  },
+  {
+    "hs_code": "08052000000",
+    "sample_description": "FRESH MANDARIN ORANGES",
+    "shipments": 688,
+    "total_dutiable_php": 1042485635.0,
+    "total_duties_taxes_php": 5190154.0,
+    "p05_unit_price": 0.272,
+    "median_unit_price": 0.65,
+    "p95_unit_price": 1.1663
+  },
+  {
+    "hs_code": "33029000000",
+    "sample_description": "FOOD INGRIENTS  SODIUM CARBOXYL METHYL CELL",
+    "shipments": 664,
+    "total_dutiable_php": 990465916.0,
+    "total_duties_taxes_php": 126602203.0,
+    "p05_unit_price": 4.8125,
+    "median_unit_price": 19.0702,
+    "p95_unit_price": 49.4288
+  },
+  {
+    "hs_code": "84733090000",
+    "sample_description": "COMPUTER CASING AND ACCESSORIES",
+    "shipments": 2116,
+    "total_dutiable_php": 982699063.0,
+    "total_duties_taxes_php": 118767324.0,
+    "p05_unit_price": 1.0048,
+    "median_unit_price": 105.7496,
+    "p95_unit_price": 3977.8275
+  },
+  {
+    "hs_code": "84199019000",
+    "sample_description": "WATER FILTER ELEMENTS, FILMTEC MEMBRANES",
+    "shipments": 171,
+    "total_dutiable_php": 964943447.0,
+    "total_duties_taxes_php": 125291293.0,
+    "p05_unit_price": 0.7504,
+    "median_unit_price": 31.4403,
+    "p95_unit_price": 378.5693
+  },
+  {
+    "hs_code": "74071090000",
+    "sample_description": "WOVEN COPPER PANEL, BAR COUNTER",
+    "shipments": 107,
+    "total_dutiable_php": 963345387.0,
+    "total_duties_taxes_php": 103350760.0,
+    "p05_unit_price": 1.5,
+    "median_unit_price": 1.5,
+    "p95_unit_price": 8.5835
+  },
+  {
+    "hs_code": "72101200000",
+    "sample_description": "ELECTROLYTIC TINPLATE",
+    "shipments": 116,
+    "total_dutiable_php": 944952343.0,
+    "total_duties_taxes_php": 111667252.0,
+    "p05_unit_price": 0.65,
+    "median_unit_price": 0.9818,
+    "p95_unit_price": 1.5207
+  },
+  {
+    "hs_code": "27101990000",
+    "sample_description": "LIGHT MINERAL OIL",
+    "shipments": 81,
+    "total_dutiable_php": 941012635.0,
+    "total_duties_taxes_php": 120296968.0,
+    "p05_unit_price": 0.0523,
+    "median_unit_price": 0.3675,
+    "p95_unit_price": 257.2385
+  },
+  {
+    "hs_code": "87042129600",
+    "sample_description": "TOYOTA VEHICLES HILUX",
+    "shipments": 20,
+    "total_dutiable_php": 940419865.0,
+    "total_duties_taxes_php": 214096940.0,
+    "p05_unit_price": 5.4984,
+    "median_unit_price": 9.8,
+    "p95_unit_price": 9.8928
+  },
+  {
+    "hs_code": "02071490100",
+    "sample_description": "FROZEN CHICKEN MSC",
+    "shipments": 677,
+    "total_dutiable_php": 935521985.0,
+    "total_duties_taxes_php": 46835613.0,
+    "p05_unit_price": 0.6211,
+    "median_unit_price": 0.7919,
+    "p95_unit_price": 0.9616
+  },
+  {
+    "hs_code": "72091890000",
+    "sample_description": "COLD ROLLED STEEL SHEET IN COIL",
+    "shipments": 65,
+    "total_dutiable_php": 917299190.0,
+    "total_duties_taxes_php": 105344320.0,
+    "p05_unit_price": 0.505,
+    "median_unit_price": 0.7149,
+    "p95_unit_price": 0.9401
+  },
+  {
+    "hs_code": "04039010000",
+    "sample_description": "BUTTERMILK POWDER",
+    "shipments": 128,
+    "total_dutiable_php": 910865332.0,
+    "total_duties_taxes_php": 120792270.0,
+    "p05_unit_price": 1.287,
+    "median_unit_price": 3.1725,
+    "p95_unit_price": 3.5451
+  },
+  {
+    "hs_code": "23011000000",
+    "sample_description": "MEAT AND BONE MEAL",
+    "shipments": 178,
+    "total_dutiable_php": 898613228.0,
+    "total_duties_taxes_php": 4996011.0,
+    "p05_unit_price": 0.2981,
+    "median_unit_price": 0.39,
+    "p95_unit_price": 0.7221
+  },
+  {
+    "hs_code": "32061110000",
+    "sample_description": "TITANIUM DIOXIDE",
+    "shipments": 147,
+    "total_dutiable_php": 894438531.0,
+    "total_duties_taxes_php": 117437060.0,
+    "p05_unit_price": 0.8799,
+    "median_unit_price": 3.9375,
+    "p95_unit_price": 25.7213
+  },
+  {
+    "hs_code": "10059090200",
+    "sample_description": "THAILAND YELLOW MAIZE IN BULK",
+    "shipments": 50,
+    "total_dutiable_php": 887232784.0,
+    "total_duties_taxes_php": 45217997.0,
+    "p05_unit_price": 0.275,
+    "median_unit_price": 0.311,
+    "p95_unit_price": 0.434
+  },
+  {
+    "hs_code": "04021090000",
+    "sample_description": "SKIMMED MILK POWDER BLEND FEED GRADE",
+    "shipments": 76,
+    "total_dutiable_php": 886921584.0,
+    "total_duties_taxes_php": 109745886.0,
+    "p05_unit_price": 0.1874,
+    "median_unit_price": 3.2397,
+    "p95_unit_price": 5.0682
+  },
+  {
+    "hs_code": "85171800000",
+    "sample_description": "TELEPHONE",
+    "shipments": 228,
+    "total_dutiable_php": 876449107.0,
+    "total_duties_taxes_php": 105372365.0,
+    "p05_unit_price": 18.6486,
+    "median_unit_price": 145.4382,
+    "p95_unit_price": 1313.1018
+  },
+  {
+    "hs_code": "85258020100",
+    "sample_description": "DIGITAL CAMERA",
+    "shipments": 211,
+    "total_dutiable_php": 876108183.0,
+    "total_duties_taxes_php": 105330974.0,
+    "p05_unit_price": 22.9441,
+    "median_unit_price": 246.0648,
+    "p95_unit_price": 1033.51
+  },
+  {
+    "hs_code": "30022090000",
+    "sample_description": "ENGERIX ADULT VIAL",
+    "shipments": 93,
+    "total_dutiable_php": 861992958.0,
+    "total_duties_taxes_php": 83119278.0,
+    "p05_unit_price": 25.3547,
+    "median_unit_price": 173.4747,
+    "p95_unit_price": 565.8099
+  },
+  {
+    "hs_code": "69089090000",
+    "sample_description": "CERAMIC TILES",
+    "shipments": 695,
+    "total_dutiable_php": 857243117.0,
+    "total_duties_taxes_php": 145955123.0,
+    "p05_unit_price": 0.1632,
+    "median_unit_price": 0.2412,
+    "p95_unit_price": 0.5297
+  },
+  {
+    "hs_code": "39012000000",
+    "sample_description": "MARLEX HIGH DENSITY POLYETHYLENE RESIN",
+    "shipments": 271,
+    "total_dutiable_php": 853465158.0,
+    "total_duties_taxes_php": 106141297.0,
+    "p05_unit_price": 0.4646,
+    "median_unit_price": 1.3141,
+    "p95_unit_price": 1.5729
+  },
+  {
+    "hs_code": "72163300000",
+    "sample_description": "H-BEAMS",
+    "shipments": 49,
+    "total_dutiable_php": 842067833.0,
+    "total_duties_taxes_php": 95695876.0,
+    "p05_unit_price": 0.6536,
+    "median_unit_price": 0.7859,
+    "p95_unit_price": 0.841
+  },
+  {
+    "hs_code": "88033000000",
+    "sample_description": "AIRCRAFT PARTS",
+    "shipments": 759,
+    "total_dutiable_php": 830941344.0,
+    "total_duties_taxes_php": 6124536.0,
+    "p05_unit_price": 28.5624,
+    "median_unit_price": 864.0,
+    "p95_unit_price": 8329.331
+  },
+  {
+    "hs_code": "72104990000",
+    "sample_description": "METAL SHEETS",
+    "shipments": 91,
+    "total_dutiable_php": 825170374.0,
+    "total_duties_taxes_php": 95298525.0,
+    "p05_unit_price": 0.6,
+    "median_unit_price": 0.7601,
+    "p95_unit_price": 0.909
+  },
+  {
+    "hs_code": "84439920000",
+    "sample_description": "CIIS W/ INK",
+    "shipments": 191,
+    "total_dutiable_php": 820859886.0,
+    "total_duties_taxes_php": 98684374.0,
+    "p05_unit_price": 1.195,
+    "median_unit_price": 49.5517,
+    "p95_unit_price": 2347.445
+  },
+  {
+    "hs_code": "29304000000",
+    "sample_description": "DL-METHIONINE FEED GRADE",
+    "shipments": 93,
+    "total_dutiable_php": 811060474.0,
+    "total_duties_taxes_php": 4990619.0,
+    "p05_unit_price": 3.1981,
+    "median_unit_price": 4.545,
+    "p95_unit_price": 5.1137
+  },
+  {
+    "hs_code": "23033000000",
+    "sample_description": "DRIED DISTILLERS GRAINS WITH SOLUBLES",
+    "shipments": 207,
+    "total_dutiable_php": 804582329.0,
+    "total_duties_taxes_php": 8045716.0,
+    "p05_unit_price": 0.235,
+    "median_unit_price": 0.2814,
+    "p95_unit_price": 0.332
+  },
+  {
+    "hs_code": "40111000000",
+    "sample_description": "BRIDGESTONE BRAND TIRES (BRAND NEW)",
+    "shipments": 281,
+    "total_dutiable_php": 797870946.0,
+    "total_duties_taxes_php": 110975810.0,
+    "p05_unit_price": 0.5363,
+    "median_unit_price": 4.1559,
+    "p95_unit_price": 6.7945
+  },
+  {
+    "hs_code": "72139100000",
+    "sample_description": "HIGH CARBON WIRE RODS",
+    "shipments": 21,
+    "total_dutiable_php": 792955181.0,
+    "total_duties_taxes_php": 102174043.0,
+    "p05_unit_price": 0.5995,
+    "median_unit_price": 0.711,
+    "p95_unit_price": 0.7806
+  },
+  {
+    "hs_code": "33021090000",
+    "sample_description": "FLAVORS",
+    "shipments": 1174,
+    "total_dutiable_php": 792125156.0,
+    "total_duties_taxes_php": 92906500.0,
+    "p05_unit_price": 4.0598,
+    "median_unit_price": 17.2251,
+    "p95_unit_price": 57.0615
+  },
+  {
+    "hs_code": "87039053200",
+    "sample_description": "COMP PARTS FOR THE ASSY OF MITSUBISHI L-300",
+    "shipments": 183,
+    "total_dutiable_php": 771720236.0,
+    "total_duties_taxes_php": 31084200.0,
+    "p05_unit_price": 4.2618,
+    "median_unit_price": 7.9653,
+    "p95_unit_price": 21.681
+  },
+  {
+    "hs_code": "85416000000",
+    "sample_description": "12.00 PC CRYSTAL",
+    "shipments": 119,
+    "total_dutiable_php": 768756093.0,
+    "total_duties_taxes_php": 88674.0,
+    "p05_unit_price": 14.6631,
+    "median_unit_price": 1403.6273,
+    "p95_unit_price": 14617.982
+  },
+  {
+    "hs_code": "84151000100",
+    "sample_description": "2X40 SAMSUNG BRAND AIRCONDITIONER",
+    "shipments": 194,
+    "total_dutiable_php": 744914834.0,
+    "total_duties_taxes_php": 119611534.0,
+    "p05_unit_price": 2.007,
+    "median_unit_price": 7.1044,
+    "p95_unit_price": 21.1213
+  },
+  {
+    "hs_code": "33051000000",
+    "sample_description": "LAMBERT SHAMPOO",
+    "shipments": 234,
+    "total_dutiable_php": 731990134.0,
+    "total_duties_taxes_php": 90093061.0,
+    "p05_unit_price": 0.3413,
+    "median_unit_price": 2.1982,
+    "p95_unit_price": 34.4144
+  },
+  {
+    "hs_code": "48041100000",
+    "sample_description": "KRAFT LINER BOARD",
+    "shipments": 91,
+    "total_dutiable_php": 720099753.0,
+    "total_duties_taxes_php": 9467695.0,
+    "p05_unit_price": 0.5097,
+    "median_unit_price": 0.5974,
+    "p95_unit_price": 0.6909
+  },
+  {
+    "hs_code": "87039052100",
+    "sample_description": "KD COMP PARTS",
+    "shipments": 43,
+    "total_dutiable_php": 719309595.0,
+    "total_duties_taxes_php": 86570065.0,
+    "p05_unit_price": 16.6082,
+    "median_unit_price": 16.8043,
+    "p95_unit_price": 34.255
+  },
+  {
+    "hs_code": "33021010000",
+    "sample_description": "ORANGES FLAVORING MATERIALS",
+    "shipments": 55,
+    "total_dutiable_php": 717771620.0,
+    "total_duties_taxes_php": 94430866.0,
+    "p05_unit_price": 2.4348,
+    "median_unit_price": 16.44,
+    "p95_unit_price": 41.409
+  },
+  {
+    "hs_code": "29224100000",
+    "sample_description": "L LYSINE MONOHYDROCHLORIDE",
+    "shipments": 116,
+    "total_dutiable_php": 701015613.0,
+    "total_duties_taxes_php": 1278961.0,
+    "p05_unit_price": 1.505,
+    "median_unit_price": 2.5494,
+    "p95_unit_price": 17.0364
+  },
+  {
+    "hs_code": "48025590000",
+    "sample_description": "5X40 CNTR STCUNCOATED WOODFREE PAPER ROLLS",
+    "shipments": 173,
+    "total_dutiable_php": 698812387.0,
+    "total_duties_taxes_php": 88874720.0,
+    "p05_unit_price": 0.2859,
+    "median_unit_price": 0.7876,
+    "p95_unit_price": 1.228
+  },
+  {
+    "hs_code": "87141900200",
+    "sample_description": "cover l body, fender a fr, skirt l & r side",
+    "shipments": 372,
+    "total_dutiable_php": 686645653.0,
+    "total_duties_taxes_php": 96347053.0,
+    "p05_unit_price": 0.3408,
+    "median_unit_price": 12.5019,
+    "p95_unit_price": 362.6769
+  },
+  {
+    "hs_code": "24011090000",
+    "sample_description": "99.00 CT TURKEY ORIENTAL TOBACCO",
+    "shipments": 55,
+    "total_dutiable_php": 681631397.0,
+    "total_duties_taxes_php": 96745349.0,
+    "p05_unit_price": 2.5619,
+    "median_unit_price": 3.583,
+    "p95_unit_price": 8.2866
+  },
+  {
+    "hs_code": "48051100000",
+    "sample_description": "KRAFT LINERBOARD",
+    "shipments": 122,
+    "total_dutiable_php": 681143658.0,
+    "total_duties_taxes_php": 1523625.0,
+    "p05_unit_price": 0.5818,
+    "median_unit_price": 0.6368,
+    "p95_unit_price": 0.6967
+  },
+  {
+    "hs_code": "84295200000",
+    "sample_description": "USED KOMATSU EXCAVATOR",
+    "shipments": 70,
+    "total_dutiable_php": 678346712.0,
+    "total_duties_taxes_php": 69498811.0,
+    "p05_unit_price": 0.37,
+    "median_unit_price": 0.8,
+    "p95_unit_price": 11.6985
+  },
+  {
+    "hs_code": "87119095100",
+    "sample_description": "MOTORCYCLES IN KD CONDITIONS",
+    "shipments": 209,
+    "total_dutiable_php": 672602757.0,
+    "total_duties_taxes_php": 88799914.0,
+    "p05_unit_price": 0.8541,
+    "median_unit_price": 8.5029,
+    "p95_unit_price": 28.4139
+  },
+  {
+    "hs_code": "21069052000",
+    "sample_description": "APPLE JUICE CONCENTRATE",
+    "shipments": 24,
+    "total_dutiable_php": 669992182.0,
+    "total_duties_taxes_php": 80867715.0,
+    "p05_unit_price": 1.895,
+    "median_unit_price": 2.1972,
+    "p95_unit_price": 5.1594
+  },
+  {
+    "hs_code": "84148049000",
+    "sample_description": "12,400PCS AIR PUMP",
+    "shipments": 90,
+    "total_dutiable_php": 667807660.0,
+    "total_duties_taxes_php": 80380946.0,
+    "p05_unit_price": 0.3669,
+    "median_unit_price": 6.8721,
+    "p95_unit_price": 76.2607
+  },
+  {
+    "hs_code": "48184020000",
+    "sample_description": "SANITARY TOWEL (PANTYLINER)",
+    "shipments": 174,
+    "total_dutiable_php": 664914560.0,
+    "total_duties_taxes_php": 81629187.0,
+    "p05_unit_price": 0.8129,
+    "median_unit_price": 3.76,
+    "p95_unit_price": 7.0978
+  },
+  {
+    "hs_code": "48101390000",
+    "sample_description": "2X40 CNTR STC OFFSET PAPER",
+    "shipments": 228,
+    "total_dutiable_php": 656600007.0,
+    "total_duties_taxes_php": 84068496.0,
+    "p05_unit_price": 0.4926,
+    "median_unit_price": 0.7452,
+    "p95_unit_price": 37.9405
+  },
+  {
+    "hs_code": "33061090000",
+    "sample_description": "WHITENING TOOTHPASTE",
+    "shipments": 128,
+    "total_dutiable_php": 652917114.0,
+    "total_duties_taxes_php": 80266128.0,
+    "p05_unit_price": 0.6053,
+    "median_unit_price": 2.391,
+    "p95_unit_price": 15.179
+  },
+  {
+    "hs_code": "73089090000",
+    "sample_description": "STEEL PARTS",
+    "shipments": 247,
+    "total_dutiable_php": 634526167.0,
+    "total_duties_taxes_php": 70366916.0,
+    "p05_unit_price": 0.2848,
+    "median_unit_price": 1.6386,
+    "p95_unit_price": 33.5219
+  },
+  {
+    "hs_code": "04069000000",
+    "sample_description": "100.00 CT FULL CREAM FETTA CHEESE",
+    "shipments": 174,
+    "total_dutiable_php": 632320311.0,
+    "total_duties_taxes_php": 89868239.0,
+    "p05_unit_price": 0.7351,
+    "median_unit_price": 4.0481,
+    "p95_unit_price": 11.1053
+  },
+  {
+    "hs_code": "70109090300",
+    "sample_description": "EMPTY GLASS BOTTLE",
+    "shipments": 264,
+    "total_dutiable_php": 631775985.0,
+    "total_duties_taxes_php": 79012702.0,
+    "p05_unit_price": 0.3711,
+    "median_unit_price": 0.5203,
+    "p95_unit_price": 20.4199
+  },
+  {
+    "hs_code": "30049010000",
+    "sample_description": "KALIMATE @5 GRAM SACHET",
+    "shipments": 160,
+    "total_dutiable_php": 629238381.0,
+    "total_duties_taxes_php": 75759411.0,
+    "p05_unit_price": 0.4099,
+    "median_unit_price": 209.0448,
+    "p95_unit_price": 18222.2256
+  },
+  {
+    "hs_code": "89012050000",
+    "sample_description": "1 MOTOR TANKER",
+    "shipments": 2,
+    "total_dutiable_php": 615249533.0,
+    "total_duties_taxes_php": 57180756.0,
+    "p05_unit_price": 1.5171,
+    "median_unit_price": 4.6808,
+    "p95_unit_price": 7.8445
+  },
+  {
+    "hs_code": "87021021600",
+    "sample_description": "286 UNITS OF TOYOTA HIACE VEHICLES KDH202L-R",
+    "shipments": 4,
+    "total_dutiable_php": 608256097.0,
+    "total_duties_taxes_php": 73043857.0,
+    "p05_unit_price": 11.7473,
+    "median_unit_price": 12.089,
+    "p95_unit_price": 12.2196
+  },
+  {
+    "hs_code": "11081400000",
+    "sample_description": "TAPIOCA STARCH",
+    "shipments": 158,
+    "total_dutiable_php": 607795509.0,
+    "total_duties_taxes_php": 74257615.0,
+    "p05_unit_price": 0.4018,
+    "median_unit_price": 0.4476,
+    "p95_unit_price": 0.721
+  },
+  {
+    "hs_code": "11010010000",
+    "sample_description": "WHEAT FLOUR",
+    "shipments": 174,
+    "total_dutiable_php": 606777450.0,
+    "total_duties_taxes_php": 113532827.0,
+    "p05_unit_price": 0.2265,
+    "median_unit_price": 0.344,
+    "p95_unit_price": 0.5794
+  },
+  {
+    "hs_code": "12010090000",
+    "sample_description": "SOYBEANS",
+    "shipments": 96,
+    "total_dutiable_php": 604391140.0,
+    "total_duties_taxes_php": 6030765.0,
+    "p05_unit_price": 0.32,
+    "median_unit_price": 0.5494,
+    "p95_unit_price": 0.7176
+  },
+  {
+    "hs_code": "38249090300",
+    "sample_description": "BLANCO ROLLER MAXI, MINI",
+    "shipments": 608,
+    "total_dutiable_php": 604297985.0,
+    "total_duties_taxes_php": 74639425.0,
+    "p05_unit_price": 0.3568,
+    "median_unit_price": 2.9289,
+    "p95_unit_price": 94.1152
+  },
+  {
+    "hs_code": "31022100000",
+    "sample_description": "AMMONIUM SULPHATE",
+    "shipments": 35,
+    "total_dutiable_php": 601807741.0,
+    "total_duties_taxes_php": 7113331.0,
+    "p05_unit_price": 0.202,
+    "median_unit_price": 0.252,
+    "p95_unit_price": 0.2904
+  },
+  {
+    "hs_code": "85176229000",
+    "sample_description": "PROCESSOR UNIT (PROCESSOR UNIT / DUG 20 01:",
+    "shipments": 251,
+    "total_dutiable_php": 591511618.0,
+    "total_duties_taxes_php": 71213089.0,
+    "p05_unit_price": 4.1142,
+    "median_unit_price": 212.1482,
+    "p95_unit_price": 4065.07
+  },
+  {
+    "hs_code": "95049039000",
+    "sample_description": "ATRONIC KITS",
+    "shipments": 64,
+    "total_dutiable_php": 589289684.0,
+    "total_duties_taxes_php": 2171495.0,
+    "p05_unit_price": 29.2937,
+    "median_unit_price": 166.3358,
+    "p95_unit_price": 1654.0908
+  },
+  {
+    "hs_code": "48184019000",
+    "sample_description": "BABY  DIAPERS ASSTD SIZE (DISPOSABLES)",
+    "shipments": 228,
+    "total_dutiable_php": 586079646.0,
+    "total_duties_taxes_php": 83715205.0,
+    "p05_unit_price": 0.2873,
+    "median_unit_price": 0.984,
+    "p95_unit_price": 4.7286
+  },
+  {
+    "hs_code": "64059000000",
+    "sample_description": "SHOES",
+    "shipments": 1707,
+    "total_dutiable_php": 579300945.0,
+    "total_duties_taxes_php": 117009526.0,
+    "p05_unit_price": 0.1801,
+    "median_unit_price": 0.5082,
+    "p95_unit_price": 23.5695
+  },
+  {
+    "hs_code": "85042329000",
+    "sample_description": "MAIN TANK & ACCESS. OF POWER TRANSFORMER",
+    "shipments": 8,
+    "total_dutiable_php": 572268627.0,
+    "total_duties_taxes_php": 55719501.0,
+    "p05_unit_price": 3.1599,
+    "median_unit_price": 8.2282,
+    "p95_unit_price": 15.4448
+  },
+  {
+    "hs_code": "30045090000",
+    "sample_description": "NEUROBION 5000 TAB/DOLO NEUROBION TAB",
+    "shipments": 189,
+    "total_dutiable_php": 568725361.0,
+    "total_duties_taxes_php": 99433064.0,
+    "p05_unit_price": 2.2986,
+    "median_unit_price": 92.0137,
+    "p95_unit_price": 3319.02
+  },
+  {
+    "hs_code": "72072099000",
+    "sample_description": "PRIME NEWLY PRODUCED CONCAST",
+    "shipments": 8,
+    "total_dutiable_php": 566830905.0,
+    "total_duties_taxes_php": 68685475.0,
+    "p05_unit_price": 0.585,
+    "median_unit_price": 0.606,
+    "p95_unit_price": 58.8724
+  },
+  {
+    "hs_code": "87032352200",
+    "sample_description": "VOLVO CAR V60",
+    "shipments": 55,
+    "total_dutiable_php": 566283475.0,
+    "total_duties_taxes_php": 411058520.0,
+    "p05_unit_price": 4.3323,
+    "median_unit_price": 7.8877,
+    "p95_unit_price": 16.9841
+  },
+  {
+    "hs_code": "21069099400",
+    "sample_description": "CRUNCHITOS, CHEDDAR PUFFS",
+    "shipments": 204,
+    "total_dutiable_php": 566052369.0,
+    "total_duties_taxes_php": 105763166.0,
+    "p05_unit_price": 0.3657,
+    "median_unit_price": 3.3949,
+    "p95_unit_price": 59.5234
+  },
+  {
+    "hs_code": "02064900000",
+    "sample_description": "FROZEN PORK JOWL SKIN ON",
+    "shipments": 824,
+    "total_dutiable_php": 561350239.0,
+    "total_duties_taxes_php": 55548770.0,
+    "p05_unit_price": 0.4,
+    "median_unit_price": 0.5,
+    "p95_unit_price": 1.1032
+  },
+  {
+    "hs_code": "87112030000",
+    "sample_description": "REPLACEMENT PARTS FOR YAMAHA MOTORCYCLE(HEAD",
+    "shipments": 88,
+    "total_dutiable_php": 560557109.0,
+    "total_duties_taxes_php": 67761135.0,
+    "p05_unit_price": 6.9464,
+    "median_unit_price": 9.5737,
+    "p95_unit_price": 10.7008
+  },
+  {
+    "hs_code": "18050000000",
+    "sample_description": "LECITHINATED COCOA POWDER",
+    "shipments": 145,
+    "total_dutiable_php": 559966287.0,
+    "total_duties_taxes_php": 71816783.0,
+    "p05_unit_price": 0.4243,
+    "median_unit_price": 4.4796,
+    "p95_unit_price": 6.3955
+  }
+]

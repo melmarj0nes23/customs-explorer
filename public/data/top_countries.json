@@ -1,0 +1,182 @@
+[
+  {
+    "country_origin": "CHN",
+    "shipments": 61920,
+    "total_dutiable_php": 58690245275.0,
+    "total_duties_taxes_php": 7367537633.0
+  },
+  {
+    "country_origin": "SAU",
+    "shipments": 246,
+    "total_dutiable_php": 36969224288.0,
+    "total_duties_taxes_php": 4444242628.0
+  },
+  {
+    "country_origin": "KOR",
+    "shipments": 9546,
+    "total_dutiable_php": 33949142180.0,
+    "total_duties_taxes_php": 5503418774.0
+  },
+  {
+    "country_origin": "SGP",
+    "shipments": 34731,
+    "total_dutiable_php": 28480505478.0,
+    "total_duties_taxes_php": 3764567951.0
+  },
+  {
+    "country_origin": "THA",
+    "shipments": 10977,
+    "total_dutiable_php": 25994201846.0,
+    "total_duties_taxes_php": 3197841154.0
+  },
+  {
+    "country_origin": "USA",
+    "shipments": 25851,
+    "total_dutiable_php": 25746744837.0,
+    "total_duties_taxes_php": 2817320090.0
+  },
+  {
+    "country_origin": "IDN",
+    "shipments": 6637,
+    "total_dutiable_php": 25009224884.0,
+    "total_duties_taxes_php": 3517481636.0
+  },
+  {
+    "country_origin": "JPN",
+    "shipments": 26413,
+    "total_dutiable_php": 24062050804.0,
+    "total_duties_taxes_php": 3457114430.0
+  },
+  {
+    "country_origin": "MYS",
+    "shipments": 8577,
+    "total_dutiable_php": 22079731375.0,
+    "total_duties_taxes_php": 2606751069.0
+  },
+  {
+    "country_origin": "RUS",
+    "shipments": 82,
+    "total_dutiable_php": 21476869524.0,
+    "total_duties_taxes_php": 2614076769.0
+  },
+  {
+    "country_origin": "TWN",
+    "shipments": 10222,
+    "total_dutiable_php": 14764892401.0,
+    "total_duties_taxes_php": 1922251057.0
+  },
+  {
+    "country_origin": "ARE",
+    "shipments": 333,
+    "total_dutiable_php": 10319464472.0,
+    "total_duties_taxes_php": 1293934475.0
+  },
+  {
+    "country_origin": "AUS",
+    "shipments": 3859,
+    "total_dutiable_php": 10102153991.0,
+    "total_duties_taxes_php": 665203696.0
+  },
+  {
+    "country_origin": "FRA",
+    "shipments": 2559,
+    "total_dutiable_php": 9974908771.0,
+    "total_duties_taxes_php": 521043166.0
+  },
+  {
+    "country_origin": "VNM",
+    "shipments": 2551,
+    "total_dutiable_php": 9551162915.0,
+    "total_duties_taxes_php": 1197255397.0
+  },
+  {
+    "country_origin": "DEU",
+    "shipments": 9409,
+    "total_dutiable_php": 8475016966.0,
+    "total_duties_taxes_php": 1391590497.0
+  },
+  {
+    "country_origin": "QAT",
+    "shipments": 86,
+    "total_dutiable_php": 8031987884.0,
+    "total_duties_taxes_php": 864196948.0
+  },
+  {
+    "country_origin": "IRL",
+    "shipments": 472,
+    "total_dutiable_php": 7525984765.0,
+    "total_duties_taxes_php": 204570101.0
+  },
+  {
+    "country_origin": "IND",
+    "shipments": 4443,
+    "total_dutiable_php": 7517663295.0,
+    "total_duties_taxes_php": 1105378859.0
+  },
+  {
+    "country_origin": "IRN",
+    "shipments": 26,
+    "total_dutiable_php": 7063077433.0,
+    "total_duties_taxes_php": 712394961.0
+  },
+  {
+    "country_origin": "HKG",
+    "shipments": 8412,
+    "total_dutiable_php": 6881068432.0,
+    "total_duties_taxes_php": 929822107.0
+  },
+  {
+    "country_origin": "NZL",
+    "shipments": 1270,
+    "total_dutiable_php": 6161582456.0,
+    "total_duties_taxes_php": 689036095.0
+  },
+  {
+    "country_origin": "CHE",
+    "shipments": 1944,
+    "total_dutiable_php": 3160676745.0,
+    "total_duties_taxes_php": 408919719.0
+  },
+  {
+    "country_origin": "ITA",
+    "shipments": 2733,
+    "total_dutiable_php": 3135012993.0,
+    "total_duties_taxes_php": 489583011.0
+  },
+  {
+    "country_origin": "NLD",
+    "shipments": 1812,
+    "total_dutiable_php": 2964986653.0,
+    "total_duties_taxes_php": 382579815.0
+  },
+  {
+    "country_origin": "ESP",
+    "shipments": 1309,
+    "total_dutiable_php": 2490381138.0,
+    "total_duties_taxes_php": 537970634.0
+  },
+  {
+    "country_origin": "CAN",
+    "shipments": 1768,
+    "total_dutiable_php": 2238260036.0,
+    "total_duties_taxes_php": 207425716.0
+  },
+  {
+    "country_origin": "BEL",
+    "shipments": 1502,
+    "total_dutiable_php": 1750223891.0,
+    "total_duties_taxes_php": 234511332.0
+  },
+  {
+    "country_origin": "GBR",
+    "shipments": 2414,
+    "total_dutiable_php": 1697056108.0,
+    "total_duties_taxes_php": 258291986.0
+  },
+  {
+    "country_origin": "SWE",
+    "shipments": 1245,
+    "total_dutiable_php": 1526067826.0,
+    "total_duties_taxes_php": 173998107.0
+  }
+]
