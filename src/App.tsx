@@ -211,9 +211,16 @@ export default function App() {
           <div className="flex items-center gap-6">
             <a
               href="/"
-              className="font-serif-ed text-xl font-bold tracking-[-0.02em] text-ed-ink no-underline hover:text-ed-navy transition-colors"
+              className="inline-flex items-center gap-3 font-serif-ed text-xl font-bold tracking-[-0.02em] text-ed-ink no-underline hover:text-ed-navy transition-colors"
             >
-              BETTERGOV<span className="text-ed-navy">.PH</span>
+              <img
+                src="/logo.png"
+                alt="Open Customs Explorer logo"
+                className="h-11 w-11 object-contain max-md:h-9 max-md:w-9"
+              />
+              <span>
+                BETTERGOV<span className="text-ed-navy">.PH</span>
+              </span>
             </a>
             <span className="hidden xl:block border-l border-ed-rule pl-6 font-mono-ed text-[10px] uppercase leading-tight tracking-[0.16em] text-ed-ink-3 max-w-[300px]">
               Open Customs Explorer · Bureau of Customs e2m Archive
