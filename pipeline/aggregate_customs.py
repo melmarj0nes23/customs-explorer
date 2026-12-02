@@ -46,6 +46,7 @@ def run_aggregation(output_dir: Path, force: bool = False, max_rows: int = 0) ->
     con = duckdb.connect()
     con.execute("INSTALL httpfs; LOAD httpfs;")
     con.execute("SET enable_http_metadata_cache = true;")
+    con.execute("SET allow_asterisks_in_http_paths = true;")
 
     limit_clause = f"LIMIT {max_rows}" if max_rows > 0 else ""
     print("Streaming needed columns from Hugging Face Parquet CDN...", flush=True)
