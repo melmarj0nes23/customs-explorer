@@ -4,6 +4,11 @@ import {
   ExternalLink,
   Search,
 } from 'lucide-react';
+import {
+  CountriesAndPortsCharts,
+  PriceDispersionChart,
+  YearlyTrendChart,
+} from './components/CustomsCharts';
 import type {
   CommoditySummary,
   CountrySummary,
@@ -101,11 +106,6 @@ export default function App() {
       { shipments: 0, dutiablePhp: 0, dutiesTaxesPhp: 0, finesPhp: 0 }
     );
   }, [yearly]);
-
-  const maxYearlyDutiable = useMemo(
-    () => Math.max(1, ...yearly.map((y) => y.total_dutiable_php)),
-    [yearly]
-  );
 
   const filteredCommodities = useMemo(() => {
     const q = commodityQuery.trim().toLowerCase();
@@ -332,47 +332,7 @@ export default function App() {
               {/* Tab 1: Yearly Trends */}
               {activeTab === 'trends' && (
                 <section aria-label="Yearly Import Trends" className="space-y-10">
-                  <div>
-                    <div className="mb-6 flex flex-wrap items-baseline gap-x-4 gap-y-1 max-md:mb-3">
-                      <h2 className="font-serif-ed text-[24px] font-semibold leading-tight tracking-[-0.01em] text-ed-ink max-md:text-[19px]">
-                        Annual Dutiable Import Value (PHP)
-                      </h2>
-                      <span className="md:ml-auto font-sans-ed text-[13px] text-ed-ink-3 max-md:w-full max-md:text-xs">
-                        2012–2025 · BOC e2m records
-                      </span>
-                    </div>
-
-                    <div className="border-y border-ed-ink divide-y divide-ed-rule">
-                      {yearly.map((y) => {
-                        const pct = Math.max(
-                          2,
-                          (y.total_dutiable_php / maxYearlyDutiable) * 100
-                        );
-                        return (
-                          <div
-                            key={y.year}
-                            className="grid grid-cols-[64px_1fr_110px_110px] items-center gap-4 py-3 text-sm max-sm:grid-cols-[52px_1fr_90px]"
-                          >
-                            <span className="font-mono-ed text-xs font-medium text-ed-ink tabular-nums">
-                              {y.year}
-                            </span>
-                            <div className="h-2 bg-ed-paper-3 overflow-hidden">
-                              <div
-                                className="h-full bg-ed-navy"
-                                style={{ width: `${pct}%` }}
-                              />
-                            </div>
-                            <span className="text-right font-mono-ed text-xs font-medium text-ed-ink tabular-nums">
-                              {formatCompactPhp(y.total_dutiable_php)}
-                            </span>
-                            <span className="text-right font-mono-ed text-xs text-ed-ink-3 tabular-nums max-sm:hidden">
-                              {formatNumber(y.shipments)}
-                            </span>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
+                  <YearlyTrendChart data={yearly} />
 
                   <div>
                     <div className="mb-6 flex flex-wrap items-baseline gap-x-4 gap-y-1 max-md:mb-3">
@@ -454,6 +414,10 @@ export default function App() {
                     />
                   </div>
 
+                  {filteredCommodities.length > 0 && (
+                    <PriceDispersionChart commodities={filteredCommodities} />
+                  )}
+
                   {filteredCommodities.length === 0 ? (
                     <div className="border border-dashed border-ed-rule py-16 text-center font-sans-ed text-sm text-ed-ink-2">
                       No HS codes match &ldquo;{commodityQuery}&rdquo;.{' '}
@@ -522,8 +486,14 @@ export default function App() {
               {activeTab === 'countries' && (
                 <section
                   aria-label="Origin Countries and Ports of Entry"
-                  className="grid grid-cols-1 lg:grid-cols-2 gap-10"
+                  className="space-y-10"
                 >
+                  <CountriesAndPortsCharts
+                    countries={countries}
+                    ports={ports}
+                    totalDutiablePhp={totals.dutiablePhp}
+                  />
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
                   <div>
                     <div className="mb-5 flex flex-wrap items-baseline gap-x-4 gap-y-1">
                       <h2 className="font-serif-ed text-[24px] font-semibold leading-tight tracking-[-0.01em] text-ed-ink max-md:text-[19px]">
@@ -602,6 +572,7 @@ export default function App() {
                         </tbody>
                       </table>
                     </div>
+                  </div>
                   </div>
                 </section>
               )}
