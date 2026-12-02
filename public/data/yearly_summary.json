@@ -1,12 +1,142 @@
 [
   {
     "year": 2012,
-    "shipments": 250000,
-    "total_dutiable_php": 440859212919.0,
-    "total_fob_usd": 9787314370.6,
-    "total_duties_taxes_php": 55351497274.0,
+    "shipments": 1193628,
+    "total_dutiable_php": 2250461797109.0,
+    "total_fob_usd": 50841278850.74,
+    "total_duties_taxes_php": 277453890136.0,
     "total_fines_php": 0.0,
-    "unique_hs_codes": 8033,
-    "unique_countries": 139
+    "unique_hs_codes": 10241,
+    "unique_countries": 190
+  },
+  {
+    "year": 2013,
+    "shipments": 1225431,
+    "total_dutiable_php": 2427670184389.0,
+    "total_fob_usd": 54676727560.23,
+    "total_duties_taxes_php": 295571035993.0,
+    "total_fines_php": 0.0,
+    "unique_hs_codes": 11687,
+    "unique_countries": 189
+  },
+  {
+    "year": 2014,
+    "shipments": 1421241,
+    "total_dutiable_php": 3113989719550.0,
+    "total_fob_usd": 67147861333.42,
+    "total_duties_taxes_php": 401710981403.0,
+    "total_fines_php": 17357219163.0,
+    "unique_hs_codes": 12267,
+    "unique_countries": 172
+  },
+  {
+    "year": 2015,
+    "shipments": 2236612,
+    "total_dutiable_php": 3587267375257.0,
+    "total_fob_usd": 74870465804.76,
+    "total_duties_taxes_php": 384760463085.0,
+    "total_fines_php": 23821576846.0,
+    "unique_hs_codes": 12669,
+    "unique_countries": 197
+  },
+  {
+    "year": 2016,
+    "shipments": 3140436,
+    "total_dutiable_php": 5230733532087.0,
+    "total_fob_usd": 97234509990.95,
+    "total_duties_taxes_php": 440325759639.0,
+    "total_fines_php": 20364613610.0,
+    "unique_hs_codes": 8779,
+    "unique_countries": 207
+  },
+  {
+    "year": 2017,
+    "shipments": 3490131,
+    "total_dutiable_php": 5890314439590.0,
+    "total_fob_usd": 106595650769.04,
+    "total_duties_taxes_php": 502427971554.0,
+    "total_fines_php": 24944402130.0,
+    "unique_hs_codes": 9691,
+    "unique_countries": 213
+  },
+  {
+    "year": 2018,
+    "shipments": 3753118,
+    "total_dutiable_php": 6494395230146.0,
+    "total_fob_usd": 117290220571.68,
+    "total_duties_taxes_php": 572965225790.0,
+    "total_fines_php": 0.0,
+    "unique_hs_codes": 10997,
+    "unique_countries": 210
+  },
+  {
+    "year": 2019,
+    "shipments": 3794763,
+    "total_dutiable_php": 10933685716458.27,
+    "total_fob_usd": 199754267065.29,
+    "total_duties_taxes_php": 607613538558.0,
+    "total_fines_php": 0.0,
+    "unique_hs_codes": 9974,
+    "unique_countries": 206
+  },
+  {
+    "year": 2020,
+    "shipments": 3173563,
+    "total_dutiable_php": 4119516899710.19,
+    "total_fob_usd": 0.0,
+    "total_duties_taxes_php": 704287038944.35,
+    "total_fines_php": 0.0,
+    "unique_hs_codes": 9358,
+    "unique_countries": 209
+  },
+  {
+    "year": 2021,
+    "shipments": 6813301,
+    "total_dutiable_php": 25997988207045.6,
+    "total_fob_usd": 0.0,
+    "total_duties_taxes_php": 5923287148773.74,
+    "total_fines_php": 0.0,
+    "unique_hs_codes": 9889,
+    "unique_countries": 224
+  },
+  {
+    "year": 2022,
+    "shipments": 8031537,
+    "total_dutiable_php": 8379782516846.87,
+    "total_fob_usd": 0.0,
+    "total_duties_taxes_php": 1304400935050.65,
+    "total_fines_php": 0.0,
+    "unique_hs_codes": 11444,
+    "unique_countries": 230
+  },
+  {
+    "year": 2023,
+    "shipments": 8467089,
+    "total_dutiable_php": 7777068744041.7,
+    "total_fob_usd": 0.0,
+    "total_duties_taxes_php": 1267418962767.73,
+    "total_fines_php": 0.0,
+    "unique_hs_codes": 10554,
+    "unique_countries": 234
+  },
+  {
+    "year": 2024,
+    "shipments": 8992137,
+    "total_dutiable_php": 8238271225214.72,
+    "total_fob_usd": 0.0,
+    "total_duties_taxes_php": 1313850042539.8,
+    "total_fines_php": 0.0,
+    "unique_hs_codes": 10465,
+    "unique_countries": 229
+  },
+  {
+    "year": 2025,
+    "shipments": 9430481,
+    "total_dutiable_php": 8569015737898.43,
+    "total_fob_usd": 0.0,
+    "total_duties_taxes_php": 1345627259142.07,
+    "total_fines_php": 0.0,
+    "unique_hs_codes": 10334,
+    "unique_countries": 228
   }
 ]
