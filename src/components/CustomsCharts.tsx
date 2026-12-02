@@ -1,40 +1,34 @@
 import { useState } from 'react';
 import type {
   CommoditySummary,
+  CommodityTrendPoint,
   CountrySummary,
   PortSummary,
+  QuarterlySummary,
   YearlySummary,
 } from '../types';
-
-function formatCompactPhp(val: number): string {
-  if (val >= 1e12) return `₱${(val / 1e12).toFixed(2)}T`;
-  if (val >= 1e9) return `₱${(val / 1e9).toFixed(2)}B`;
-  if (val >= 1e6) return `₱${(val / 1e6).toFixed(1)}M`;
-  return `₱${Math.round(val).toLocaleString('en-PH')}`;
-}
-
-function formatCompactCount(val: number): string {
-  if (val >= 1e6) return `${(val / 1e6).toFixed(2)}M`;
-  if (val >= 1e3) return `${(val / 1e3).toFixed(1)}K`;
-  return val.toLocaleString('en-US');
-}
-
-function formatUnitPrice(val: number | null): string {
-  if (val === null || Number.isNaN(val)) return '—';
-  return val >= 100
-    ? new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 }).format(val)
-    : val.toFixed(4);
-}
+import {
+  formatCompactCount,
+  formatCompactPhp,
+  formatUnitPrice,
+} from '../utils/customsMeta';
 
 interface YearlyTrendChartProps {
   data: YearlySummary[];
 }
 
 export function YearlyTrendChart({ data }: YearlyTrendChartProps) {
-  const [metric, setMetric] = useState<'value' | 'shipments'>('value');
+  const [metric, setMetric] = useState<'value' | 'tax_mix' | 'shipments'>('value');
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
 
   if (data.length === 0) return null;
+
+  const hasTaxMix = data.some(
+    (d) =>
+      (d.total_duty_php ?? 0) > 0 ||
+      (d.total_vat_php ?? 0) > 0 ||
+      (d.total_excise_php ?? 0) > 0
+  );
 
   const width = 920;
   const height = 300;
@@ -44,11 +38,21 @@ export function YearlyTrendChart({ data }: YearlyTrendChartProps) {
 
   const maxVal = Math.max(
     1,
-    ...data.map((d) => (metric === 'value' ? d.total_dutiable_php : d.shipments))
+    ...data.map((d) => {
+      if (metric === 'shipments') return d.shipments;
+      if (metric === 'tax_mix') {
+        return (
+          (d.total_duty_php ?? 0) +
+          (d.total_vat_php ?? 0) +
+          (d.total_excise_php ?? 0) || d.total_duties_taxes_php
+        );
+      }
+      return d.total_dutiable_php;
+    })
   );
 
   const step = plotW / data.length;
-  const barW = Math.max(12, Math.min(34, step * 0.52));
+  const barW = Math.max(12, Math.min(34, step * 0.54));
   const ticks = [0, 0.25, 0.5, 0.75, 1];
   const hovered = hoveredIdx !== null ? data[hoveredIdx] : null;
 
@@ -60,9 +64,9 @@ export function YearlyTrendChart({ data }: YearlyTrendChartProps) {
             Interactive Time Series
           </p>
           <h3 className="mt-1 font-serif-ed text-lg font-semibold text-ed-ink">
-            {metric === 'value'
-              ? 'Dutiable Import Value vs. Duties & Taxes (2012–2025)'
-              : 'Annual Import Shipment Volume (2012–2025)'}
+            {metric === 'value' && 'Dutiable Import Value vs. Duties & Taxes (2012–2025)'}
+            {metric === 'tax_mix' && 'Customs Revenue Mix: Duty, VAT & Excise (2012–2025)'}
+            {metric === 'shipments' && 'Annual Import Shipment Volume (2012–2025)'}
           </h3>
         </div>
 
@@ -70,7 +74,7 @@ export function YearlyTrendChart({ data }: YearlyTrendChartProps) {
           <button
             type="button"
             onClick={() => setMetric('value')}
-            className={`cursor-pointer px-3 py-1.5 font-mono-ed text-[11px] uppercase tracking-[0.1em] transition-colors ${
+            className={`cursor-pointer px-3 py-1.5 font-mono-ed text-[11px] uppercase tracking-[0.08em] transition-colors ${
               metric === 'value'
                 ? 'bg-ed-navy text-white'
                 : 'bg-white text-ed-ink-2 hover:bg-ed-navy-tint'
@@ -78,10 +82,23 @@ export function YearlyTrendChart({ data }: YearlyTrendChartProps) {
           >
             PHP Value
           </button>
+          {hasTaxMix && (
+            <button
+              type="button"
+              onClick={() => setMetric('tax_mix')}
+              className={`cursor-pointer px-3 py-1.5 font-mono-ed text-[11px] uppercase tracking-[0.08em] border-l border-ed-ink transition-colors ${
+                metric === 'tax_mix'
+                  ? 'bg-ed-navy text-white'
+                  : 'bg-white text-ed-ink-2 hover:bg-ed-navy-tint'
+              }`}
+            >
+              Tax Mix
+            </button>
+          )}
           <button
             type="button"
             onClick={() => setMetric('shipments')}
-            className={`cursor-pointer px-3 py-1.5 font-mono-ed text-[11px] uppercase tracking-[0.1em] border-l border-ed-ink transition-colors ${
+            className={`cursor-pointer px-3 py-1.5 font-mono-ed text-[11px] uppercase tracking-[0.08em] border-l border-ed-ink transition-colors ${
               metric === 'shipments'
                 ? 'bg-ed-navy text-white'
                 : 'bg-white text-ed-ink-2 hover:bg-ed-navy-tint'
@@ -95,18 +112,35 @@ export function YearlyTrendChart({ data }: YearlyTrendChartProps) {
       {/* Legend + Hover Readout */}
       <div className="mt-3 min-h-[28px] flex flex-wrap items-center justify-between gap-2 text-xs">
         <div className="flex flex-wrap items-center gap-4 font-mono-ed text-[11px] text-ed-ink-3">
-          {metric === 'value' ? (
+          {metric === 'value' && (
             <>
               <span className="inline-flex items-center gap-1.5">
                 <span className="inline-block w-3 h-3 bg-ed-navy" />
-                Dutiable Value (PHP)
+                Dutiable Value
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <span className="inline-block w-3 h-3 bg-ed-ink" />
-                Duties &amp; Taxes (PHP)
+                Duties &amp; Taxes
               </span>
             </>
-          ) : (
+          )}
+          {metric === 'tax_mix' && (
+            <>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="inline-block w-3 h-3 bg-ed-navy" />
+                Import Duty
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="inline-block w-3 h-3 bg-ed-navy-ink" />
+                VAT
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="inline-block w-3 h-3 bg-ed-gold" />
+                Excise
+              </span>
+            </>
+          )}
+          {metric === 'shipments' && (
             <span className="inline-flex items-center gap-1.5">
               <span className="inline-block w-3 h-3 bg-ed-navy" />
               Total Import Entries
@@ -117,9 +151,12 @@ export function YearlyTrendChart({ data }: YearlyTrendChartProps) {
         {hovered ? (
           <div className="font-mono-ed text-[11px] text-ed-ink bg-ed-paper-2 border border-ed-rule px-2.5 py-1 tabular-nums">
             <strong>{hovered.year}</strong> · Dutiable:{' '}
-            {formatCompactPhp(hovered.total_dutiable_php)} · Duties:{' '}
-            {formatCompactPhp(hovered.total_duties_taxes_php)} ·{' '}
-            {formatCompactCount(hovered.shipments)} shipments
+            {formatCompactPhp(hovered.total_dutiable_php)} · Taxes:{' '}
+            {formatCompactPhp(hovered.total_duties_taxes_php)} (
+            {hovered.total_dutiable_php > 0
+              ? ((hovered.total_duties_taxes_php / hovered.total_dutiable_php) * 100).toFixed(1)
+              : '0.0'}
+            % eff.) · {formatCompactCount(hovered.shipments)} shipments
           </div>
         ) : (
           <span className="font-mono-ed text-[11px] text-ed-ink-3">
@@ -135,7 +172,6 @@ export function YearlyTrendChart({ data }: YearlyTrendChartProps) {
           role="img"
           aria-label="Annual Philippine Customs import trends from 2012 to 2025"
         >
-          {/* Horizontal Gridlines & Y-Axis Labels */}
           {ticks.map((t) => {
             const yPos = pad.top + plotH * (1 - t);
             const tickVal = maxVal * t;
@@ -155,28 +191,83 @@ export function YearlyTrendChart({ data }: YearlyTrendChartProps) {
                   textAnchor="end"
                   className="fill-[#252629] font-mono-ed text-[10px]"
                 >
-                  {metric === 'value'
-                    ? formatCompactPhp(tickVal)
-                    : formatCompactCount(tickVal)}
+                  {metric === 'shipments'
+                    ? formatCompactCount(tickVal)
+                    : formatCompactPhp(tickVal)}
                 </text>
               </g>
             );
           })}
 
-          {/* Bars */}
           {data.map((d, idx) => {
             const xCenter = pad.left + step * idx + step / 2;
+            const isHovered = hoveredIdx === idx;
+
+            if (metric === 'tax_mix') {
+              const duty = d.total_duty_php ?? 0;
+              const vat = d.total_vat_php ?? 0;
+              const excise = d.total_excise_php ?? 0;
+              const dutyH = (duty / maxVal) * plotH;
+              const vatH = (vat / maxVal) * plotH;
+              const exciseH = (excise / maxVal) * plotH;
+              const yBase = pad.top + plotH;
+
+              return (
+                <g
+                  key={d.year}
+                  onMouseEnter={() => setHoveredIdx(idx)}
+                  onMouseLeave={() => setHoveredIdx(null)}
+                  className="cursor-pointer"
+                >
+                  <rect
+                    x={pad.left + step * idx}
+                    y={pad.top}
+                    width={step}
+                    height={plotH}
+                    fill={isHovered ? '#e8efff' : 'transparent'}
+                  />
+                  <rect
+                    x={xCenter - barW / 2}
+                    y={yBase - dutyH}
+                    width={barW}
+                    height={Math.max(0, dutyH)}
+                    fill="#0b4fd9"
+                  />
+                  <rect
+                    x={xCenter - barW / 2}
+                    y={yBase - dutyH - vatH}
+                    width={barW}
+                    height={Math.max(0, vatH)}
+                    fill="#08286e"
+                  />
+                  <rect
+                    x={xCenter - barW / 2}
+                    y={yBase - dutyH - vatH - exciseH}
+                    width={barW}
+                    height={Math.max(0, exciseH)}
+                    fill="#b8893a"
+                  />
+                  <text
+                    x={xCenter}
+                    y={height - 14}
+                    textAnchor="middle"
+                    className="fill-[#0c1b33] font-mono-ed text-[10px] font-medium"
+                  >
+                    {d.year}
+                  </text>
+                </g>
+              );
+            }
+
             const primaryVal =
               metric === 'value' ? d.total_dutiable_php : d.shipments;
             const primaryH = (primaryVal / maxVal) * plotH;
             const primaryY = pad.top + plotH - primaryH;
-
             const dutyH =
               metric === 'value'
                 ? (d.total_duties_taxes_php / maxVal) * plotH
                 : 0;
             const dutyY = pad.top + plotH - dutyH;
-            const isHovered = hoveredIdx === idx;
 
             return (
               <g
@@ -185,7 +276,6 @@ export function YearlyTrendChart({ data }: YearlyTrendChartProps) {
                 onMouseLeave={() => setHoveredIdx(null)}
                 className="cursor-pointer"
               >
-                {/* Hover highlight column */}
                 <rect
                   x={pad.left + step * idx}
                   y={pad.top}
@@ -193,7 +283,6 @@ export function YearlyTrendChart({ data }: YearlyTrendChartProps) {
                   height={plotH}
                   fill={isHovered ? '#e8efff' : 'transparent'}
                 />
-
                 {metric === 'value' ? (
                   <>
                     <rect
@@ -220,7 +309,6 @@ export function YearlyTrendChart({ data }: YearlyTrendChartProps) {
                     fill={isHovered ? '#0a44bd' : '#0b4fd9'}
                   />
                 )}
-
                 <text
                   x={xCenter}
                   y={height - 14}
@@ -238,11 +326,78 @@ export function YearlyTrendChart({ data }: YearlyTrendChartProps) {
   );
 }
 
-interface PriceDispersionChartProps {
-  commodities: CommoditySummary[];
+export function QuarterlySeasonalityChart({
+  data,
+  selectedYear,
+}: {
+  data: QuarterlySummary[];
+  selectedYear: number;
+}) {
+  if (data.length === 0) return null;
+
+  const filtered =
+    selectedYear > 0 ? data.filter((q) => q.year === selectedYear) : data;
+
+  const quarters = [1, 2, 3, 4].map((q) => {
+    const rows = filtered.filter((r) => r.quarter === q);
+    return {
+      quarter: q,
+      dutiablePhp: rows.reduce((s, r) => s + r.total_dutiable_php, 0),
+      shipments: rows.reduce((s, r) => s + r.shipments, 0),
+    };
+  });
+
+  const maxVal = Math.max(1, ...quarters.map((q) => q.dutiablePhp));
+
+  return (
+    <div className="border border-ed-ink bg-white p-5">
+      <div className="pb-3 border-b border-ed-rule flex flex-wrap items-baseline justify-between gap-2">
+        <div>
+          <p className="font-mono-ed text-[11px] font-medium uppercase tracking-[0.14em] text-ed-navy">
+            Quarterly Seasonality
+          </p>
+          <h3 className="mt-0.5 font-serif-ed text-lg font-semibold text-ed-ink">
+            {selectedYear > 0 ? `CY ${selectedYear} by Quarter` : '2012–2025 Combined by Quarter'}
+          </h3>
+        </div>
+        <span className="font-mono-ed text-[11px] uppercase tracking-[0.1em] text-ed-ink-3">
+          Dutiable Value (PHP)
+        </span>
+      </div>
+
+      <div className="mt-4 grid grid-cols-4 gap-4 max-sm:grid-cols-2">
+        {quarters.map((q) => {
+          const pct = Math.max(4, (q.dutiablePhp / maxVal) * 100);
+          return (
+            <div key={q.quarter} className="border border-ed-rule p-3 bg-ed-paper-2">
+              <div className="flex items-baseline justify-between">
+                <span className="font-mono-ed text-xs font-medium text-ed-ink">
+                  Q{q.quarter}
+                </span>
+                <span className="font-mono-ed text-[11px] text-ed-ink-3 tabular-nums">
+                  {formatCompactCount(q.shipments)}
+                </span>
+              </div>
+              <p className="mt-1.5 font-serif-ed text-xl font-bold tabular-nums text-ed-ink">
+                {formatCompactPhp(q.dutiablePhp)}
+              </p>
+              <div className="mt-2 h-2 bg-ed-paper-3">
+                <div className="h-full bg-ed-navy" style={{ width: `${pct}%` }} />
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
 }
 
-export function PriceDispersionChart({ commodities }: PriceDispersionChartProps) {
+interface PriceDispersionChartProps {
+  commodities: CommoditySummary[];
+  onSelect?: (c: CommoditySummary) => void;
+}
+
+export function PriceDispersionChart({ commodities, onSelect }: PriceDispersionChartProps) {
   const [hoveredCode, setHoveredCode] = useState<string | null>(null);
 
   const valid = commodities
@@ -258,16 +413,10 @@ export function PriceDispersionChart({ commodities }: PriceDispersionChartProps)
 
   if (valid.length === 0) return null;
 
-  const minLog = Math.log10(
-    Math.min(...valid.map((c) => c.p05_unit_price as number))
-  );
-  const maxLog = Math.log10(
-    Math.max(...valid.map((c) => c.p95_unit_price as number))
-  );
+  const minLog = Math.log10(Math.min(...valid.map((c) => c.p05_unit_price as number)));
+  const maxLog = Math.log10(Math.max(...valid.map((c) => c.p95_unit_price as number)));
   const span = Math.max(1, maxLog - minLog);
-
-  const toPct = (val: number) =>
-    ((Math.log10(val) - minLog) / span) * 100;
+  const toPct = (val: number) => ((Math.log10(val) - minLog) / span) * 100;
 
   return (
     <div className="border border-ed-ink bg-white p-6 max-md:p-4">
@@ -309,47 +458,36 @@ export function PriceDispersionChart({ commodities }: PriceDispersionChartProps)
           return (
             <div
               key={c.hs_code}
+              onClick={() => onSelect?.(c)}
               onMouseEnter={() => setHoveredCode(c.hs_code)}
               onMouseLeave={() => setHoveredCode(null)}
-              className={`py-2.5 px-2 grid grid-cols-[130px_1fr_110px] items-center gap-4 text-xs max-sm:grid-cols-[100px_1fr] transition-colors ${
-                isHovered ? 'bg-ed-paper-2' : ''
-              }`}
+              className={`py-2.5 px-2 grid grid-cols-[140px_1fr_100px] items-center gap-4 text-xs max-sm:grid-cols-[100px_1fr] transition-colors ${
+                onSelect ? 'cursor-pointer' : ''
+              } ${isHovered ? 'bg-ed-paper-2' : ''}`}
             >
               <div className="min-w-0">
-                <p className="font-mono-ed font-medium text-ed-navy truncate">
-                  {c.hs_code}
-                </p>
-                <p
-                  className="text-[11px] text-ed-ink-3 truncate"
-                  title={c.sample_description ?? ''}
-                >
+                <p className="font-mono-ed font-medium text-ed-navy truncate">{c.hs_code}</p>
+                <p className="text-[11px] text-ed-ink-3 truncate" title={c.sample_description ?? ''}>
                   {c.sample_description || '—'}
                 </p>
               </div>
 
               <div className="relative h-5 flex items-center">
                 <div className="w-full h-[2px] bg-ed-paper-3" />
-                {/* Whisker Range P05 -> P95 */}
                 <div
                   className="absolute h-[3px] bg-ed-navy-tint border-y border-ed-navy"
-                  style={{
-                    left: `${p05}%`,
-                    width: `${Math.max(1, p95 - p05)}%`,
-                  }}
+                  style={{ left: `${p05}%`, width: `${Math.max(1, p95 - p05)}%` }}
                 />
-                {/* P05 tick */}
                 <div
                   className="absolute w-1.5 h-3 bg-ed-ink -translate-x-1/2"
                   style={{ left: `${p05}%` }}
                   title={`P05: ${formatUnitPrice(c.p05_unit_price)}`}
                 />
-                {/* Median marker */}
                 <div
                   className="absolute w-2.5 h-4 bg-ed-navy -translate-x-1/2"
                   style={{ left: `${med}%` }}
                   title={`Median: ${formatUnitPrice(c.median_unit_price)}`}
                 />
-                {/* P95 tick */}
                 <div
                   className="absolute w-1.5 h-3 bg-ed-red -translate-x-1/2"
                   style={{ left: `${p95}%` }}
@@ -359,9 +497,7 @@ export function PriceDispersionChart({ commodities }: PriceDispersionChartProps)
 
               <div className="text-right font-mono-ed text-[11px] tabular-nums max-sm:hidden">
                 <span className="text-ed-ink font-medium">
-                  {spreadRatio >= 10
-                    ? `${spreadRatio.toFixed(0)}x`
-                    : `${spreadRatio.toFixed(1)}x`}
+                  {spreadRatio >= 10 ? `${spreadRatio.toFixed(0)}×` : `${spreadRatio.toFixed(1)}×`}
                 </span>
                 <span className="block text-[10px] text-ed-ink-3">P95/Med</span>
               </div>
@@ -373,19 +509,17 @@ export function PriceDispersionChart({ commodities }: PriceDispersionChartProps)
   );
 }
 
-interface RankedBarsProps {
-  title: string;
-  subtitle: string;
-  items: { label: string; value: number; secondary: string }[];
-  totalReference: number;
-}
-
 export function RankedShareChart({
   title,
   subtitle,
   items,
   totalReference,
-}: RankedBarsProps) {
+}: {
+  title: string;
+  subtitle: string;
+  items: { label: string; value: number }[];
+  totalReference: number;
+}) {
   const top = items.slice(0, 10);
   const maxVal = Math.max(1, ...top.map((i) => i.value));
 
@@ -440,24 +574,61 @@ export function CountriesAndPortsCharts({
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
       <RankedShareChart
         title="Top 10 Origin Countries"
-        subtitle="Share of Total Dutiable Value"
+        subtitle="Share of Dutiable Value"
         totalReference={totalDutiablePhp}
         items={countries.map((c) => ({
           label: c.country_origin,
           value: c.total_dutiable_php,
-          secondary: `${formatCompactCount(c.shipments)} shipments`,
         }))}
       />
       <RankedShareChart
         title="Top 10 BOC Ports of Entry"
-        subtitle="Share of Total Dutiable Value"
+        subtitle="Share of Dutiable Value"
         totalReference={totalDutiablePhp}
         items={ports.map((p) => ({
           label: p.port,
           value: p.total_dutiable_php,
-          secondary: `${formatCompactCount(p.shipments)} shipments`,
         }))}
       />
     </div>
+  );
+}
+
+export function CommoditySparkline({ points }: { points: CommodityTrendPoint[] }) {
+  if (points.length === 0) return null;
+  const maxVal = Math.max(1, ...points.map((p) => p.total_dutiable_php));
+  const width = 420;
+  const height = 110;
+  const pad = { top: 10, right: 10, bottom: 24, left: 10 };
+  const plotW = width - pad.left - pad.right;
+  const plotH = height - pad.top - pad.bottom;
+  const step = plotW / Math.max(1, points.length);
+  const barW = Math.max(8, Math.min(22, step * 0.6));
+
+  return (
+    <svg viewBox={`0 0 ${width} ${height}`} className="w-full h-auto" role="img" aria-label="Yearly value trend">
+      <line x1={pad.left} y1={pad.top + plotH} x2={width - pad.right} y2={pad.top + plotH} stroke="#0c1b33" strokeWidth={1} />
+      {points.map((pt, idx) => {
+        const h = (pt.total_dutiable_php / maxVal) * plotH;
+        const x = pad.left + step * idx + step / 2 - barW / 2;
+        return (
+          <g key={pt.year}>
+            <rect x={x} y={pad.top + plotH - h} width={barW} height={Math.max(1, h)} fill="#0b4fd9">
+              <title>{`${pt.year}: ${formatCompactPhp(pt.total_dutiable_php)} (${pt.shipments.toLocaleString()} shipments)`}</title>
+            </rect>
+            {(idx === 0 || idx === points.length - 1 || points.length <= 8) && (
+              <text
+                x={x + barW / 2}
+                y={height - 6}
+                textAnchor="middle"
+                className="fill-[#252629] font-mono-ed text-[9px]"
+              >
+                {String(pt.year).slice(-2)}
+              </text>
+            )}
+          </g>
+        );
+      })}
+    </svg>
   );
 }

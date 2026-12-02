@@ -1,70 +1,101 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowRight,
+  Download,
   ExternalLink,
   Search,
+  X,
 } from 'lucide-react';
 import {
+  CommoditySparkline,
   CountriesAndPortsCharts,
   PriceDispersionChart,
+  QuarterlySeasonalityChart,
+  RankedShareChart,
   YearlyTrendChart,
 } from './components/CustomsCharts';
 import type {
   CommoditySummary,
   CountrySummary,
   CustomsManifest,
+  HsChapterSummary,
   PortSummary,
+  PreferenceCodeSummary,
+  QuarterlySummary,
   YearlySummary,
 } from './types';
+import {
+  downloadCsv,
+  formatCompactPhp,
+  formatNumber,
+  formatUnitPrice,
+  getHsChapterLabel,
+} from './utils/customsMeta';
 
-type TabId = 'trends' | 'commodities' | 'countries' | 'notes';
+type TabId = 'trends' | 'chapters' | 'commodities' | 'countries' | 'notes';
 type CommoditySort = 'value' | 'spread' | 'low_tax';
 
-function formatCompactPhp(val: number): string {
-  if (val >= 1e12) return `₱${(val / 1e12).toFixed(2)}T`;
-  if (val >= 1e9) return `₱${(val / 1e9).toFixed(2)}B`;
-  if (val >= 1e6) return `₱${(val / 1e6).toFixed(1)}M`;
-  return new Intl.NumberFormat('en-PH', {
-    style: 'currency',
-    currency: 'PHP',
-    maximumFractionDigits: 0,
-  }).format(val);
-}
-
-function formatNumber(val: number): string {
-  return new Intl.NumberFormat('en-US').format(val);
-}
-
-function formatUnitPrice(val: number | null): string {
-  if (val === null || Number.isNaN(val)) return '—';
-  return val >= 100
-    ? new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 }).format(val)
-    : val.toFixed(4);
+function readInitialUrlState(): { tab: TabId; year: number; q: string } {
+  const params = new URLSearchParams(window.location.search);
+  const rawTab = params.get('tab') as TabId | null;
+  const validTabs: TabId[] = ['trends', 'chapters', 'commodities', 'countries', 'notes'];
+  const tab = rawTab && validTabs.includes(rawTab) ? rawTab : 'trends';
+  const year = Number(params.get('year') || '0') || 0;
+  const q = params.get('q') || '';
+  return { tab, year, q };
 }
 
 export default function App() {
+  const initial = useMemo(() => readInitialUrlState(), []);
+
   const [manifest, setManifest] = useState<CustomsManifest | null>(null);
   const [yearly, setYearly] = useState<YearlySummary[]>([]);
+  const [quarterly, setQuarterly] = useState<QuarterlySummary[]>([]);
+  const [chapters, setChapters] = useState<HsChapterSummary[]>([]);
+  const [preferences, setPreferences] = useState<PreferenceCodeSummary[]>([]);
   const [countries, setCountries] = useState<CountrySummary[]>([]);
   const [commodities, setCommodities] = useState<CommoditySummary[]>([]);
   const [ports, setPorts] = useState<PortSummary[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const [activeTab, setActiveTab] = useState<TabId>('trends');
-  const [commodityQuery, setCommodityQuery] = useState('');
+  const [activeTab, setActiveTab] = useState<TabId>(initial.tab);
+  const [selectedYear, setSelectedYear] = useState<number>(initial.year);
+  const [commodityQuery, setCommodityQuery] = useState(initial.q);
   const [commoditySort, setCommoditySort] = useState<CommoditySort>('value');
+  const [selectedCommodity, setSelectedCommodity] = useState<CommoditySummary | null>(null);
+
+  useEffect(() => {
+    const params = new URLSearchParams();
+    if (activeTab !== 'trends') params.set('tab', activeTab);
+    if (selectedYear > 0) params.set('year', String(selectedYear));
+    if (commodityQuery.trim()) params.set('q', commodityQuery.trim());
+    const qs = params.toString();
+    const nextUrl = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
+    window.history.replaceState(null, '', nextUrl);
+  }, [activeTab, selectedYear, commodityQuery]);
+
+  useEffect(() => {
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === 'Escape') setSelectedCommodity(null);
+    }
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
     async function load() {
       try {
-        const [mRes, yRes, coRes, cmRes, pRes] = await Promise.all([
+        const [mRes, yRes, coRes, cmRes, pRes, qRes, chRes, prefRes] = await Promise.all([
           fetch('/data/manifest.json'),
           fetch('/data/yearly_summary.json'),
           fetch('/data/top_countries.json'),
           fetch('/data/top_commodities.json'),
           fetch('/data/top_ports.json'),
+          fetch('/data/quarterly_summary.json'),
+          fetch('/data/hs_chapters.json'),
+          fetch('/data/preference_codes.json'),
         ]);
         if (!mRes.ok || !yRes.ok || !coRes.ok || !cmRes.ok || !pRes.ok) {
           throw new Error('Aggregated customs data files not found.');
@@ -76,12 +107,19 @@ export default function App() {
           cmRes.json() as Promise<CommoditySummary[]>,
           pRes.json() as Promise<PortSummary[]>,
         ]);
+        const qData = qRes.ok ? ((await qRes.json()) as QuarterlySummary[]) : [];
+        const chData = chRes.ok ? ((await chRes.json()) as HsChapterSummary[]) : [];
+        const prefData = prefRes.ok ? ((await prefRes.json()) as PreferenceCodeSummary[]) : [];
+
         if (!cancelled) {
           setManifest(mData);
           setYearly(yData);
           setCountries(coData);
           setCommodities(cmData);
           setPorts(pData);
+          setQuarterly(qData);
+          setChapters(chData);
+          setPreferences(prefData);
         }
       } catch (err) {
         if (!cancelled) {
@@ -97,7 +135,7 @@ export default function App() {
     };
   }, []);
 
-  const totals = useMemo(() => {
+  const allTotals = useMemo(() => {
     return yearly.reduce(
       (acc, y) => ({
         shipments: acc.shipments + y.shipments,
@@ -108,6 +146,63 @@ export default function App() {
       { shipments: 0, dutiablePhp: 0, dutiesTaxesPhp: 0, finesPhp: 0 }
     );
   }, [yearly]);
+
+  const activeHeadline = useMemo(() => {
+    if (selectedYear === 0) {
+      return { ...allTotals, yoyDutiablePct: null as number | null };
+    }
+    const idx = yearly.findIndex((y) => y.year === selectedYear);
+    const cur = yearly[idx];
+    if (!cur) return { ...allTotals, yoyDutiablePct: null as number | null };
+    const prev = idx > 0 ? yearly[idx - 1] : null;
+    const yoy =
+      prev && prev.total_dutiable_php > 0
+        ? ((cur.total_dutiable_php - prev.total_dutiable_php) / prev.total_dutiable_php) * 100
+        : null;
+    return {
+      shipments: cur.shipments,
+      dutiablePhp: cur.total_dutiable_php,
+      dutiesTaxesPhp: cur.total_duties_taxes_php,
+      finesPhp: cur.total_fines_php,
+      yoyDutiablePct: yoy,
+    };
+  }, [selectedYear, yearly, allTotals]);
+
+  const activeCountries = useMemo(() => {
+    const hasYearRows = countries.some((c) => typeof c.year === 'number');
+    if (!hasYearRows) return countries;
+    return countries.filter((c) => (c.year ?? 0) === selectedYear);
+  }, [countries, selectedYear]);
+
+  const activePorts = useMemo(() => {
+    const hasYearRows = ports.some((p) => typeof p.year === 'number');
+    if (!hasYearRows) return ports;
+    return ports.filter((p) => (p.year ?? 0) === selectedYear);
+  }, [ports, selectedYear]);
+
+  const activeChapters = useMemo(() => {
+    if (chapters.length === 0) {
+      // Fallback: derive chapters from top 120 commodities if v2 hs_chapters.json not yet synced
+      const map = new Map<string, HsChapterSummary>();
+      commodities.forEach((c) => {
+        const ch = (c.hs_chapter || c.hs_code.slice(0, 2)).padStart(2, '0');
+        const prev = map.get(ch) ?? {
+          year: 0,
+          hs_chapter: ch,
+          shipments: 0,
+          total_dutiable_php: 0,
+          total_duties_taxes_php: 0,
+        };
+        prev.shipments += c.shipments;
+        prev.total_dutiable_php += c.total_dutiable_php;
+        prev.total_duties_taxes_php += c.total_duties_taxes_php;
+        map.set(ch, prev);
+      });
+      return Array.from(map.values()).sort((a, b) => b.total_dutiable_php - a.total_dutiable_php);
+    }
+    const exact = chapters.filter((c) => c.year === selectedYear);
+    return exact.length > 0 ? exact : chapters.filter((c) => c.year === 0);
+  }, [chapters, commodities, selectedYear]);
 
   const filteredCommodities = useMemo(() => {
     const q = commodityQuery.trim().toLowerCase();
@@ -166,10 +261,10 @@ export default function App() {
       .sort((a, b) => b.total_dutiable_php - a.total_dutiable_php)
       .slice(0, 15);
 
-    const unspecifiedPort = ports.find((p) => p.port === 'UNSPECIFIED');
+    const unspecifiedPort = activePorts.find((p) => p.port === 'UNSPECIFIED');
     const unspecifiedPortPct =
-      unspecifiedPort && totals.dutiablePhp > 0
-        ? (unspecifiedPort.total_dutiable_php / totals.dutiablePhp) * 100
+      unspecifiedPort && activeHeadline.dutiablePhp > 0
+        ? (unspecifiedPort.total_dutiable_php / activeHeadline.dutiablePhp) * 100
         : 0;
 
     const zeroFineYears = yearly.filter((y) => y.total_fines_php === 0).map((y) => y.year);
@@ -180,13 +275,12 @@ export default function App() {
       unspecifiedPortPct,
       zeroFineYears,
     };
-  }, [commodities, ports, totals.dutiablePhp, yearly]);
+  }, [commodities, activePorts, activeHeadline.dutiablePhp, yearly]);
 
   return (
     <div className="min-h-svh flex flex-col bg-ed-paper font-sans-ed text-ed-ink antialiased">
       {/* Global Masthead */}
       <header className="bg-ed-paper border-b-2 border-b-ed-ink">
-        {/* Tier 1: PhaseBanner */}
         <div className="bg-ed-navy-2 text-white">
           <div className="mx-auto w-full max-w-page px-4 md:px-6 xl:px-8 py-2 text-[13px] max-md:text-[12px] flex flex-wrap items-center gap-3">
             <span className="inline-flex items-center border border-white bg-white px-2 py-[2px] font-mono-ed text-[10px] font-semibold uppercase tracking-[0.14em] text-ed-navy-2 whitespace-nowrap">
@@ -206,7 +300,6 @@ export default function App() {
           </div>
         </div>
 
-        {/* Tier 2: Logo & Utility Row */}
         <div className="mx-auto w-full max-w-page px-4 md:px-6 xl:px-8 py-5 max-md:py-3.5 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-6">
             <a
@@ -253,17 +346,45 @@ export default function App() {
       {/* PageMasthead */}
       <section className="bg-ed-paper-2 border-b border-ed-ink text-ed-ink py-12 max-md:py-7">
         <div className="mx-auto w-full max-w-page px-4 md:px-6 xl:px-8">
-          <p className="font-mono-ed text-[11px] font-medium uppercase tracking-[0.14em] text-ed-navy">
-            Philippine Bureau of Customs (e2m) · 2012–2025
-          </p>
-          <h1 className="mt-2 font-serif-ed font-bold text-[clamp(32px,5vw,56px)] leading-none tracking-[-0.02em] text-ed-ink max-md:text-[26px]">
-            Open Customs Explorer
-          </h1>
-          <p className="mt-4 max-w-2xl font-sans-ed text-lg leading-relaxed text-ed-ink-2 max-md:text-[15px] max-md:leading-snug">
-            Search and inspect Philippine import transactions, duties collected, HS code
-            unit-price spreads, origin countries, and ports of entry from BetterGov.ph&apos;s
-            public customs dataset.
-          </p>
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="font-mono-ed text-[11px] font-medium uppercase tracking-[0.14em] text-ed-navy">
+                Philippine Bureau of Customs (e2m) · 2012–2025
+              </p>
+              <h1 className="mt-2 font-serif-ed font-bold text-[clamp(32px,5vw,56px)] leading-none tracking-[-0.02em] text-ed-ink max-md:text-[26px]">
+                Open Customs Explorer
+              </h1>
+              <p className="mt-4 max-w-2xl font-sans-ed text-lg leading-relaxed text-ed-ink-2 max-md:text-[15px] max-md:leading-snug">
+                Search and inspect Philippine import transactions, duties collected, HS chapters,
+                unit-price spreads, origin countries, and ports of entry.
+              </p>
+            </div>
+
+            {/* Global Year Selector */}
+            {yearly.length > 0 && (
+              <div className="shrink-0">
+                <label
+                  htmlFor="global-year-select"
+                  className="block font-mono-ed text-[10px] font-medium uppercase tracking-[0.14em] text-ed-ink-3 mb-1.5"
+                >
+                  Filter Period
+                </label>
+                <select
+                  id="global-year-select"
+                  value={selectedYear}
+                  onChange={(e) => setSelectedYear(Number(e.target.value))}
+                  className="h-11 border border-ed-ink bg-white px-4 font-mono-ed text-xs font-medium text-ed-ink focus:outline-none focus:ring-2 focus:ring-ed-navy/20"
+                >
+                  <option value={0}>All Years (2012–2025)</option>
+                  {[...yearly].reverse().map((y) => (
+                    <option key={y.year} value={y.year}>
+                      CY {y.year}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
+          </div>
 
           {/* Headline Stats */}
           {!loading && !error && (
@@ -273,10 +394,12 @@ export default function App() {
                   Import Transactions
                 </dt>
                 <dd className="mt-2 font-serif-ed text-[32px] font-bold leading-none tracking-[-0.02em] tabular-nums text-ed-ink max-md:text-[26px]">
-                  {formatNumber(totals.shipments)}
+                  {formatNumber(activeHeadline.shipments)}
                 </dd>
                 <dd className="mt-1.5 font-sans-ed text-xs text-ed-ink-3">
-                  {yearly[0]?.year}–{yearly[yearly.length - 1]?.year} combined
+                  {selectedYear > 0
+                    ? `Calendar Year ${selectedYear}`
+                    : `${yearly[0]?.year}–${yearly[yearly.length - 1]?.year} combined`}
                 </dd>
               </div>
               <div className="p-5">
@@ -284,10 +407,21 @@ export default function App() {
                   Total Dutiable Value
                 </dt>
                 <dd className="mt-2 font-serif-ed text-[32px] font-bold leading-none tracking-[-0.02em] tabular-nums text-ed-ink max-md:text-[26px]">
-                  {formatCompactPhp(totals.dutiablePhp)}
+                  {formatCompactPhp(activeHeadline.dutiablePhp)}
                 </dd>
                 <dd className="mt-1.5 font-sans-ed text-xs text-ed-ink-3">
-                  Declared PHP customs value
+                  {activeHeadline.yoyDutiablePct !== null ? (
+                    <span
+                      className={`font-mono-ed font-medium ${
+                        activeHeadline.yoyDutiablePct >= 0 ? 'text-ed-navy' : 'text-ed-red-ink'
+                      }`}
+                    >
+                      {activeHeadline.yoyDutiablePct >= 0 ? '+' : ''}
+                      {activeHeadline.yoyDutiablePct.toFixed(1)}% YoY
+                    </span>
+                  ) : (
+                    'Declared PHP customs value'
+                  )}
                 </dd>
               </div>
               <div className="p-5">
@@ -295,10 +429,12 @@ export default function App() {
                   Duties &amp; Taxes
                 </dt>
                 <dd className="mt-2 font-serif-ed text-[32px] font-bold leading-none tracking-[-0.02em] tabular-nums text-ed-navy max-md:text-[26px]">
-                  {formatCompactPhp(totals.dutiesTaxesPhp)}
+                  {formatCompactPhp(activeHeadline.dutiesTaxesPhp)}
                 </dd>
                 <dd className="mt-1.5 font-sans-ed text-xs text-ed-ink-3">
-                  Duties, VAT, and excise collected
+                  {activeHeadline.dutiablePhp > 0
+                    ? `${((activeHeadline.dutiesTaxesPhp / activeHeadline.dutiablePhp) * 100).toFixed(1)}% effective rate`
+                    : 'Duties, VAT, and excise'}
                 </dd>
               </div>
               <div className="p-5">
@@ -306,7 +442,7 @@ export default function App() {
                   Fines &amp; Penalties
                 </dt>
                 <dd className="mt-2 font-serif-ed text-[32px] font-bold leading-none tracking-[-0.02em] tabular-nums text-ed-red-ink max-md:text-[26px]">
-                  {formatCompactPhp(totals.finesPhp)}
+                  {formatCompactPhp(activeHeadline.finesPhp)}
                 </dd>
                 <dd className="mt-1.5 font-sans-ed text-xs text-ed-ink-3">
                   Recorded customs penalties
@@ -319,7 +455,6 @@ export default function App() {
 
       <main className="grow bg-ed-paper py-10 max-md:py-6">
         <div className="mx-auto w-full max-w-page px-4 md:px-6 xl:px-8 space-y-10">
-          {/* Notice Panel */}
           {manifest && (
             <div
               role="status"
@@ -360,73 +495,57 @@ export default function App() {
                 aria-label="Customs data views"
                 className="flex flex-wrap border-b border-ed-ink"
               >
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={activeTab === 'trends'}
-                  onClick={() => setActiveTab('trends')}
-                  className={`cursor-pointer px-5 py-3 font-serif-ed text-sm font-semibold transition-colors border-t border-x -mb-px ${
-                    activeTab === 'trends'
-                      ? 'border-ed-ink bg-ed-navy text-white'
-                      : 'border-transparent bg-transparent text-ed-ink-2 hover:bg-ed-navy-tint hover:text-ed-navy'
-                  }`}
-                >
-                  Yearly Trends (2012–2025)
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={activeTab === 'commodities'}
-                  onClick={() => setActiveTab('commodities')}
-                  className={`cursor-pointer px-5 py-3 font-serif-ed text-sm font-semibold transition-colors border-t border-x -mb-px ${
-                    activeTab === 'commodities'
-                      ? 'border-ed-ink bg-ed-navy text-white'
-                      : 'border-transparent bg-transparent text-ed-ink-2 hover:bg-ed-navy-tint hover:text-ed-navy'
-                  }`}
-                >
-                  HS Codes &amp; Price Dispersion
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={activeTab === 'countries'}
-                  onClick={() => setActiveTab('countries')}
-                  className={`cursor-pointer px-5 py-3 font-serif-ed text-sm font-semibold transition-colors border-t border-x -mb-px ${
-                    activeTab === 'countries'
-                      ? 'border-ed-ink bg-ed-navy text-white'
-                      : 'border-transparent bg-transparent text-ed-ink-2 hover:bg-ed-navy-tint hover:text-ed-navy'
-                  }`}
-                >
-                  Origin Countries &amp; Ports
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={activeTab === 'notes'}
-                  onClick={() => setActiveTab('notes')}
-                  className={`cursor-pointer px-5 py-3 font-serif-ed text-sm font-semibold transition-colors border-t border-x -mb-px ${
-                    activeTab === 'notes'
-                      ? 'border-ed-ink bg-ed-navy text-white'
-                      : 'border-transparent bg-transparent text-ed-ink-2 hover:bg-ed-navy-tint hover:text-ed-navy'
-                  }`}
-                >
-                  Data Notes &amp; Outliers
-                </button>
+                {(
+                  [
+                    ['trends', 'Yearly Trends & Tax Mix'],
+                    ['chapters', 'HS Chapters & Agreements'],
+                    ['commodities', 'HS Codes & Price Spread'],
+                    ['countries', 'Origin Countries & Ports'],
+                    ['notes', 'Data Notes & Outliers'],
+                  ] as [TabId, string][]
+                ).map(([id, label]) => (
+                  <button
+                    key={id}
+                    type="button"
+                    role="tab"
+                    aria-selected={activeTab === id}
+                    onClick={() => setActiveTab(id)}
+                    className={`cursor-pointer px-5 py-3 font-serif-ed text-sm font-semibold transition-colors border-t border-x -mb-px ${
+                      activeTab === id
+                        ? 'border-ed-ink bg-ed-navy text-white'
+                        : 'border-transparent bg-transparent text-ed-ink-2 hover:bg-ed-navy-tint hover:text-ed-navy'
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ))}
               </div>
 
-              {/* Tab 1: Yearly Trends */}
+              {/* Tab 1: Yearly Trends & Tax Mix */}
               {activeTab === 'trends' && (
                 <section aria-label="Yearly Import Trends" className="space-y-10">
                   <YearlyTrendChart data={yearly} />
 
+                  <QuarterlySeasonalityChart data={quarterly} selectedYear={selectedYear} />
+
                   <div>
-                    <div className="mb-6 flex flex-wrap items-baseline gap-x-4 gap-y-1 max-md:mb-3">
+                    <div className="mb-5 flex flex-wrap items-center gap-4 max-md:mb-3">
                       <h2 className="font-serif-ed text-[24px] font-semibold leading-tight tracking-[-0.01em] text-ed-ink max-md:text-[19px]">
                         Year-by-Year Breakdown
                       </h2>
-                      <span className="md:ml-auto font-sans-ed text-[13px] text-ed-ink-3 max-md:w-full max-md:text-xs">
-                        Values in Philippine Pesos (PHP)
-                      </span>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          downloadCsv(
+                            'boc-yearly-summary.csv',
+                            yearly as unknown as Record<string, unknown>[]
+                          )
+                        }
+                        className="ml-auto inline-flex items-center gap-1.5 border border-ed-navy px-3 py-1.5 font-mono-ed text-[11px] uppercase tracking-[0.08em] text-ed-navy hover:bg-ed-navy hover:text-white transition-colors cursor-pointer"
+                      >
+                        <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                        Download CSV
+                      </button>
                     </div>
 
                     <div className="overflow-x-auto border-y border-ed-ink">
@@ -437,30 +556,146 @@ export default function App() {
                             <th className="px-4 py-3 text-right">Shipments</th>
                             <th className="px-4 py-3 text-right">Dutiable Value</th>
                             <th className="px-4 py-3 text-right">Duties &amp; Taxes</th>
+                            <th className="px-4 py-3 text-right">Eff. Tax</th>
                             <th className="px-4 py-3 text-right">Fines</th>
                             <th className="px-4 py-3 text-right">HS Codes</th>
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-ed-rule">
-                          {yearly.map((y) => (
-                            <tr key={y.year} className="hover:bg-ed-paper-2/60 transition-colors">
-                              <td className="px-4 py-3 font-mono-ed text-xs font-medium text-ed-ink tabular-nums">
-                                {y.year}
+                          {yearly.map((y) => {
+                            const effTax =
+                              y.total_dutiable_php > 0
+                                ? (y.total_duties_taxes_php / y.total_dutiable_php) * 100
+                                : 0;
+                            return (
+                              <tr
+                                key={y.year}
+                                onClick={() => setSelectedYear(y.year)}
+                                className={`cursor-pointer hover:bg-ed-paper-2/60 transition-colors ${
+                                  selectedYear === y.year ? 'bg-ed-navy-tint/50' : ''
+                                }`}
+                              >
+                                <td className="px-4 py-3 font-mono-ed text-xs font-medium text-ed-ink tabular-nums">
+                                  {y.year}
+                                </td>
+                                <td className="px-4 py-3 text-right font-mono-ed text-xs tabular-nums text-ed-ink-2">
+                                  {formatNumber(y.shipments)}
+                                </td>
+                                <td className="px-4 py-3 text-right font-mono-ed text-xs font-medium tabular-nums text-ed-ink">
+                                  {formatCompactPhp(y.total_dutiable_php)}
+                                </td>
+                                <td className="px-4 py-3 text-right font-mono-ed text-xs font-medium tabular-nums text-ed-navy">
+                                  {formatCompactPhp(y.total_duties_taxes_php)}
+                                </td>
+                                <td className="px-4 py-3 text-right font-mono-ed text-xs tabular-nums text-ed-ink-2">
+                                  {effTax.toFixed(1)}%
+                                </td>
+                                <td className="px-4 py-3 text-right font-mono-ed text-xs tabular-nums text-ed-red-ink">
+                                  {formatCompactPhp(y.total_fines_php)}
+                                </td>
+                                <td className="px-4 py-3 text-right font-mono-ed text-xs tabular-nums text-ed-ink-2">
+                                  {formatNumber(y.unique_hs_codes)}
+                                </td>
+                              </tr>
+                            );
+                          })}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </section>
+              )}
+
+              {/* Tab 2: HS Chapters & Trade Agreements */}
+              {activeTab === 'chapters' && (
+                <section aria-label="HS Chapters and Trade Agreements" className="space-y-10">
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                    <RankedShareChart
+                      title={`Top 10 HS Chapters (${selectedYear > 0 ? `CY ${selectedYear}` : 'All Years'})`}
+                      subtitle="2-Digit Commodity Groups"
+                      totalReference={activeHeadline.dutiablePhp}
+                      items={activeChapters.map((c) => ({
+                        label: `Ch. ${c.hs_chapter}: ${getHsChapterLabel(c.hs_chapter)}`,
+                        value: c.total_dutiable_php,
+                      }))}
+                    />
+
+                    {preferences.length > 0 ? (
+                      <RankedShareChart
+                        title="Preferential Trade Agreements"
+                        subtitle="By preference_code (2012–2025)"
+                        totalReference={allTotals.dutiablePhp}
+                        items={preferences.map((p) => ({
+                          label: p.preference_code,
+                          value: p.total_dutiable_php,
+                        }))}
+                      />
+                    ) : (
+                      <div className="border border-ed-rule bg-ed-paper-2 p-6 flex flex-col justify-center">
+                        <p className="font-mono-ed text-[11px] uppercase tracking-[0.14em] text-ed-navy">
+                          FTA Breakdown Pending Next Sync
+                        </p>
+                        <p className="mt-2 font-sans-ed text-sm text-ed-ink-2">
+                          Preferential trade agreement totals (e.g., AFTA, ACFTA, JPEPA) populate
+                          automatically on the next weekly DuckDB sync.
+                        </p>
+                      </div>
+                    )}
+                  </div>
+
+                  <div>
+                    <div className="mb-5 flex flex-wrap items-center gap-4">
+                      <h2 className="font-serif-ed text-[24px] font-semibold leading-tight tracking-[-0.01em] text-ed-ink max-md:text-[19px]">
+                        HS Chapter Summary ({selectedYear > 0 ? `CY ${selectedYear}` : '2012–2025'})
+                      </h2>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          downloadCsv(
+                            `boc-hs-chapters-${selectedYear || 'all'}.csv`,
+                            activeChapters.map((c) => ({
+                              chapter: c.hs_chapter,
+                              name: getHsChapterLabel(c.hs_chapter),
+                              shipments: c.shipments,
+                              dutiable_php: c.total_dutiable_php,
+                              duties_taxes_php: c.total_duties_taxes_php,
+                            }))
+                          )
+                        }
+                        className="ml-auto inline-flex items-center gap-1.5 border border-ed-navy px-3 py-1.5 font-mono-ed text-[11px] uppercase tracking-[0.08em] text-ed-navy hover:bg-ed-navy hover:text-white transition-colors cursor-pointer"
+                      >
+                        <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                        Download CSV
+                      </button>
+                    </div>
+                    <div className="overflow-x-auto border-y border-ed-ink">
+                      <table className="w-full text-left font-sans-ed text-sm">
+                        <thead className="border-b border-ed-ink bg-ed-paper-2 font-mono-ed text-[11px] font-medium uppercase tracking-[0.12em] text-ed-ink-3">
+                          <tr>
+                            <th className="px-4 py-3">Chapter</th>
+                            <th className="px-4 py-3">Category</th>
+                            <th className="px-4 py-3 text-right">Shipments</th>
+                            <th className="px-4 py-3 text-right">Dutiable Value</th>
+                            <th className="px-4 py-3 text-right">Duties &amp; Taxes</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-ed-rule">
+                          {activeChapters.map((c) => (
+                            <tr key={c.hs_chapter} className="hover:bg-ed-paper-2/60">
+                              <td className="px-4 py-2.5 font-mono-ed text-xs font-medium text-ed-navy">
+                                {c.hs_chapter}
                               </td>
-                              <td className="px-4 py-3 text-right font-mono-ed text-xs tabular-nums text-ed-ink-2">
-                                {formatNumber(y.shipments)}
+                              <td className="px-4 py-2.5 text-xs font-medium text-ed-ink">
+                                {getHsChapterLabel(c.hs_chapter)}
                               </td>
-                              <td className="px-4 py-3 text-right font-mono-ed text-xs font-medium tabular-nums text-ed-ink">
-                                {formatCompactPhp(y.total_dutiable_php)}
+                              <td className="px-4 py-2.5 text-right font-mono-ed text-xs tabular-nums text-ed-ink-2">
+                                {formatNumber(c.shipments)}
                               </td>
-                              <td className="px-4 py-3 text-right font-mono-ed text-xs font-medium tabular-nums text-ed-navy">
-                                {formatCompactPhp(y.total_duties_taxes_php)}
+                              <td className="px-4 py-2.5 text-right font-mono-ed text-xs font-medium tabular-nums text-ed-ink">
+                                {formatCompactPhp(c.total_dutiable_php)}
                               </td>
-                              <td className="px-4 py-3 text-right font-mono-ed text-xs tabular-nums text-ed-red-ink">
-                                {formatCompactPhp(y.total_fines_php)}
-                              </td>
-                              <td className="px-4 py-3 text-right font-mono-ed text-xs tabular-nums text-ed-ink-2">
-                                {formatNumber(y.unique_hs_codes)}
+                              <td className="px-4 py-2.5 text-right font-mono-ed text-xs tabular-nums text-ed-navy">
+                                {formatCompactPhp(c.total_duties_taxes_php)}
                               </td>
                             </tr>
                           ))}
@@ -471,16 +706,41 @@ export default function App() {
                 </section>
               )}
 
-              {/* Tab 2: HS Codes & Price Dispersion */}
+              {/* Tab 3: HS Codes & Price Dispersion */}
               {activeTab === 'commodities' && (
                 <section aria-label="HS Codes and Price Dispersion" className="space-y-6">
-                  <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                    <h2 className="font-serif-ed text-[24px] font-semibold leading-tight tracking-[-0.01em] text-ed-ink max-md:text-[19px]">
-                      Top 120 HS Codes &amp; Unit-Price Spread
-                    </h2>
-                    <span className="md:ml-auto font-sans-ed text-[13px] text-ed-ink-3">
-                      Showing {filteredCommodities.length} of {commodities.length} HS codes
-                    </span>
+                  <div className="flex flex-wrap items-center gap-4">
+                    <div>
+                      <h2 className="font-serif-ed text-[24px] font-semibold leading-tight tracking-[-0.01em] text-ed-ink max-md:text-[19px]">
+                        Top 120 HS Codes &amp; Unit-Price Spread
+                      </h2>
+                      <p className="text-xs text-ed-ink-3 mt-0.5">
+                        Showing {filteredCommodities.length} of {commodities.length} HS codes ·
+                        Click any row to inspect details
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        downloadCsv(
+                          'boc-top-commodities.csv',
+                          filteredCommodities.map((c) => ({
+                            hs_code: c.hs_code,
+                            description: c.sample_description ?? '',
+                            shipments: c.shipments,
+                            dutiable_php: c.total_dutiable_php,
+                            duties_taxes_php: c.total_duties_taxes_php,
+                            p05_unit_price: c.p05_unit_price,
+                            median_unit_price: c.median_unit_price,
+                            p95_unit_price: c.p95_unit_price,
+                          }))
+                        )
+                      }
+                      className="ml-auto inline-flex items-center gap-1.5 border border-ed-navy px-3 py-1.5 font-mono-ed text-[11px] uppercase tracking-[0.08em] text-ed-navy hover:bg-ed-navy hover:text-white transition-colors cursor-pointer"
+                    >
+                      <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                      Download CSV
+                    </button>
                   </div>
 
                   {/* Square-cornered Search + Sort Bar */}
@@ -538,7 +798,10 @@ export default function App() {
                   </div>
 
                   {filteredCommodities.length > 0 && (
-                    <PriceDispersionChart commodities={filteredCommodities} />
+                    <PriceDispersionChart
+                      commodities={filteredCommodities}
+                      onSelect={(c) => setSelectedCommodity(c)}
+                    />
                   )}
 
                   {filteredCommodities.length === 0 ? (
@@ -570,7 +833,8 @@ export default function App() {
                           {filteredCommodities.map((c) => (
                             <tr
                               key={c.hs_code}
-                              className="hover:bg-ed-paper-2/60 transition-colors"
+                              onClick={() => setSelectedCommodity(c)}
+                              className="cursor-pointer hover:bg-ed-paper-2/80 transition-colors"
                             >
                               <td className="px-4 py-3 font-mono-ed text-xs font-medium text-ed-navy">
                                 {c.hs_code}
@@ -605,105 +869,121 @@ export default function App() {
                 </section>
               )}
 
-              {/* Tab 3: Origin Countries & Ports */}
+              {/* Tab 4: Origin Countries & Ports */}
               {activeTab === 'countries' && (
-                <section
-                  aria-label="Origin Countries and Ports of Entry"
-                  className="space-y-10"
-                >
+                <section aria-label="Origin Countries and Ports of Entry" className="space-y-10">
                   <CountriesAndPortsCharts
-                    countries={countries}
-                    ports={ports}
-                    totalDutiablePhp={totals.dutiablePhp}
+                    countries={activeCountries}
+                    ports={activePorts}
+                    totalDutiablePhp={activeHeadline.dutiablePhp}
                   />
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
-                  <div>
-                    <div className="mb-5 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                      <h2 className="font-serif-ed text-[24px] font-semibold leading-tight tracking-[-0.01em] text-ed-ink max-md:text-[19px]">
-                        Top 30 Origin Countries
-                      </h2>
-                      <span className="md:ml-auto font-sans-ed text-[13px] text-ed-ink-3">
-                        Ranked by dutiable value
-                      </span>
-                    </div>
-                    <div className="overflow-x-auto border-y border-ed-ink">
-                      <table className="w-full text-left font-sans-ed text-sm">
-                        <thead className="border-b border-ed-ink bg-ed-paper-2 font-mono-ed text-[11px] font-medium uppercase tracking-[0.12em] text-ed-ink-3">
-                          <tr>
-                            <th className="px-4 py-3">Country</th>
-                            <th className="px-4 py-3 text-right">Shipments</th>
-                            <th className="px-4 py-3 text-right">Dutiable Value</th>
-                          </tr>
-                        </thead>
-                        <tbody className="divide-y divide-ed-rule">
-                          {countries.map((co) => (
-                            <tr
-                              key={co.country_origin}
-                              className="hover:bg-ed-paper-2/60 transition-colors"
-                            >
-                              <td className="px-4 py-2.5 font-mono-ed text-xs font-medium text-ed-ink">
-                                {co.country_origin}
-                              </td>
-                              <td className="px-4 py-2.5 text-right font-mono-ed text-xs tabular-nums text-ed-ink-2">
-                                {formatNumber(co.shipments)}
-                              </td>
-                              <td className="px-4 py-2.5 text-right font-mono-ed text-xs font-medium tabular-nums text-ed-ink">
-                                {formatCompactPhp(co.total_dutiable_php)}
-                              </td>
+                    <div>
+                      <div className="mb-5 flex flex-wrap items-center gap-3">
+                        <h2 className="font-serif-ed text-[24px] font-semibold leading-tight tracking-[-0.01em] text-ed-ink max-md:text-[19px]">
+                          Origin Countries ({selectedYear > 0 ? `CY ${selectedYear}` : 'Top 30'})
+                        </h2>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            downloadCsv(
+                              `boc-countries-${selectedYear || 'all'}.csv`,
+                              activeCountries as unknown as Record<string, unknown>[]
+                            )
+                          }
+                          className="ml-auto inline-flex items-center gap-1.5 border border-ed-navy px-2.5 py-1 font-mono-ed text-[10px] uppercase tracking-[0.08em] text-ed-navy hover:bg-ed-navy hover:text-white transition-colors cursor-pointer"
+                        >
+                          <Download className="w-3 h-3" aria-hidden="true" />
+                          CSV
+                        </button>
+                      </div>
+                      <div className="overflow-x-auto border-y border-ed-ink">
+                        <table className="w-full text-left font-sans-ed text-sm">
+                          <thead className="border-b border-ed-ink bg-ed-paper-2 font-mono-ed text-[11px] font-medium uppercase tracking-[0.12em] text-ed-ink-3">
+                            <tr>
+                              <th className="px-4 py-3">Country</th>
+                              <th className="px-4 py-3 text-right">Shipments</th>
+                              <th className="px-4 py-3 text-right">Dutiable Value</th>
                             </tr>
-                          ))}
-                        </tbody>
-                      </table>
+                          </thead>
+                          <tbody className="divide-y divide-ed-rule">
+                            {activeCountries.map((co) => (
+                              <tr
+                                key={co.country_origin}
+                                className="hover:bg-ed-paper-2/60 transition-colors"
+                              >
+                                <td className="px-4 py-2.5 font-mono-ed text-xs font-medium text-ed-ink">
+                                  {co.country_origin}
+                                </td>
+                                <td className="px-4 py-2.5 text-right font-mono-ed text-xs tabular-nums text-ed-ink-2">
+                                  {formatNumber(co.shipments)}
+                                </td>
+                                <td className="px-4 py-2.5 text-right font-mono-ed text-xs font-medium tabular-nums text-ed-ink">
+                                  {formatCompactPhp(co.total_dutiable_php)}
+                                </td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
                     </div>
-                  </div>
 
-                  <div>
-                    <div className="mb-5 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                      <h2 className="font-serif-ed text-[24px] font-semibold leading-tight tracking-[-0.01em] text-ed-ink max-md:text-[19px]">
-                        Top 25 BOC Ports of Entry
-                      </h2>
-                      <span className="md:ml-auto font-sans-ed text-[13px] text-ed-ink-3">
-                        Ranked by dutiable value
-                      </span>
-                    </div>
-                    <div className="overflow-x-auto border-y border-ed-ink">
-                      <table className="w-full text-left font-sans-ed text-sm">
-                        <thead className="border-b border-ed-ink bg-ed-paper-2 font-mono-ed text-[11px] font-medium uppercase tracking-[0.12em] text-ed-ink-3">
-                          <tr>
-                            <th className="px-4 py-3">Port</th>
-                            <th className="px-4 py-3 text-right">Shipments</th>
-                            <th className="px-4 py-3 text-right">Dutiable Value</th>
-                          </tr>
-                        </thead>
-                        <tbody className="divide-y divide-ed-rule">
-                          {ports.map((p) => (
-                            <tr
-                              key={p.port}
-                              className="hover:bg-ed-paper-2/60 transition-colors"
-                            >
-                              <td className="px-4 py-2.5 font-sans-ed text-xs font-medium text-ed-ink">
-                                {p.port}
-                              </td>
-                              <td className="px-4 py-2.5 text-right font-mono-ed text-xs tabular-nums text-ed-ink-2">
-                                {formatNumber(p.shipments)}
-                              </td>
-                              <td className="px-4 py-2.5 text-right font-mono-ed text-xs font-medium tabular-nums text-ed-ink">
-                                {formatCompactPhp(p.total_dutiable_php)}
-                              </td>
+                    <div>
+                      <div className="mb-5 flex flex-wrap items-center gap-3">
+                        <h2 className="font-serif-ed text-[24px] font-semibold leading-tight tracking-[-0.01em] text-ed-ink max-md:text-[19px]">
+                          BOC Ports of Entry ({selectedYear > 0 ? `CY ${selectedYear}` : 'Top 25'})
+                        </h2>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            downloadCsv(
+                              `boc-ports-${selectedYear || 'all'}.csv`,
+                              activePorts as unknown as Record<string, unknown>[]
+                            )
+                          }
+                          className="ml-auto inline-flex items-center gap-1.5 border border-ed-navy px-2.5 py-1 font-mono-ed text-[10px] uppercase tracking-[0.08em] text-ed-navy hover:bg-ed-navy hover:text-white transition-colors cursor-pointer"
+                        >
+                          <Download className="w-3 h-3" aria-hidden="true" />
+                          CSV
+                        </button>
+                      </div>
+                      <div className="overflow-x-auto border-y border-ed-ink">
+                        <table className="w-full text-left font-sans-ed text-sm">
+                          <thead className="border-b border-ed-ink bg-ed-paper-2 font-mono-ed text-[11px] font-medium uppercase tracking-[0.12em] text-ed-ink-3">
+                            <tr>
+                              <th className="px-4 py-3">Port</th>
+                              <th className="px-4 py-3 text-right">Shipments</th>
+                              <th className="px-4 py-3 text-right">Dutiable Value</th>
                             </tr>
-                          ))}
-                        </tbody>
-                      </table>
+                          </thead>
+                          <tbody className="divide-y divide-ed-rule">
+                            {activePorts.map((p) => (
+                              <tr
+                                key={p.port}
+                                className="hover:bg-ed-paper-2/60 transition-colors"
+                              >
+                                <td className="px-4 py-2.5 font-sans-ed text-xs font-medium text-ed-ink">
+                                  {p.port}
+                                </td>
+                                <td className="px-4 py-2.5 text-right font-mono-ed text-xs tabular-nums text-ed-ink-2">
+                                  {formatNumber(p.shipments)}
+                                </td>
+                                <td className="px-4 py-2.5 text-right font-mono-ed text-xs font-medium tabular-nums text-ed-ink">
+                                  {formatCompactPhp(p.total_dutiable_php)}
+                                </td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
                     </div>
-                  </div>
                   </div>
                 </section>
               )}
 
-              {/* Tab 4: Data Notes & Outliers */}
+              {/* Tab 5: Data Notes & Outliers */}
               {activeTab === 'notes' && (
                 <section aria-label="Data Notes and Statistical Outliers" className="space-y-10">
-                  {/* Methodology Notice */}
                   <div className="border-l-4 border-ed-navy bg-ed-paper-2 p-6 max-md:p-5">
                     <p className="font-mono-ed text-[11px] font-medium uppercase tracking-[0.14em] text-ed-navy">
                       Methodology &amp; Interpretation
@@ -720,7 +1000,6 @@ export default function App() {
                     </p>
                   </div>
 
-                  {/* Source Data Completeness */}
                   <div>
                     <div className="mb-5 flex flex-wrap items-baseline gap-x-4 gap-y-1">
                       <h2 className="font-serif-ed text-[24px] font-semibold leading-tight tracking-[-0.01em] text-ed-ink max-md:text-[19px]">
@@ -740,11 +1019,11 @@ export default function App() {
                           {dataInsights.unspecifiedPortPct.toFixed(1)}%
                         </p>
                         <p className="mt-1.5 font-sans-ed text-sm text-ed-ink-2">
-                          Share of total dutiable value where the{' '}
+                          Share of dutiable value where the{' '}
                           <code className="font-mono-ed text-xs bg-ed-paper-2 px-1.5 py-0.5">
                             port
                           </code>{' '}
-                          field is blank or unspecified in the source records.
+                          field is blank or unspecified in the selected period.
                         </p>
                       </div>
 
@@ -766,7 +1045,6 @@ export default function App() {
                     </div>
                   </div>
 
-                  {/* Outlier Tables */}
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
                     <div>
                       <div className="mb-5 flex flex-wrap items-baseline gap-x-4 gap-y-1">
@@ -790,7 +1068,11 @@ export default function App() {
                           </thead>
                           <tbody className="divide-y divide-ed-rule">
                             {dataInsights.highSpread.map((c) => (
-                              <tr key={c.hs_code} className="hover:bg-ed-paper-2/60">
+                              <tr
+                                key={c.hs_code}
+                                onClick={() => setSelectedCommodity(c)}
+                                className="cursor-pointer hover:bg-ed-paper-2/60"
+                              >
                                 <td className="px-4 py-2.5 font-mono-ed text-xs font-medium text-ed-navy">
                                   {c.hs_code}
                                 </td>
@@ -839,7 +1121,11 @@ export default function App() {
                           </thead>
                           <tbody className="divide-y divide-ed-rule">
                             {dataInsights.lowEffectiveTax.map((c) => (
-                              <tr key={c.hs_code} className="hover:bg-ed-paper-2/60">
+                              <tr
+                                key={c.hs_code}
+                                onClick={() => setSelectedCommodity(c)}
+                                className="cursor-pointer hover:bg-ed-paper-2/60"
+                              >
                                 <td className="px-4 py-2.5 font-mono-ed text-xs font-medium text-ed-navy">
                                   {c.hs_code}
                                 </td>
@@ -868,6 +1154,117 @@ export default function App() {
           )}
         </div>
       </main>
+
+      {/* HS Code Detail Drawer */}
+      {selectedCommodity && (
+        <div
+          className="fixed inset-0 z-50 flex justify-end bg-ed-ink/40"
+          onClick={() => setSelectedCommodity(null)}
+        >
+          <aside
+            aria-label="HS Code Detail"
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-lg bg-white border-l-2 border-ed-ink h-full overflow-y-auto p-6 flex flex-col gap-6"
+          >
+            <div className="flex items-start justify-between gap-4 border-b border-ed-ink pb-4">
+              <div>
+                <p className="font-mono-ed text-[11px] uppercase tracking-[0.14em] text-ed-navy">
+                  HS Chapter {(selectedCommodity.hs_chapter || selectedCommodity.hs_code.slice(0, 2)).padStart(2, '0')} ·{' '}
+                  {getHsChapterLabel(selectedCommodity.hs_chapter || selectedCommodity.hs_code.slice(0, 2))}
+                </p>
+                <h2 className="mt-1 font-mono-ed text-2xl font-bold text-ed-ink">
+                  {selectedCommodity.hs_code}
+                </h2>
+                <p className="mt-1 font-sans-ed text-sm text-ed-ink-2">
+                  {selectedCommodity.sample_description || 'No description available'}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedCommodity(null)}
+                aria-label="Close detail drawer"
+                className="cursor-pointer border border-ed-ink p-2 text-ed-ink hover:bg-ed-navy hover:text-white transition-colors"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <dl className="grid grid-cols-2 gap-4 border-y border-ed-rule py-4">
+              <div>
+                <dt className="font-mono-ed text-[10px] uppercase tracking-[0.12em] text-ed-ink-3">
+                  Shipments
+                </dt>
+                <dd className="mt-1 font-serif-ed text-xl font-bold tabular-nums text-ed-ink">
+                  {formatNumber(selectedCommodity.shipments)}
+                </dd>
+              </div>
+              <div>
+                <dt className="font-mono-ed text-[10px] uppercase tracking-[0.12em] text-ed-ink-3">
+                  Dutiable Value
+                </dt>
+                <dd className="mt-1 font-serif-ed text-xl font-bold tabular-nums text-ed-ink">
+                  {formatCompactPhp(selectedCommodity.total_dutiable_php)}
+                </dd>
+              </div>
+              <div>
+                <dt className="font-mono-ed text-[10px] uppercase tracking-[0.12em] text-ed-ink-3">
+                  Duties &amp; Taxes
+                </dt>
+                <dd className="mt-1 font-serif-ed text-xl font-bold tabular-nums text-ed-navy">
+                  {formatCompactPhp(selectedCommodity.total_duties_taxes_php)}
+                </dd>
+              </div>
+              <div>
+                <dt className="font-mono-ed text-[10px] uppercase tracking-[0.12em] text-ed-ink-3">
+                  Effective Tax Rate
+                </dt>
+                <dd className="mt-1 font-serif-ed text-xl font-bold tabular-nums text-ed-ink">
+                  {selectedCommodity.total_dutiable_php > 0
+                    ? `${((selectedCommodity.total_duties_taxes_php / selectedCommodity.total_dutiable_php) * 100).toFixed(2)}%`
+                    : '—'}
+                </dd>
+              </div>
+            </dl>
+
+            <div>
+              <h3 className="font-mono-ed text-[11px] uppercase tracking-[0.14em] text-ed-ink-3 mb-2">
+                Unit-Price Distribution
+              </h3>
+              <div className="grid grid-cols-3 border border-ed-rule divide-x divide-ed-rule bg-ed-paper-2 text-center">
+                <div className="p-3">
+                  <span className="block font-mono-ed text-[10px] text-ed-ink-3">P05</span>
+                  <span className="mt-1 block font-mono-ed text-xs font-semibold tabular-nums">
+                    {formatUnitPrice(selectedCommodity.p05_unit_price)}
+                  </span>
+                </div>
+                <div className="p-3">
+                  <span className="block font-mono-ed text-[10px] text-ed-navy">MEDIAN</span>
+                  <span className="mt-1 block font-mono-ed text-xs font-bold tabular-nums text-ed-navy">
+                    {formatUnitPrice(selectedCommodity.median_unit_price)}
+                  </span>
+                </div>
+                <div className="p-3">
+                  <span className="block font-mono-ed text-[10px] text-ed-red-ink">P95</span>
+                  <span className="mt-1 block font-mono-ed text-xs font-semibold tabular-nums text-ed-red-ink">
+                    {formatUnitPrice(selectedCommodity.p95_unit_price)}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {selectedCommodity.yearly_trend && selectedCommodity.yearly_trend.length > 0 && (
+              <div>
+                <h3 className="font-mono-ed text-[11px] uppercase tracking-[0.14em] text-ed-ink-3 mb-2">
+                  Annual Dutiable Value Trend
+                </h3>
+                <div className="border border-ed-rule p-3 bg-white">
+                  <CommoditySparkline points={selectedCommodity.yearly_trend} />
+                </div>
+              </div>
+            )}
+          </aside>
+        </div>
+      )}
 
       {/* Editorial Navy-Ink Footer */}
       <footer className="mt-20 bg-ed-navy-ink pb-7 pt-[60px] font-sans-ed text-[13px] text-white/75 max-md:mt-12 max-md:pb-6 max-md:pt-10">
