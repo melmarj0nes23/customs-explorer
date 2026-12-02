@@ -1,0 +1,226 @@
+[
+  {
+    "year": 2012,
+    "quarter": 1,
+    "shipments": 272142,
+    "total_dutiable_php": 541857915142.0,
+    "total_duties_taxes_php": 65878438581.0
+  },
+  {
+    "year": 2012,
+    "quarter": 2,
+    "shipments": 297919,
+    "total_dutiable_php": 585711800137.0,
+    "total_duties_taxes_php": 73741046726.0
+  },
+  {
+    "year": 2012,
+    "quarter": 3,
+    "shipments": 310634,
+    "total_dutiable_php": 544663016950.0,
+    "total_duties_taxes_php": 68041917822.0
+  },
+  {
+    "year": 2012,
+    "quarter": 4,
+    "shipments": 312933,
+    "total_dutiable_php": 578229064880.0,
+    "total_duties_taxes_php": 69792487007.0
+  },
+  {
+    "year": 2013,
+    "quarter": 1,
+    "shipments": 279382,
+    "total_dutiable_php": 563659088311.0,
+    "total_duties_taxes_php": 67456252990.0
+  },
+  {
+    "year": 2013,
+    "quarter": 2,
+    "shipments": 314214,
+    "total_dutiable_php": 610423917735.0,
+    "total_duties_taxes_php": 74621806492.0
+  },
+  {
+    "year": 2013,
+    "quarter": 3,
+    "shipments": 317739,
+    "total_dutiable_php": 634047623324.0,
+    "total_duties_taxes_php": 76944452686.0
+  },
+  {
+    "year": 2013,
+    "quarter": 4,
+    "shipments": 314096,
+    "total_dutiable_php": 619539555019.0,
+    "total_duties_taxes_php": 76548523825.0
+  },
+  {
+    "year": 2014,
+    "quarter": 1,
+    "shipments": 309096,
+    "total_dutiable_php": 790187170062.0,
+    "total_duties_taxes_php": 100198235811.0
+  },
+  {
+    "year": 2014,
+    "quarter": 2,
+    "shipments": 358015,
+    "total_dutiable_php": 756524453353.0,
+    "total_duties_taxes_php": 98206924659.0
+  },
+  {
+    "year": 2014,
+    "quarter": 3,
+    "shipments": 366483,
+    "total_dutiable_php": 800041495937.0,
+    "total_duties_taxes_php": 103963644611.0
+  },
+  {
+    "year": 2014,
+    "quarter": 4,
+    "shipments": 387647,
+    "total_dutiable_php": 767236600198.0,
+    "total_duties_taxes_php": 99342176322.0
+  },
+  {
+    "year": 2015,
+    "quarter": 1,
+    "shipments": 347237,
+    "total_dutiable_php": 705109676039.0,
+    "total_duties_taxes_php": 91334131105.0
+  },
+  {
+    "year": 2015,
+    "quarter": 2,
+    "shipments": 462733,
+    "total_dutiable_php": 775439837015.0,
+    "total_duties_taxes_php": 95136509176.0
+  },
+  {
+    "year": 2015,
+    "quarter": 3,
+    "shipments": 705220,
+    "total_dutiable_php": 1059116836509.0,
+    "total_duties_taxes_php": 97332145781.0
+  },
+  {
+    "year": 2015,
+    "quarter": 4,
+    "shipments": 721422,
+    "total_dutiable_php": 1047601025694.0,
+    "total_duties_taxes_php": 100957677023.0
+  },
+  {
+    "year": 2016,
+    "quarter": 1,
+    "shipments": 715268,
+    "total_dutiable_php": 1168195390722.0,
+    "total_duties_taxes_php": 103912097592.0
+  },
+  {
+    "year": 2016,
+    "quarter": 2,
+    "shipments": 777662,
+    "total_dutiable_php": 1164379248722.0,
+    "total_duties_taxes_php": 107098725964.0
+  },
+  {
+    "year": 2016,
+    "quarter": 3,
+    "shipments": 764638,
+    "total_dutiable_php": 1114039168433.0,
+    "total_duties_taxes_php": 110720191693.0
+  },
+  {
+    "year": 2016,
+    "quarter": 4,
+    "shipments": 882868,
+    "total_dutiable_php": 1784119724210.0,
+    "total_duties_taxes_php": 118594744390.0
+  },
+  {
+    "year": 2017,
+    "quarter": 1,
+    "shipments": 861346,
+    "total_dutiable_php": 1372890363817.0,
+    "total_duties_taxes_php": 123677534564.0
+  },
+  {
+    "year": 2017,
+    "quarter": 2,
+    "shipments": 878052,
+    "total_dutiable_php": 1385380537553.0,
+    "total_duties_taxes_php": 122306868034.0
+  },
+  {
+    "year": 2017,
+    "quarter": 3,
+    "shipments": 828839,
+    "total_dutiable_php": 1626953382329.0,
+    "total_duties_taxes_php": 126652698572.0
+  },
+  {
+    "year": 2017,
+    "quarter": 4,
+    "shipments": 921894,
+    "total_dutiable_php": 1505090155891.0,
+    "total_duties_taxes_php": 129790870384.0
+  },
+  {
+    "year": 2018,
+    "quarter": 1,
+    "shipments": 863466,
+    "total_dutiable_php": 1430958732959.0,
+    "total_duties_taxes_php": 125432502947.0
+  },
+  {
+    "year": 2018,
+    "quarter": 2,
+    "shipments": 942390,
+    "total_dutiable_php": 1600499990478.0,
+    "total_duties_taxes_php": 146712091440.0
+  },
+  {
+    "year": 2018,
+    "quarter": 3,
+    "shipments": 971651,
+    "total_dutiable_php": 1726826586384.0,
+    "total_duties_taxes_php": 150263632028.0
+  },
+  {
+    "year": 2018,
+    "quarter": 4,
+    "shipments": 975611,
+    "total_dutiable_php": 1736109920325.0,
+    "total_duties_taxes_php": 150556999375.0
+  },
+  {
+    "year": 2019,
+    "quarter": 1,
+    "shipments": 915787,
+    "total_dutiable_php": 1767233708548.0,
+    "total_duties_taxes_php": 138016199147.0
+  },
+  {
+    "year": 2019,
+    "quarter": 2,
+    "shipments": 934174,
+    "total_dutiable_php": 6054184745133.0,
+    "total_duties_taxes_php": 156227651684.0
+  },
+  {
+    "year": 2019,
+    "quarter": 3,
+    "shipments": 966253,
+    "total_dutiable_php": 1577176024286.0,
+    "total_duties_taxes_php": 160453110801.0
+  },
+  {
+    "year": 2019,
+    "quarter": 4,
+    "shipments": 978549,
+    "total_dutiable_php": 1535091238491.31,
+    "total_duties_taxes_php": 152916576926.0
+  }
+]

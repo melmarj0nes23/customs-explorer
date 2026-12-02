@@ -1,0 +1,142 @@
+[
+  {
+    "preference_code": "NONE / MFN",
+    "shipments": 51822820,
+    "total_dutiable_php": 80154163441304.84,
+    "total_duty_php": 3423413215919.9,
+    "total_duties_taxes_php": 12218384979656.15
+  },
+  {
+    "preference_code": "AFTA",
+    "shipments": 3736538,
+    "total_dutiable_php": 11034453877684.94,
+    "total_duty_php": 131793676156.83,
+    "total_duties_taxes_php": 1675727833254.86
+  },
+  {
+    "preference_code": "ACFTA",
+    "shipments": 8629112,
+    "total_dutiable_php": 8129819766485.74,
+    "total_duty_php": 37260601930.77,
+    "total_duties_taxes_php": 962102428275.13
+  },
+  {
+    "preference_code": "ANFTA",
+    "shipments": 204460,
+    "total_dutiable_php": 1109103336081.51,
+    "total_duty_php": 1386219902.12,
+    "total_duties_taxes_php": 69050827902.14
+  },
+  {
+    "preference_code": "JPEPA",
+    "shipments": 182619,
+    "total_dutiable_php": 933699774431.51,
+    "total_duty_php": 12936626552.83,
+    "total_duties_taxes_php": 220139836461.06
+  },
+  {
+    "preference_code": "AKFTA",
+    "shipments": 241706,
+    "total_dutiable_php": 686736108719.75,
+    "total_duty_php": 12688390477.65,
+    "total_duties_taxes_php": 109598179541.63
+  },
+  {
+    "preference_code": "AIFTA",
+    "shipments": 194224,
+    "total_dutiable_php": 355958399219.49,
+    "total_duty_php": 7128674770.11,
+    "total_duties_taxes_php": 35050934055.13
+  },
+  {
+    "preference_code": "BOI",
+    "shipments": 20100,
+    "total_dutiable_php": 299302105394.05,
+    "total_duty_php": 291618565.03,
+    "total_duties_taxes_php": 33531239019.74
+  },
+  {
+    "preference_code": "AFMA",
+    "shipments": 12489,
+    "total_dutiable_php": 137575269309.6,
+    "total_duty_php": 26186926.64,
+    "total_duties_taxes_php": 1676308584.11
+  },
+  {
+    "preference_code": "RCEPCN",
+    "shipments": 25215,
+    "total_dutiable_php": 66616846598.14,
+    "total_duty_php": 262881194.8,
+    "total_duties_taxes_php": 4217365822.07
+  },
+  {
+    "preference_code": "AJCEP",
+    "shipments": 21937,
+    "total_dutiable_php": 37376744688.21,
+    "total_duty_php": 589336046.51,
+    "total_duties_taxes_php": 5371427772.15
+  },
+  {
+    "preference_code": "EFTACL",
+    "shipments": 64114,
+    "total_dutiable_php": 34691272969.62,
+    "total_duty_php": 278264385.87,
+    "total_duties_taxes_php": 4154092927.68
+  },
+  {
+    "preference_code": "EFTANO",
+    "shipments": 1534,
+    "total_dutiable_php": 11162267451.25,
+    "total_duty_php": 13074730.5,
+    "total_duties_taxes_php": 24367476.97
+  },
+  {
+    "preference_code": "RCEP",
+    "shipments": 1693,
+    "total_dutiable_php": 8296072649.03,
+    "total_duty_php": 49090448.04,
+    "total_duties_taxes_php": 817470021.61
+  },
+  {
+    "preference_code": "PHKRFTA",
+    "shipments": 827,
+    "total_dutiable_php": 4198361716.15,
+    "total_duty_php": 8260089.79,
+    "total_duties_taxes_php": 1033073551.47
+  },
+  {
+    "preference_code": "RCEPJP",
+    "shipments": 1857,
+    "total_dutiable_php": 1974440334.38,
+    "total_duty_php": 1851049.5,
+    "total_duties_taxes_php": 236985873.47
+  },
+  {
+    "preference_code": "RCEPKR",
+    "shipments": 924,
+    "total_dutiable_php": 1929388593.53,
+    "total_duty_php": 2814855.37,
+    "total_duties_taxes_php": 233533911.89
+  },
+  {
+    "preference_code": "RCEPAUNZ",
+    "shipments": 98,
+    "total_dutiable_php": 1261341620.09,
+    "total_duty_php": 586277.79,
+    "total_duties_taxes_php": 120792784.28
+  },
+  {
+    "preference_code": "EFTA",
+    "shipments": 196,
+    "total_dutiable_php": 959998432.0,
+    "total_duty_php": 12709829.0,
+    "total_duties_taxes_php": 112058637.0
+  },
+  {
+    "preference_code": "AICO",
+    "shipments": 230,
+    "total_dutiable_php": 449111430.05,
+    "total_duty_php": 20744215.29,
+    "total_duties_taxes_php": 40510397.27
+  }
+]

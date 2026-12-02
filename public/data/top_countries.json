@@ -1,182 +1,1682 @@
 [
   {
+    "year": 0,
     "country_origin": "DE",
     "shipments": 1472470,
-    "total_dutiable_php": 20327292685806.68,
-    "total_duties_taxes_php": 4970690587274.51
+    "total_dutiable_php": 20327292685807.1,
+    "total_duties_taxes_php": 4970690587274.56
   },
   {
+    "year": 0,
     "country_origin": "CN",
     "shipments": 13976431,
-    "total_dutiable_php": 10309755571644.04,
-    "total_duties_taxes_php": 1495225560904.02
+    "total_dutiable_php": 10309755571644.21,
+    "total_duties_taxes_php": 1495225560904.08
   },
   {
+    "year": 0,
     "country_origin": "JPN",
     "shipments": 3262024,
     "total_dutiable_php": 7564771705846.64,
     "total_duties_taxes_php": 226675429384.0
   },
   {
+    "year": 0,
     "country_origin": "CHN",
     "shipments": 5564683,
     "total_dutiable_php": 6463054296173.05,
     "total_duties_taxes_php": 717839863397.0
   },
   {
+    "year": 0,
     "country_origin": "JP",
     "shipments": 6169850,
-    "total_dutiable_php": 3930510342157.19,
-    "total_duties_taxes_php": 670789829189.69
+    "total_dutiable_php": 3930510342157.27,
+    "total_duties_taxes_php": 670789829189.7
   },
   {
+    "year": 0,
     "country_origin": "ID",
     "shipments": 1521169,
     "total_dutiable_php": 3456704290280.55,
-    "total_duties_taxes_php": 553180099062.22
+    "total_duties_taxes_php": 553180099062.23
   },
   {
+    "year": 0,
     "country_origin": "KR",
     "shipments": 1535600,
-    "total_dutiable_php": 3169859852375.91,
-    "total_duties_taxes_php": 667963810687.27
+    "total_dutiable_php": 3169859852375.9,
+    "total_duties_taxes_php": 667963810687.28
   },
   {
+    "year": 0,
     "country_origin": "KOR",
     "shipments": 977682,
     "total_dutiable_php": 3089353047685.28,
     "total_duties_taxes_php": 304929980612.0
   },
   {
+    "year": 0,
     "country_origin": "US",
     "shipments": 3261005,
-    "total_dutiable_php": 2799631615559.35,
+    "total_dutiable_php": 2799631615559.3,
     "total_duties_taxes_php": 323088194579.14
   },
   {
+    "year": 0,
     "country_origin": "USA",
     "shipments": 1865932,
     "total_dutiable_php": 2573455007537.92,
     "total_duties_taxes_php": 167779143947.0
   },
   {
+    "year": 0,
     "country_origin": "THA",
     "shipments": 788768,
     "total_dutiable_php": 2385484337278.34,
     "total_duties_taxes_php": 329068227566.0
   },
   {
+    "year": 0,
     "country_origin": "TH",
     "shipments": 2317830,
-    "total_dutiable_php": 2332858605431.02,
-    "total_duties_taxes_php": 393760987839.6
+    "total_dutiable_php": 2332858605431.04,
+    "total_duties_taxes_php": 393760987839.59
   },
   {
+    "year": 0,
     "country_origin": "SG",
     "shipments": 2235192,
-    "total_dutiable_php": 2204646850102.66,
+    "total_dutiable_php": 2204646850102.63,
     "total_duties_taxes_php": 418798366897.05
   },
   {
+    "year": 0,
     "country_origin": "SGP",
     "shipments": 1805649,
     "total_dutiable_php": 2058971346404.85,
     "total_duties_taxes_php": 222499701547.0
   },
   {
+    "year": 0,
     "country_origin": "IDN",
     "shipments": 348389,
     "total_dutiable_php": 2023224451211.92,
     "total_duties_taxes_php": 266082084979.0
   },
   {
+    "year": 0,
     "country_origin": "MY",
     "shipments": 1634432,
     "total_dutiable_php": 1968648468363.81,
     "total_duties_taxes_php": 371328527742.77
   },
   {
+    "year": 0,
     "country_origin": "TWN",
     "shipments": 832086,
     "total_dutiable_php": 1906424579685.14,
     "total_duties_taxes_php": 142474001532.0
   },
   {
+    "year": 0,
     "country_origin": "TW",
     "shipments": 1228269,
-    "total_dutiable_php": 1723089934084.41,
+    "total_dutiable_php": 1723089934084.42,
     "total_duties_taxes_php": 263984686684.6
   },
   {
+    "year": 0,
     "country_origin": "VN",
     "shipments": 1205665,
     "total_dutiable_php": 1531208010878.79,
     "total_duties_taxes_php": 252382656628.56
   },
   {
+    "year": 0,
     "country_origin": "MYS",
     "shipments": 641496,
     "total_dutiable_php": 1376674407121.68,
     "total_duties_taxes_php": 141531061643.0
   },
   {
+    "year": 0,
     "country_origin": "HKG",
     "shipments": 863059,
     "total_dutiable_php": 1246473742490.66,
     "total_duties_taxes_php": 45113166659.0
   },
   {
+    "year": 0,
     "country_origin": "SAU",
     "shipments": 8243,
     "total_dutiable_php": 1067068646609.21,
     "total_duties_taxes_php": 126431931625.0
   },
   {
+    "year": 0,
     "country_origin": "AU",
     "shipments": 279329,
     "total_dutiable_php": 1000326202431.03,
     "total_duties_taxes_php": 110846845772.82
   },
   {
+    "year": 0,
     "country_origin": "SA",
     "shipments": 21991,
     "total_dutiable_php": 971224569674.87,
     "total_duties_taxes_php": 229409693857.47
   },
   {
+    "year": 0,
     "country_origin": "VNM",
     "shipments": 274729,
     "total_dutiable_php": 931107433327.35,
     "total_duties_taxes_php": 95873316687.0
   },
   {
+    "year": 0,
     "country_origin": "HK",
     "shipments": 958124,
     "total_dutiable_php": 841292326316.3,
     "total_duties_taxes_php": 119394465026.81
   },
   {
+    "year": 0,
     "country_origin": "AUS",
     "shipments": 190131,
     "total_dutiable_php": 772203810599.29,
     "total_duties_taxes_php": 28685974619.0
   },
   {
+    "year": 0,
     "country_origin": "DEU",
     "shipments": 669740,
     "total_dutiable_php": 715500997620.75,
     "total_duties_taxes_php": 80476267237.0
   },
   {
+    "year": 0,
     "country_origin": "IN",
     "shipments": 906113,
     "total_dutiable_php": 708315418529.37,
     "total_duties_taxes_php": 97529277314.47
   },
   {
+    "year": 0,
     "country_origin": "AE",
     "shipments": 96184,
     "total_dutiable_php": 654819116368.18,
     "total_duties_taxes_php": 148422119994.18
+  },
+  {
+    "year": 2012,
+    "country_origin": "CHN",
+    "shipments": 327575,
+    "total_dutiable_php": 304839241152.0,
+    "total_duties_taxes_php": 37399839497.0
+  },
+  {
+    "year": 2012,
+    "country_origin": "KOR",
+    "shipments": 51361,
+    "total_dutiable_php": 178869485127.0,
+    "total_duties_taxes_php": 28391322153.0
+  },
+  {
+    "year": 2012,
+    "country_origin": "USA",
+    "shipments": 112462,
+    "total_dutiable_php": 162988914017.0,
+    "total_duties_taxes_php": 14562468118.0
+  },
+  {
+    "year": 2012,
+    "country_origin": "THA",
+    "shipments": 50102,
+    "total_dutiable_php": 161205382310.0,
+    "total_duties_taxes_php": 23008321002.0
+  },
+  {
+    "year": 2012,
+    "country_origin": "SAU",
+    "shipments": 949,
+    "total_dutiable_php": 150290815256.0,
+    "total_duties_taxes_php": 18044764328.0
+  },
+  {
+    "year": 2012,
+    "country_origin": "IDN",
+    "shipments": 29576,
+    "total_dutiable_php": 143845216431.0,
+    "total_duties_taxes_php": 18566081377.0
+  },
+  {
+    "year": 2012,
+    "country_origin": "TWN",
+    "shipments": 50128,
+    "total_dutiable_php": 140240790646.0,
+    "total_duties_taxes_php": 18786180941.0
+  },
+  {
+    "year": 2012,
+    "country_origin": "SGP",
+    "shipments": 148651,
+    "total_dutiable_php": 126295265621.0,
+    "total_duties_taxes_php": 17611513173.0
+  },
+  {
+    "year": 2012,
+    "country_origin": "JPN",
+    "shipments": 133123,
+    "total_dutiable_php": 123655803594.0,
+    "total_duties_taxes_php": 17517680857.0
+  },
+  {
+    "year": 2012,
+    "country_origin": "MYS",
+    "shipments": 38793,
+    "total_dutiable_php": 94315779118.0,
+    "total_duties_taxes_php": 10964715140.0
+  },
+  {
+    "year": 2012,
+    "country_origin": "ARE",
+    "shipments": 1790,
+    "total_dutiable_php": 78533020053.0,
+    "total_duties_taxes_php": 9596872569.0
+  },
+  {
+    "year": 2012,
+    "country_origin": "AUS",
+    "shipments": 18043,
+    "total_dutiable_php": 68326361354.0,
+    "total_duties_taxes_php": 3323632501.0
+  },
+  {
+    "year": 2012,
+    "country_origin": "VNM",
+    "shipments": 13428,
+    "total_dutiable_php": 64670246536.0,
+    "total_duties_taxes_php": 5701843707.0
+  },
+  {
+    "year": 2012,
+    "country_origin": "RUS",
+    "shipments": 318,
+    "total_dutiable_php": 55446790680.0,
+    "total_duties_taxes_php": 6842407741.0
+  },
+  {
+    "year": 2012,
+    "country_origin": "DEU",
+    "shipments": 41907,
+    "total_dutiable_php": 38594987925.0,
+    "total_duties_taxes_php": 6317786393.0
+  },
+  {
+    "year": 2013,
+    "country_origin": "CHN",
+    "shipments": 349020,
+    "total_dutiable_php": 379604514970.0,
+    "total_duties_taxes_php": 47740527838.0
+  },
+  {
+    "year": 2013,
+    "country_origin": "KOR",
+    "shipments": 56384,
+    "total_dutiable_php": 187115707271.0,
+    "total_duties_taxes_php": 27487702274.0
+  },
+  {
+    "year": 2013,
+    "country_origin": "THA",
+    "shipments": 51572,
+    "total_dutiable_php": 172217226632.0,
+    "total_duties_taxes_php": 26733793879.0
+  },
+  {
+    "year": 2013,
+    "country_origin": "USA",
+    "shipments": 115488,
+    "total_dutiable_php": 169260972802.0,
+    "total_duties_taxes_php": 16160799619.0
+  },
+  {
+    "year": 2013,
+    "country_origin": "TWN",
+    "shipments": 53497,
+    "total_dutiable_php": 166165178068.0,
+    "total_duties_taxes_php": 21895799172.0
+  },
+  {
+    "year": 2013,
+    "country_origin": "IDN",
+    "shipments": 30224,
+    "total_dutiable_php": 150030525924.0,
+    "total_duties_taxes_php": 17876382989.0
+  },
+  {
+    "year": 2013,
+    "country_origin": "SGP",
+    "shipments": 130898,
+    "total_dutiable_php": 141535388144.0,
+    "total_duties_taxes_php": 20721066707.0
+  },
+  {
+    "year": 2013,
+    "country_origin": "SAU",
+    "shipments": 743,
+    "total_dutiable_php": 117140031900.0,
+    "total_duties_taxes_php": 13851107623.0
+  },
+  {
+    "year": 2013,
+    "country_origin": "JPN",
+    "shipments": 131771,
+    "total_dutiable_php": 111892154551.0,
+    "total_duties_taxes_php": 16026338900.0
+  },
+  {
+    "year": 2013,
+    "country_origin": "MYS",
+    "shipments": 39836,
+    "total_dutiable_php": 88813901422.0,
+    "total_duties_taxes_php": 9999365519.0
+  },
+  {
+    "year": 2013,
+    "country_origin": "RUS",
+    "shipments": 299,
+    "total_dutiable_php": 60844335626.0,
+    "total_duties_taxes_php": 7495815717.0
+  },
+  {
+    "year": 2013,
+    "country_origin": "VNM",
+    "shipments": 13657,
+    "total_dutiable_php": 60201487722.0,
+    "total_duties_taxes_php": 5859157413.0
+  },
+  {
+    "year": 2013,
+    "country_origin": "AUS",
+    "shipments": 17742,
+    "total_dutiable_php": 59241286832.0,
+    "total_duties_taxes_php": 3317925966.0
+  },
+  {
+    "year": 2013,
+    "country_origin": "ARE",
+    "shipments": 2482,
+    "total_dutiable_php": 57742609637.0,
+    "total_duties_taxes_php": 7364937299.0
+  },
+  {
+    "year": 2013,
+    "country_origin": "QAT",
+    "shipments": 513,
+    "total_dutiable_php": 48609004679.0,
+    "total_duties_taxes_php": 5492178007.0
+  },
+  {
+    "year": 2014,
+    "country_origin": "CHN",
+    "shipments": 447574,
+    "total_dutiable_php": 554562696291.0,
+    "total_duties_taxes_php": 69874830926.0
+  },
+  {
+    "year": 2014,
+    "country_origin": "KOR",
+    "shipments": 58934,
+    "total_dutiable_php": 256016481695.0,
+    "total_duties_taxes_php": 43497662009.0
+  },
+  {
+    "year": 2014,
+    "country_origin": "SAU",
+    "shipments": 869,
+    "total_dutiable_php": 252542966699.0,
+    "total_duties_taxes_php": 30129530815.0
+  },
+  {
+    "year": 2014,
+    "country_origin": "TWN",
+    "shipments": 56935,
+    "total_dutiable_php": 213134499508.0,
+    "total_duties_taxes_php": 30146442325.0
+  },
+  {
+    "year": 2014,
+    "country_origin": "THA",
+    "shipments": 58913,
+    "total_dutiable_php": 207427731485.0,
+    "total_duties_taxes_php": 31819725366.0
+  },
+  {
+    "year": 2014,
+    "country_origin": "USA",
+    "shipments": 123868,
+    "total_dutiable_php": 203972850263.0,
+    "total_duties_taxes_php": 19317909526.0
+  },
+  {
+    "year": 2014,
+    "country_origin": "SGP",
+    "shipments": 138685,
+    "total_dutiable_php": 183812832575.0,
+    "total_duties_taxes_php": 26495338887.0
+  },
+  {
+    "year": 2014,
+    "country_origin": "IDN",
+    "shipments": 31951,
+    "total_dutiable_php": 171958525376.0,
+    "total_duties_taxes_php": 22991275753.0
+  },
+  {
+    "year": 2014,
+    "country_origin": "MYS",
+    "shipments": 40165,
+    "total_dutiable_php": 132380365611.0,
+    "total_duties_taxes_php": 14680902527.0
+  },
+  {
+    "year": 2014,
+    "country_origin": "JPN",
+    "shipments": 133712,
+    "total_dutiable_php": 114717364490.0,
+    "total_duties_taxes_php": 18722840383.0
+  },
+  {
+    "year": 2014,
+    "country_origin": "VNM",
+    "shipments": 16289,
+    "total_dutiable_php": 85462218873.0,
+    "total_duties_taxes_php": 6489841614.0
+  },
+  {
+    "year": 2014,
+    "country_origin": "RUS",
+    "shipments": 270,
+    "total_dutiable_php": 81179932131.0,
+    "total_duties_taxes_php": 9763568259.0
+  },
+  {
+    "year": 2014,
+    "country_origin": "ARE",
+    "shipments": 2075,
+    "total_dutiable_php": 66544539213.0,
+    "total_duties_taxes_php": 8285322216.0
+  },
+  {
+    "year": 2014,
+    "country_origin": "DEU",
+    "shipments": 49871,
+    "total_dutiable_php": 54257081697.0,
+    "total_duties_taxes_php": 8766218737.0
+  },
+  {
+    "year": 2014,
+    "country_origin": "FRA",
+    "shipments": 14988,
+    "total_dutiable_php": 52020931468.0,
+    "total_duties_taxes_php": 2969187632.0
+  },
+  {
+    "year": 2015,
+    "country_origin": "CHN",
+    "shipments": 589626,
+    "total_dutiable_php": 651605135422.0,
+    "total_duties_taxes_php": 72127640117.0
+  },
+  {
+    "year": 2015,
+    "country_origin": "JPN",
+    "shipments": 352375,
+    "total_dutiable_php": 304562507423.0,
+    "total_duties_taxes_php": 24337217720.0
+  },
+  {
+    "year": 2015,
+    "country_origin": "USA",
+    "shipments": 209259,
+    "total_dutiable_php": 291521135474.0,
+    "total_duties_taxes_php": 20560161463.0
+  },
+  {
+    "year": 2015,
+    "country_origin": "KOR",
+    "shipments": 112063,
+    "total_dutiable_php": 266807274024.0,
+    "total_duties_taxes_php": 33521968590.0
+  },
+  {
+    "year": 2015,
+    "country_origin": "THA",
+    "shipments": 86863,
+    "total_dutiable_php": 252139451874.0,
+    "total_duties_taxes_php": 38196050337.0
+  },
+  {
+    "year": 2015,
+    "country_origin": "TWN",
+    "shipments": 93071,
+    "total_dutiable_php": 244973287949.0,
+    "total_duties_taxes_php": 27135398605.0
+  },
+  {
+    "year": 2015,
+    "country_origin": "SGP",
+    "shipments": 208349,
+    "total_dutiable_php": 230099848496.0,
+    "total_duties_taxes_php": 25971374549.0
+  },
+  {
+    "year": 2015,
+    "country_origin": "IDN",
+    "shipments": 35819,
+    "total_dutiable_php": 162933845447.0,
+    "total_duties_taxes_php": 20555283600.0
+  },
+  {
+    "year": 2015,
+    "country_origin": "MYS",
+    "shipments": 64880,
+    "total_dutiable_php": 161741895330.0,
+    "total_duties_taxes_php": 15522667419.0
+  },
+  {
+    "year": 2015,
+    "country_origin": "SAU",
+    "shipments": 602,
+    "total_dutiable_php": 158896912371.0,
+    "total_duties_taxes_php": 18648035160.0
+  },
+  {
+    "year": 2015,
+    "country_origin": "HKG",
+    "shipments": 101834,
+    "total_dutiable_php": 86066040359.0,
+    "total_duties_taxes_php": 5562931772.0
+  },
+  {
+    "year": 2015,
+    "country_origin": "DEU",
+    "shipments": 71317,
+    "total_dutiable_php": 84040596488.0,
+    "total_duties_taxes_php": 10875879112.0
+  },
+  {
+    "year": 2015,
+    "country_origin": "VNM",
+    "shipments": 25507,
+    "total_dutiable_php": 81560402300.0,
+    "total_duties_taxes_php": 7694050543.0
+  },
+  {
+    "year": 2015,
+    "country_origin": "IND",
+    "shipments": 30803,
+    "total_dutiable_php": 64256842317.0,
+    "total_duties_taxes_php": 8718683477.0
+  },
+  {
+    "year": 2015,
+    "country_origin": "KWT",
+    "shipments": 68,
+    "total_dutiable_php": 50892552307.0,
+    "total_duties_taxes_php": 6115296653.0
+  },
+  {
+    "year": 2016,
+    "country_origin": "CHN",
+    "shipments": 812537,
+    "total_dutiable_php": 899180028541.0,
+    "total_duties_taxes_php": 90421432967.0
+  },
+  {
+    "year": 2016,
+    "country_origin": "JPN",
+    "shipments": 567523,
+    "total_dutiable_php": 574646421350.0,
+    "total_duties_taxes_php": 34542907458.0
+  },
+  {
+    "year": 2016,
+    "country_origin": "HKG",
+    "shipments": 144163,
+    "total_dutiable_php": 522930635938.0,
+    "total_duties_taxes_php": 6458857594.0
+  },
+  {
+    "year": 2016,
+    "country_origin": "THA",
+    "shipments": 118457,
+    "total_dutiable_php": 406800680315.0,
+    "total_duties_taxes_php": 44942710529.0
+  },
+  {
+    "year": 2016,
+    "country_origin": "USA",
+    "shipments": 294763,
+    "total_dutiable_php": 386637023126.0,
+    "total_duties_taxes_php": 22667702058.0
+  },
+  {
+    "year": 2016,
+    "country_origin": "KOR",
+    "shipments": 165165,
+    "total_dutiable_php": 345486693329.0,
+    "total_duties_taxes_php": 30093437666.0
+  },
+  {
+    "year": 2016,
+    "country_origin": "SGP",
+    "shipments": 270877,
+    "total_dutiable_php": 336553434589.0,
+    "total_duties_taxes_php": 30428255762.0
+  },
+  {
+    "year": 2016,
+    "country_origin": "TWN",
+    "shipments": 133188,
+    "total_dutiable_php": 260865076639.0,
+    "total_duties_taxes_php": 17551369532.0
+  },
+  {
+    "year": 2016,
+    "country_origin": "IDN",
+    "shipments": 46839,
+    "total_dutiable_php": 241058561978.0,
+    "total_duties_taxes_php": 32787589693.0
+  },
+  {
+    "year": 2016,
+    "country_origin": "MYS",
+    "shipments": 95705,
+    "total_dutiable_php": 184613987287.0,
+    "total_duties_taxes_php": 17439726185.0
+  },
+  {
+    "year": 2016,
+    "country_origin": "SAU",
+    "shipments": 658,
+    "total_dutiable_php": 118541543484.0,
+    "total_duties_taxes_php": 14004182941.0
+  },
+  {
+    "year": 2016,
+    "country_origin": "VNM",
+    "shipments": 39429,
+    "total_dutiable_php": 105243620962.0,
+    "total_duties_taxes_php": 8941348368.0
+  },
+  {
+    "year": 2016,
+    "country_origin": "KWT",
+    "shipments": 95,
+    "total_dutiable_php": 90075261685.0,
+    "total_duties_taxes_php": 10839307690.0
+  },
+  {
+    "year": 2016,
+    "country_origin": "DEU",
+    "shipments": 103446,
+    "total_dutiable_php": 83653225818.0,
+    "total_duties_taxes_php": 10675614449.0
+  },
+  {
+    "year": 2016,
+    "country_origin": "IND",
+    "shipments": 41862,
+    "total_dutiable_php": 78362110389.0,
+    "total_duties_taxes_php": 10253236506.0
+  },
+  {
+    "year": 2017,
+    "country_origin": "CHN",
+    "shipments": 943549,
+    "total_dutiable_php": 1012998678470.0,
+    "total_duties_taxes_php": 104116081825.0
+  },
+  {
+    "year": 2017,
+    "country_origin": "KOR",
+    "shipments": 172171,
+    "total_dutiable_php": 756960149320.0,
+    "total_duties_taxes_php": 38526653268.0
+  },
+  {
+    "year": 2017,
+    "country_origin": "JPN",
+    "shipments": 641471,
+    "total_dutiable_php": 615469413178.0,
+    "total_duties_taxes_php": 41004510780.0
+  },
+  {
+    "year": 2017,
+    "country_origin": "USA",
+    "shipments": 311993,
+    "total_dutiable_php": 433804147535.0,
+    "total_duties_taxes_php": 23199039968.0
+  },
+  {
+    "year": 2017,
+    "country_origin": "THA",
+    "shipments": 131791,
+    "total_dutiable_php": 373127545225.0,
+    "total_duties_taxes_php": 54089507986.0
+  },
+  {
+    "year": 2017,
+    "country_origin": "IDN",
+    "shipments": 54759,
+    "total_dutiable_php": 363489467115.0,
+    "total_duties_taxes_php": 43744198929.0
+  },
+  {
+    "year": 2017,
+    "country_origin": "SGP",
+    "shipments": 284534,
+    "total_dutiable_php": 329135284574.0,
+    "total_duties_taxes_php": 28662222247.0
+  },
+  {
+    "year": 2017,
+    "country_origin": "TWN",
+    "shipments": 145991,
+    "total_dutiable_php": 297144484006.0,
+    "total_duties_taxes_php": 10729937764.0
+  },
+  {
+    "year": 2017,
+    "country_origin": "MYS",
+    "shipments": 114907,
+    "total_dutiable_php": 218975004265.0,
+    "total_duties_taxes_php": 19746615727.0
+  },
+  {
+    "year": 2017,
+    "country_origin": "VNM",
+    "shipments": 47895,
+    "total_dutiable_php": 149429851674.0,
+    "total_duties_taxes_php": 14474625607.0
+  },
+  {
+    "year": 2017,
+    "country_origin": "HKG",
+    "shipments": 148267,
+    "total_dutiable_php": 145173178455.0,
+    "total_duties_taxes_php": 6402181658.0
+  },
+  {
+    "year": 2017,
+    "country_origin": "DEU",
+    "shipments": 118140,
+    "total_dutiable_php": 113296960705.0,
+    "total_duties_taxes_php": 14969522685.0
+  },
+  {
+    "year": 2017,
+    "country_origin": "SAU",
+    "shipments": 763,
+    "total_dutiable_php": 110364058867.0,
+    "total_duties_taxes_php": 12740816054.0
+  },
+  {
+    "year": 2017,
+    "country_origin": "AUS",
+    "shipments": 28355,
+    "total_dutiable_php": 102286418402.0,
+    "total_duties_taxes_php": 4963267025.0
+  },
+  {
+    "year": 2017,
+    "country_origin": "KWT",
+    "shipments": 204,
+    "total_dutiable_php": 98599706674.0,
+    "total_duties_taxes_php": 11801510725.0
+  },
+  {
+    "year": 2018,
+    "country_origin": "CHN",
+    "shipments": 1038995,
+    "total_dutiable_php": 1265348497685.0,
+    "total_duties_taxes_php": 131952734071.0
+  },
+  {
+    "year": 2018,
+    "country_origin": "JPN",
+    "shipments": 665354,
+    "total_dutiable_php": 644115981453.0,
+    "total_duties_taxes_php": 37170412448.0
+  },
+  {
+    "year": 2018,
+    "country_origin": "KOR",
+    "shipments": 177842,
+    "total_dutiable_php": 642911534947.0,
+    "total_duties_taxes_php": 49725114665.0
+  },
+  {
+    "year": 2018,
+    "country_origin": "USA",
+    "shipments": 345411,
+    "total_dutiable_php": 468547279374.0,
+    "total_duties_taxes_php": 26328422471.0
+  },
+  {
+    "year": 2018,
+    "country_origin": "THA",
+    "shipments": 147347,
+    "total_dutiable_php": 433904286077.0,
+    "total_duties_taxes_php": 62323984480.0
+  },
+  {
+    "year": 2018,
+    "country_origin": "IDN",
+    "shipments": 57432,
+    "total_dutiable_php": 400715110913.0,
+    "total_duties_taxes_php": 52762265433.0
+  },
+  {
+    "year": 2018,
+    "country_origin": "SGP",
+    "shipments": 310131,
+    "total_dutiable_php": 349455469732.0,
+    "total_duties_taxes_php": 30648297101.0
+  },
+  {
+    "year": 2018,
+    "country_origin": "TWN",
+    "shipments": 155356,
+    "total_dutiable_php": 314873968250.0,
+    "total_duties_taxes_php": 9082648074.0
+  },
+  {
+    "year": 2018,
+    "country_origin": "MYS",
+    "shipments": 122144,
+    "total_dutiable_php": 240290715952.0,
+    "total_duties_taxes_php": 23670836736.0
+  },
+  {
+    "year": 2018,
+    "country_origin": "VNM",
+    "shipments": 56097,
+    "total_dutiable_php": 182766259151.0,
+    "total_duties_taxes_php": 19325916511.0
+  },
+  {
+    "year": 2018,
+    "country_origin": "HKG",
+    "shipments": 158618,
+    "total_dutiable_php": 177181578622.0,
+    "total_duties_taxes_php": 6379893702.0
+  },
+  {
+    "year": 2018,
+    "country_origin": "DEU",
+    "shipments": 121410,
+    "total_dutiable_php": 139200101508.0,
+    "total_duties_taxes_php": 10965485374.0
+  },
+  {
+    "year": 2018,
+    "country_origin": "IND",
+    "shipments": 46427,
+    "total_dutiable_php": 102582901745.0,
+    "total_duties_taxes_php": 12377886122.0
+  },
+  {
+    "year": 2018,
+    "country_origin": "ARE",
+    "shipments": 5082,
+    "total_dutiable_php": 102182497720.0,
+    "total_duties_taxes_php": 11128260604.0
+  },
+  {
+    "year": 2018,
+    "country_origin": "SAU",
+    "shipments": 1179,
+    "total_dutiable_php": 101373111963.0,
+    "total_duties_taxes_php": 12086559141.0
+  },
+  {
+    "year": 2019,
+    "country_origin": "JPN",
+    "shipments": 636695,
+    "total_dutiable_php": 5075712059807.65,
+    "total_duties_taxes_php": 37353520838.0
+  },
+  {
+    "year": 2019,
+    "country_origin": "CHN",
+    "shipments": 1055807,
+    "total_dutiable_php": 1394915503642.07,
+    "total_duties_taxes_php": 164206776156.0
+  },
+  {
+    "year": 2019,
+    "country_origin": "USA",
+    "shipments": 352688,
+    "total_dutiable_php": 456722684946.92,
+    "total_duties_taxes_php": 24982640724.0
+  },
+  {
+    "year": 2019,
+    "country_origin": "KOR",
+    "shipments": 183762,
+    "total_dutiable_php": 455185721972.28,
+    "total_duties_taxes_php": 53686119987.0
+  },
+  {
+    "year": 2019,
+    "country_origin": "IDN",
+    "shipments": 61789,
+    "total_dutiable_php": 389193198027.92,
+    "total_duties_taxes_php": 56799007205.0
+  },
+  {
+    "year": 2019,
+    "country_origin": "THA",
+    "shipments": 143723,
+    "total_dutiable_php": 378662033360.34,
+    "total_duties_taxes_php": 47954133987.0
+  },
+  {
+    "year": 2019,
+    "country_origin": "SGP",
+    "shipments": 313524,
+    "total_dutiable_php": 362083822673.85,
+    "total_duties_taxes_php": 41961633121.0
+  },
+  {
+    "year": 2019,
+    "country_origin": "AUS",
+    "shipments": 28081,
+    "total_dutiable_php": 324506628281.29,
+    "total_duties_taxes_php": 4191537166.0
+  },
+  {
+    "year": 2019,
+    "country_origin": "TWN",
+    "shipments": 143920,
+    "total_dutiable_php": 269027294619.14,
+    "total_duties_taxes_php": 7146225119.0
+  },
+  {
+    "year": 2019,
+    "country_origin": "MYS",
+    "shipments": 125066,
+    "total_dutiable_php": 255542758136.68,
+    "total_duties_taxes_php": 29506232390.0
+  },
+  {
+    "year": 2019,
+    "country_origin": "VNM",
+    "shipments": 62427,
+    "total_dutiable_php": 201773346109.35,
+    "total_duties_taxes_php": 27386532924.0
+  },
+  {
+    "year": 2019,
+    "country_origin": "HKG",
+    "shipments": 170544,
+    "total_dutiable_php": 199036240704.66,
+    "total_duties_taxes_php": 5721656581.0
+  },
+  {
+    "year": 2019,
+    "country_origin": "DEU",
+    "shipments": 118473,
+    "total_dutiable_php": 156420504120.75,
+    "total_duties_taxes_php": 11051215161.0
+  },
+  {
+    "year": 2019,
+    "country_origin": "IND",
+    "shipments": 48223,
+    "total_dutiable_php": 102088033541.36,
+    "total_duties_taxes_php": 11934933306.0
+  },
+  {
+    "year": 2019,
+    "country_origin": "FRA",
+    "shipments": 33100,
+    "total_dutiable_php": 83253693633.55,
+    "total_duties_taxes_php": 4885275952.0
+  },
+  {
+    "year": 2020,
+    "country_origin": "CN",
+    "shipments": 928766,
+    "total_dutiable_php": 1169093915242.47,
+    "total_duties_taxes_php": 174151650597.92
+  },
+  {
+    "year": 2020,
+    "country_origin": "JP",
+    "shipments": 491161,
+    "total_dutiable_php": 698420778947.11,
+    "total_duties_taxes_php": 107384421322.16
+  },
+  {
+    "year": 2020,
+    "country_origin": "US",
+    "shipments": 240983,
+    "total_dutiable_php": 256657666437.42,
+    "total_duties_taxes_php": 33172986189.29
+  },
+  {
+    "year": 2020,
+    "country_origin": "KR",
+    "shipments": 131173,
+    "total_dutiable_php": 240806661348.41,
+    "total_duties_taxes_php": 47476166616.94
+  },
+  {
+    "year": 2020,
+    "country_origin": "ID",
+    "shipments": 56607,
+    "total_dutiable_php": 211277267538.55,
+    "total_duties_taxes_php": 50341151696.77
+  },
+  {
+    "year": 2020,
+    "country_origin": "SG",
+    "shipments": 279480,
+    "total_dutiable_php": 204725221371.33,
+    "total_duties_taxes_php": 51182465756.14
+  },
+  {
+    "year": 2020,
+    "country_origin": "TW",
+    "shipments": 106537,
+    "total_dutiable_php": 185768847739.41,
+    "total_duties_taxes_php": 29399833907.71
+  },
+  {
+    "year": 2020,
+    "country_origin": "TH",
+    "shipments": 164384,
+    "total_dutiable_php": 169039507000.22,
+    "total_duties_taxes_php": 27397029702.52
+  },
+  {
+    "year": 2020,
+    "country_origin": "MY",
+    "shipments": 116713,
+    "total_dutiable_php": 147625957785.77,
+    "total_duties_taxes_php": 43262601188.84
+  },
+  {
+    "year": 2020,
+    "country_origin": "VN",
+    "shipments": 50342,
+    "total_dutiable_php": 111515832920.24,
+    "total_duties_taxes_php": 21149385601.29
+  },
+  {
+    "year": 2020,
+    "country_origin": "HK",
+    "shipments": 110154,
+    "total_dutiable_php": 104638245804.77,
+    "total_duties_taxes_php": 15135336313.54
+  },
+  {
+    "year": 2020,
+    "country_origin": "DE",
+    "shipments": 100196,
+    "total_dutiable_php": 71194485659.38,
+    "total_duties_taxes_php": 9047713129.16
+  },
+  {
+    "year": 2020,
+    "country_origin": "IN",
+    "shipments": 43223,
+    "total_dutiable_php": 61883913015.69,
+    "total_duties_taxes_php": 9268183353.41
+  },
+  {
+    "year": 2020,
+    "country_origin": "AU",
+    "shipments": 19151,
+    "total_dutiable_php": 48065593219.42,
+    "total_duties_taxes_php": 6509883644.76
+  },
+  {
+    "year": 2020,
+    "country_origin": "BR",
+    "shipments": 5478,
+    "total_dutiable_php": 31272152090.19,
+    "total_duties_taxes_php": 5783653511.94
+  },
+  {
+    "year": 2021,
+    "country_origin": "DE",
+    "shipments": 219919,
+    "total_dutiable_php": 19708330399618.79,
+    "total_duties_taxes_php": 4884988014237.33
+  },
+  {
+    "year": 2021,
+    "country_origin": "CN",
+    "shipments": 1869473,
+    "total_dutiable_php": 1405830220214.92,
+    "total_duties_taxes_php": 220361900393.27
+  },
+  {
+    "year": 2021,
+    "country_origin": "JP",
+    "shipments": 1008454,
+    "total_dutiable_php": 591136224053.36,
+    "total_duties_taxes_php": 102766115721.53
+  },
+  {
+    "year": 2021,
+    "country_origin": "KR",
+    "shipments": 262555,
+    "total_dutiable_php": 483891197350.09,
+    "total_duties_taxes_php": 95645333596.54
+  },
+  {
+    "year": 2021,
+    "country_origin": "ID",
+    "shipments": 164410,
+    "total_dutiable_php": 464686420077.75,
+    "total_duties_taxes_php": 70758667257.4
+  },
+  {
+    "year": 2021,
+    "country_origin": "US",
+    "shipments": 560963,
+    "total_dutiable_php": 413124138883.55,
+    "total_duties_taxes_php": 46244989493.14
+  },
+  {
+    "year": 2021,
+    "country_origin": "SG",
+    "shipments": 522378,
+    "total_dutiable_php": 367604471375.34,
+    "total_duties_taxes_php": 78556932177.99
+  },
+  {
+    "year": 2021,
+    "country_origin": "TH",
+    "shipments": 367123,
+    "total_dutiable_php": 361619554054.59,
+    "total_duties_taxes_php": 59486477070.14
+  },
+  {
+    "year": 2021,
+    "country_origin": "TW",
+    "shipments": 211738,
+    "total_dutiable_php": 301360916527.97,
+    "total_duties_taxes_php": 46470722585.62
+  },
+  {
+    "year": 2021,
+    "country_origin": "MY",
+    "shipments": 247678,
+    "total_dutiable_php": 281466942652.54,
+    "total_duties_taxes_php": 57426917607.86
+  },
+  {
+    "year": 2021,
+    "country_origin": "VN",
+    "shipments": 130416,
+    "total_dutiable_php": 221829807049.68,
+    "total_duties_taxes_php": 40006731282.1
+  },
+  {
+    "year": 2021,
+    "country_origin": "AU",
+    "shipments": 48331,
+    "total_dutiable_php": 180216160317.24,
+    "total_duties_taxes_php": 24588911603.77
+  },
+  {
+    "year": 2021,
+    "country_origin": "HK",
+    "shipments": 224051,
+    "total_dutiable_php": 172292700791.11,
+    "total_duties_taxes_php": 23925937758.41
+  },
+  {
+    "year": 2021,
+    "country_origin": "IN",
+    "shipments": 116412,
+    "total_dutiable_php": 125194227255.81,
+    "total_duties_taxes_php": 16940203820.3
+  },
+  {
+    "year": 2021,
+    "country_origin": "SA",
+    "shipments": 2834,
+    "total_dutiable_php": 114456960201.39,
+    "total_duties_taxes_php": 33915267180.65
+  },
+  {
+    "year": 2022,
+    "country_origin": "CN",
+    "shipments": 2388027,
+    "total_dutiable_php": 1649988948019.72,
+    "total_duties_taxes_php": 232106389502.18
+  },
+  {
+    "year": 2022,
+    "country_origin": "ID",
+    "shipments": 282310,
+    "total_dutiable_php": 779129071333.85,
+    "total_duties_taxes_php": 115544044087.83
+  },
+  {
+    "year": 2022,
+    "country_origin": "JP",
+    "shipments": 1092874,
+    "total_dutiable_php": 724977220752.09,
+    "total_duties_taxes_php": 122659439437.35
+  },
+  {
+    "year": 2022,
+    "country_origin": "KR",
+    "shipments": 275491,
+    "total_dutiable_php": 706697215062.79,
+    "total_duties_taxes_php": 145399018050.72
+  },
+  {
+    "year": 2022,
+    "country_origin": "US",
+    "shipments": 622590,
+    "total_dutiable_php": 541988414693.09,
+    "total_duties_taxes_php": 60755853268.14
+  },
+  {
+    "year": 2022,
+    "country_origin": "SG",
+    "shipments": 419718,
+    "total_dutiable_php": 479058781320.42,
+    "total_duties_taxes_php": 83450422815.67
+  },
+  {
+    "year": 2022,
+    "country_origin": "TH",
+    "shipments": 400902,
+    "total_dutiable_php": 429022596964.82,
+    "total_duties_taxes_php": 69570685884.47
+  },
+  {
+    "year": 2022,
+    "country_origin": "TW",
+    "shipments": 228156,
+    "total_dutiable_php": 391716122903.83,
+    "total_duties_taxes_php": 57508843070.51
+  },
+  {
+    "year": 2022,
+    "country_origin": "MY",
+    "shipments": 296781,
+    "total_dutiable_php": 378336080126.87,
+    "total_duties_taxes_php": 63147678300.42
+  },
+  {
+    "year": 2022,
+    "country_origin": "VN",
+    "shipments": 185145,
+    "total_dutiable_php": 262296278610.37,
+    "total_duties_taxes_php": 45958544120.44
+  },
+  {
+    "year": 2022,
+    "country_origin": "SA",
+    "shipments": 4259,
+    "total_dutiable_php": 230284062947.22,
+    "total_duties_taxes_php": 50422105243.47
+  },
+  {
+    "year": 2022,
+    "country_origin": "AU",
+    "shipments": 56893,
+    "total_dutiable_php": 215018410254.88,
+    "total_duties_taxes_php": 23123507296.57
+  },
+  {
+    "year": 2022,
+    "country_origin": "HK",
+    "shipments": 201450,
+    "total_dutiable_php": 181242787951.86,
+    "total_duties_taxes_php": 23510311378.89
+  },
+  {
+    "year": 2022,
+    "country_origin": "AE",
+    "shipments": 14712,
+    "total_dutiable_php": 155341248668.65,
+    "total_duties_taxes_php": 33323896060.59
+  },
+  {
+    "year": 2022,
+    "country_origin": "IN",
+    "shipments": 155333,
+    "total_dutiable_php": 130257276596.29,
+    "total_duties_taxes_php": 17410367013.61
+  },
+  {
+    "year": 2023,
+    "country_origin": "CN",
+    "shipments": 2623304,
+    "total_dutiable_php": 1745742127991.97,
+    "total_duties_taxes_php": 256407929539.93
+  },
+  {
+    "year": 2023,
+    "country_origin": "ID",
+    "shipments": 311013,
+    "total_dutiable_php": 686644608179.02,
+    "total_duties_taxes_php": 108423764783.58
+  },
+  {
+    "year": 2023,
+    "country_origin": "JP",
+    "shipments": 1148944,
+    "total_dutiable_php": 624411591198.47,
+    "total_duties_taxes_php": 110475068172.8
+  },
+  {
+    "year": 2023,
+    "country_origin": "US",
+    "shipments": 636326,
+    "total_dutiable_php": 524267963654.98,
+    "total_duties_taxes_php": 60970772590.85
+  },
+  {
+    "year": 2023,
+    "country_origin": "KR",
+    "shipments": 269331,
+    "total_dutiable_php": 502475921530.23,
+    "total_duties_taxes_php": 111680905831.68
+  },
+  {
+    "year": 2023,
+    "country_origin": "TH",
+    "shipments": 432602,
+    "total_dutiable_php": 457396658947.17,
+    "total_duties_taxes_php": 79885203313.93
+  },
+  {
+    "year": 2023,
+    "country_origin": "SG",
+    "shipments": 348458,
+    "total_dutiable_php": 426246341223.8,
+    "total_duties_taxes_php": 78249253825.21
+  },
+  {
+    "year": 2023,
+    "country_origin": "MY",
+    "shipments": 303405,
+    "total_dutiable_php": 364730597258.32,
+    "total_duties_taxes_php": 66783354113.69
+  },
+  {
+    "year": 2023,
+    "country_origin": "TW",
+    "shipments": 220139,
+    "total_dutiable_php": 288676892166.22,
+    "total_duties_taxes_php": 41792931815.43
+  },
+  {
+    "year": 2023,
+    "country_origin": "VN",
+    "shipments": 224983,
+    "total_dutiable_php": 279800373760.7,
+    "total_duties_taxes_php": 51003139166.97
+  },
+  {
+    "year": 2023,
+    "country_origin": "AU",
+    "shipments": 51103,
+    "total_dutiable_php": 213766644038.67,
+    "total_duties_taxes_php": 25490212736.65
+  },
+  {
+    "year": 2023,
+    "country_origin": "SA",
+    "shipments": 5604,
+    "total_dutiable_php": 206343786554.79,
+    "total_duties_taxes_php": 48428455866.44
+  },
+  {
+    "year": 2023,
+    "country_origin": "DE",
+    "shipments": 285188,
+    "total_dutiable_php": 138796033717.78,
+    "total_duties_taxes_php": 20600205824.26
+  },
+  {
+    "year": 2023,
+    "country_origin": "AE",
+    "shipments": 21126,
+    "total_dutiable_php": 137933273369.24,
+    "total_duties_taxes_php": 31640659130.96
+  },
+  {
+    "year": 2023,
+    "country_origin": "HK",
+    "shipments": 160347,
+    "total_dutiable_php": 122634923226.59,
+    "total_duties_taxes_php": 17462566378.62
+  },
+  {
+    "year": 2024,
+    "country_origin": "CN",
+    "shipments": 2970140,
+    "total_dutiable_php": 2003977523805.45,
+    "total_duties_taxes_php": 286883395229.87
+  },
+  {
+    "year": 2024,
+    "country_origin": "ID",
+    "shipments": 347960,
+    "total_dutiable_php": 667666045483.75,
+    "total_duties_taxes_php": 104276357070.68
+  },
+  {
+    "year": 2024,
+    "country_origin": "JP",
+    "shipments": 1188866,
+    "total_dutiable_php": 633535745312.26,
+    "total_duties_taxes_php": 110252461879.61
+  },
+  {
+    "year": 2024,
+    "country_origin": "KR",
+    "shipments": 293576,
+    "total_dutiable_php": 580752588971.25,
+    "total_duties_taxes_php": 129776315868.87
+  },
+  {
+    "year": 2024,
+    "country_origin": "US",
+    "shipments": 606143,
+    "total_dutiable_php": 534662317193.21,
+    "total_duties_taxes_php": 59633713233.34
+  },
+  {
+    "year": 2024,
+    "country_origin": "TH",
+    "shipments": 469759,
+    "total_dutiable_php": 453362532434.42,
+    "total_duties_taxes_php": 76770477097.63
+  },
+  {
+    "year": 2024,
+    "country_origin": "MY",
+    "shipments": 287942,
+    "total_dutiable_php": 439476952645.2,
+    "total_duties_taxes_php": 81250032981.24
+  },
+  {
+    "year": 2024,
+    "country_origin": "SG",
+    "shipments": 337983,
+    "total_dutiable_php": 358270972032.72,
+    "total_duties_taxes_php": 59407461198.76
+  },
+  {
+    "year": 2024,
+    "country_origin": "VN",
+    "shipments": 290338,
+    "total_dutiable_php": 330334389553.18,
+    "total_duties_taxes_php": 52795301491.52
+  },
+  {
+    "year": 2024,
+    "country_origin": "TW",
+    "shipments": 223806,
+    "total_dutiable_php": 255646392931.24,
+    "total_duties_taxes_php": 40475905612.6
+  },
+  {
+    "year": 2024,
+    "country_origin": "SA",
+    "shipments": 3886,
+    "total_dutiable_php": 219044666186.82,
+    "total_duties_taxes_php": 49648633152.05
+  },
+  {
+    "year": 2024,
+    "country_origin": "AU",
+    "shipments": 54123,
+    "total_dutiable_php": 188144312380.52,
+    "total_duties_taxes_php": 20172558338.92
+  },
+  {
+    "year": 2024,
+    "country_origin": "DE",
+    "shipments": 298137,
+    "total_dutiable_php": 142008786645.18,
+    "total_duties_taxes_php": 18887511207.99
+  },
+  {
+    "year": 2024,
+    "country_origin": "IN",
+    "shipments": 202648,
+    "total_dutiable_php": 141972934646.36,
+    "total_duties_taxes_php": 19241135158.22
+  },
+  {
+    "year": 2024,
+    "country_origin": "HK",
+    "shipments": 146781,
+    "total_dutiable_php": 140803860031.81,
+    "total_duties_taxes_php": 22264016498.64
+  },
+  {
+    "year": 2025,
+    "country_origin": "CN",
+    "shipments": 3196721,
+    "total_dutiable_php": 2335122836369.67,
+    "total_duties_taxes_php": 325314295640.86
+  },
+  {
+    "year": 2025,
+    "country_origin": "JP",
+    "shipments": 1239551,
+    "total_dutiable_php": 658028781893.87,
+    "total_duties_taxes_php": 117252322656.23
+  },
+  {
+    "year": 2025,
+    "country_origin": "KR",
+    "shipments": 303474,
+    "total_dutiable_php": 655236268113.11,
+    "total_duties_taxes_php": 137986070722.53
+  },
+  {
+    "year": 2025,
+    "country_origin": "ID",
+    "shipments": 358869,
+    "total_dutiable_php": 647300877667.77,
+    "total_duties_taxes_php": 103836114165.98
+  },
+  {
+    "year": 2025,
+    "country_origin": "US",
+    "shipments": 594000,
+    "total_dutiable_php": 528931114697.0,
+    "total_duties_taxes_php": 62309879804.38
+  },
+  {
+    "year": 2025,
+    "country_origin": "TH",
+    "shipments": 483060,
+    "total_dutiable_php": 462417756029.81,
+    "total_duties_taxes_php": 80651114770.9
+  },
+  {
+    "year": 2025,
+    "country_origin": "SG",
+    "shipments": 327175,
+    "total_dutiable_php": 368741062779.06,
+    "total_duties_taxes_php": 67951831123.28
+  },
+  {
+    "year": 2025,
+    "country_origin": "MY",
+    "shipments": 381913,
+    "total_dutiable_php": 357011937895.11,
+    "total_duties_taxes_php": 59457943550.72
+  },
+  {
+    "year": 2025,
+    "country_origin": "VN",
+    "shipments": 324441,
+    "total_dutiable_php": 325431328984.59,
+    "total_duties_taxes_php": 41469554966.24
+  },
+  {
+    "year": 2025,
+    "country_origin": "TW",
+    "shipments": 237893,
+    "total_dutiable_php": 299920761815.73,
+    "total_duties_taxes_php": 48336449692.73
+  },
+  {
+    "year": 2025,
+    "country_origin": "SA",
+    "shipments": 4219,
+    "total_dutiable_php": 182991320664.71,
+    "total_duties_taxes_php": 43416345003.99
+  },
+  {
+    "year": 2025,
+    "country_origin": "AE",
+    "shipments": 26554,
+    "total_dutiable_php": 160300391888.69,
+    "total_duties_taxes_php": 37897091590.99
+  },
+  {
+    "year": 2025,
+    "country_origin": "AU",
+    "shipments": 49728,
+    "total_dutiable_php": 155115082220.29,
+    "total_duties_taxes_php": 10961772152.15
+  },
+  {
+    "year": 2025,
+    "country_origin": "DE",
+    "shipments": 303365,
+    "total_dutiable_php": 143479105239.59,
+    "total_duties_taxes_php": 19341023326.84
+  },
+  {
+    "year": 2025,
+    "country_origin": "IN",
+    "shipments": 210726,
+    "total_dutiable_php": 130280647577.99,
+    "total_duties_taxes_php": 17829989339.5
   }
 ]

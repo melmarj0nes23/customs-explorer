@@ -1,12 +1,14 @@
 [
   {
+    "year": 0,
     "port": "UNSPECIFIED",
     "shipments": 57084636,
-    "total_dutiable_php": 89306586083345.2,
-    "total_duties_taxes_php": 14044370252096.27,
+    "total_dutiable_php": 89306586083339.73,
+    "total_duties_taxes_php": 14044370252095.76,
     "total_fines_php": 9283985316.0
   },
   {
+    "year": 0,
     "port": "Manila Int'l Container Port",
     "shipments": 2650195,
     "total_dutiable_php": 3362844406814.0,
@@ -14,6 +16,7 @@
     "total_fines_php": 6623276227.0
   },
   {
+    "year": 0,
     "port": "Ninoy Aquino Int'l Airport",
     "shipments": 3127680,
     "total_dutiable_php": 3293212806810.0,
@@ -21,6 +24,7 @@
     "total_fines_php": 227024125.0
   },
   {
+    "year": 0,
     "port": "Port of Batangas",
     "shipments": 112341,
     "total_dutiable_php": 1964914122755.0,
@@ -28,6 +32,7 @@
     "total_fines_php": 65405031664.0
   },
   {
+    "year": 0,
     "port": "Port of Manila",
     "shipments": 1134562,
     "total_dutiable_php": 1480271281540.0,
@@ -35,6 +40,7 @@
     "total_fines_php": 4201606549.0
   },
   {
+    "year": 0,
     "port": "Port of Limay",
     "shipments": 4179,
     "total_dutiable_php": 1056635714818.0,
@@ -42,6 +48,7 @@
     "total_fines_php": 222345.0
   },
   {
+    "year": 0,
     "port": "Port of Cebu",
     "shipments": 455062,
     "total_dutiable_php": 950669634865.0,
@@ -49,6 +56,7 @@
     "total_fines_php": 528629597.0
   },
   {
+    "year": 0,
     "port": "Port of Subic",
     "shipments": 97678,
     "total_dutiable_php": 485388707775.0,
@@ -56,6 +64,7 @@
     "total_fines_php": 45040396.0
   },
   {
+    "year": 0,
     "port": "Port of Davao",
     "shipments": 167322,
     "total_dutiable_php": 387718377662.0,
@@ -63,6 +72,7 @@
     "total_fines_php": 135670972.0
   },
   {
+    "year": 0,
     "port": "Port of Cagayan de Oro",
     "shipments": 79324,
     "total_dutiable_php": 345244933464.0,
@@ -70,6 +80,7 @@
     "total_fines_php": 35864188.0
   },
   {
+    "year": 0,
     "port": "Port of Clark",
     "shipments": 244879,
     "total_dutiable_php": 149341028246.0,
@@ -77,6 +88,7 @@
     "total_fines_php": 2.0
   },
   {
+    "year": 0,
     "port": "Port of Iloilo",
     "shipments": 1998,
     "total_dutiable_php": 84399372699.0,
@@ -84,6 +96,7 @@
     "total_fines_php": 55835.0
   },
   {
+    "year": 0,
     "port": "Port of San Fernando",
     "shipments": 2182,
     "total_dutiable_php": 63789076915.0,
@@ -91,6 +104,7 @@
     "total_fines_php": 0.0
   },
   {
+    "year": 0,
     "port": "Port of Tacloban",
     "shipments": 378,
     "total_dutiable_php": 57811057561.0,
@@ -98,6 +112,7 @@
     "total_fines_php": 0.0
   },
   {
+    "year": 0,
     "port": "Port of Surigao",
     "shipments": 321,
     "total_dutiable_php": 8886773310.0,
@@ -105,6 +120,7 @@
     "total_fines_php": 172632.0
   },
   {
+    "year": 0,
     "port": "Port of Legaspi",
     "shipments": 265,
     "total_dutiable_php": 6736784999.0,
@@ -112,6 +128,7 @@
     "total_fines_php": 59976.0
   },
   {
+    "year": 0,
     "port": "Port of Zamboanga (SEA)",
     "shipments": 316,
     "total_dutiable_php": 3642047339.0,
@@ -119,10 +136,571 @@
     "total_fines_php": 260870.0
   },
   {
+    "year": 0,
     "port": "Port of Aparri",
     "shipments": 150,
     "total_dutiable_php": 2069114434.0,
     "total_duties_taxes_php": 169688355.0,
     "total_fines_php": 911055.0
+  },
+  {
+    "year": 2012,
+    "port": "UNSPECIFIED",
+    "shipments": 1193628,
+    "total_dutiable_php": 2250461797109.0,
+    "total_duties_taxes_php": 277453890136.0,
+    "total_fines_php": 0.0
+  },
+  {
+    "year": 2013,
+    "port": "UNSPECIFIED",
+    "shipments": 1225431,
+    "total_dutiable_php": 2427670184389.0,
+    "total_duties_taxes_php": 295571035993.0,
+    "total_fines_php": 0.0
+  },
+  {
+    "year": 2014,
+    "port": "UNSPECIFIED",
+    "shipments": 904096,
+    "total_dutiable_php": 2044591053485.0,
+    "total_duties_taxes_php": 262925866129.0,
+    "total_fines_php": 9283985316.0
+  },
+  {
+    "year": 2014,
+    "port": "Manila Int'l Container Port",
+    "shipments": 214875,
+    "total_dutiable_php": 273910803795.0,
+    "total_duties_taxes_php": 34563852231.0,
+    "total_fines_php": 457794597.0
+  },
+  {
+    "year": 2014,
+    "port": "Port of Batangas",
+    "shipments": 11735,
+    "total_dutiable_php": 215913501853.0,
+    "total_duties_taxes_php": 34558050624.0,
+    "total_fines_php": 6936146724.0
+  },
+  {
+    "year": 2014,
+    "port": "Port of Limay",
+    "shipments": 498,
+    "total_dutiable_php": 162531602604.0,
+    "total_duties_taxes_php": 20796339865.0,
+    "total_fines_php": 2659.0
+  },
+  {
+    "year": 2014,
+    "port": "Port of Manila",
+    "shipments": 94472,
+    "total_dutiable_php": 153731486253.0,
+    "total_duties_taxes_php": 18940279154.0,
+    "total_fines_php": 545399483.0
+  },
+  {
+    "year": 2014,
+    "port": "Ninoy Aquino Int'l Airport",
+    "shipments": 132042,
+    "total_dutiable_php": 83979448903.0,
+    "total_duties_taxes_php": 9752733211.0,
+    "total_fines_php": 29520366.0
+  },
+  {
+    "year": 2014,
+    "port": "Port of Subic",
+    "shipments": 6657,
+    "total_dutiable_php": 56251932215.0,
+    "total_duties_taxes_php": 7446386912.0,
+    "total_fines_php": 13827128.0
+  },
+  {
+    "year": 2014,
+    "port": "Port of Cebu",
+    "shipments": 25154,
+    "total_dutiable_php": 39898945722.0,
+    "total_duties_taxes_php": 4572821168.0,
+    "total_fines_php": 75546449.0
+  },
+  {
+    "year": 2014,
+    "port": "Port of Davao",
+    "shipments": 15620,
+    "total_dutiable_php": 32731878253.0,
+    "total_duties_taxes_php": 3406292676.0,
+    "total_fines_php": 10928132.0
+  },
+  {
+    "year": 2014,
+    "port": "Port of Cagayan de Oro",
+    "shipments": 6061,
+    "total_dutiable_php": 24546513966.0,
+    "total_duties_taxes_php": 2802793283.0,
+    "total_fines_php": 3930779.0
+  },
+  {
+    "year": 2014,
+    "port": "Port of Iloilo",
+    "shipments": 171,
+    "total_dutiable_php": 10370689520.0,
+    "total_duties_taxes_php": 831684711.0,
+    "total_fines_php": 4264.0
+  },
+  {
+    "year": 2014,
+    "port": "Port of San Fernando",
+    "shipments": 114,
+    "total_dutiable_php": 8291886539.0,
+    "total_duties_taxes_php": 762771313.0,
+    "total_fines_php": 0.0
+  },
+  {
+    "year": 2014,
+    "port": "Port of Clark",
+    "shipments": 9658,
+    "total_dutiable_php": 5984213985.0,
+    "total_duties_taxes_php": 243254878.0,
+    "total_fines_php": 0.0
+  },
+  {
+    "year": 2014,
+    "port": "Port of Legaspi",
+    "shipments": 44,
+    "total_dutiable_php": 435551017.0,
+    "total_duties_taxes_php": 49476510.0,
+    "total_fines_php": 0.0
+  },
+  {
+    "year": 2014,
+    "port": "Port of Surigao",
+    "shipments": 7,
+    "total_dutiable_php": 362417817.0,
+    "total_duties_taxes_php": 2719537.0,
+    "total_fines_php": 0.0
+  },
+  {
+    "year": 2015,
+    "port": "Manila Int'l Container Port",
+    "shipments": 739015,
+    "total_dutiable_php": 918024771838.0,
+    "total_duties_taxes_php": 102241110349.0,
+    "total_fines_php": 1907212141.0
+  },
+  {
+    "year": 2015,
+    "port": "Ninoy Aquino Int'l Airport",
+    "shipments": 755777,
+    "total_dutiable_php": 595707062334.0,
+    "total_duties_taxes_php": 27561122941.0,
+    "total_fines_php": 80990446.0
+  },
+  {
+    "year": 2015,
+    "port": "Port of Batangas",
+    "shipments": 28588,
+    "total_dutiable_php": 561481243843.0,
+    "total_duties_taxes_php": 93392978048.0,
+    "total_fines_php": 20048786138.0
+  },
+  {
+    "year": 2015,
+    "port": "Port of Manila",
+    "shipments": 322874,
+    "total_dutiable_php": 445682905549.0,
+    "total_duties_taxes_php": 54810233811.0,
+    "total_fines_php": 1518614046.0
+  },
+  {
+    "year": 2015,
+    "port": "Port of Limay",
+    "shipments": 1441,
+    "total_dutiable_php": 314729923074.0,
+    "total_duties_taxes_php": 41260651961.0,
+    "total_fines_php": 54275.0
+  },
+  {
+    "year": 2015,
+    "port": "Port of Cebu",
+    "shipments": 108801,
+    "total_dutiable_php": 170056346463.0,
+    "total_duties_taxes_php": 16284363267.0,
+    "total_fines_php": 144876510.0
+  },
+  {
+    "year": 2015,
+    "port": "Port of Subic",
+    "shipments": 29183,
+    "total_dutiable_php": 162563414211.0,
+    "total_duties_taxes_php": 21551109026.0,
+    "total_fines_php": 19224245.0
+  },
+  {
+    "year": 2015,
+    "port": "UNSPECIFIED",
+    "shipments": 124101,
+    "total_dutiable_php": 135782818325.0,
+    "total_duties_taxes_php": 0.0,
+    "total_fines_php": 0.0
+  },
+  {
+    "year": 2015,
+    "port": "Port of Davao",
+    "shipments": 47047,
+    "total_dutiable_php": 113035639024.0,
+    "total_duties_taxes_php": 12639814191.0,
+    "total_fines_php": 78797746.0
+  },
+  {
+    "year": 2015,
+    "port": "Port of Cagayan de Oro",
+    "shipments": 20177,
+    "total_dutiable_php": 89338035978.0,
+    "total_duties_taxes_php": 8985553708.0,
+    "total_fines_php": 22778137.0
+  },
+  {
+    "year": 2015,
+    "port": "Port of Clark",
+    "shipments": 57917,
+    "total_dutiable_php": 34880204701.0,
+    "total_duties_taxes_php": 949551104.0,
+    "total_fines_php": 2.0
+  },
+  {
+    "year": 2015,
+    "port": "Port of Iloilo",
+    "shipments": 861,
+    "total_dutiable_php": 25446565203.0,
+    "total_duties_taxes_php": 2838354041.0,
+    "total_fines_php": 22.0
+  },
+  {
+    "year": 2015,
+    "port": "Port of San Fernando",
+    "shipments": 456,
+    "total_dutiable_php": 16050634477.0,
+    "total_duties_taxes_php": 1728359428.0,
+    "total_fines_php": 0.0
+  },
+  {
+    "year": 2015,
+    "port": "Port of Legaspi",
+    "shipments": 77,
+    "total_dutiable_php": 1982578435.0,
+    "total_duties_taxes_php": 325523092.0,
+    "total_fines_php": 59976.0
+  },
+  {
+    "year": 2015,
+    "port": "Port of Surigao",
+    "shipments": 63,
+    "total_dutiable_php": 1515423723.0,
+    "total_duties_taxes_php": 15459519.0,
+    "total_fines_php": 172632.0
+  },
+  {
+    "year": 2016,
+    "port": "Ninoy Aquino Int'l Airport",
+    "shipments": 1295596,
+    "total_dutiable_php": 1487300791057.0,
+    "total_duties_taxes_php": 32412984788.0,
+    "total_fines_php": 56324334.0
+  },
+  {
+    "year": 2016,
+    "port": "Manila Int'l Container Port",
+    "shipments": 975452,
+    "total_dutiable_php": 1238528715989.0,
+    "total_duties_taxes_php": 122367134629.0,
+    "total_fines_php": 1660728178.0
+  },
+  {
+    "year": 2016,
+    "port": "Port of Batangas",
+    "shipments": 40422,
+    "total_dutiable_php": 679619526242.0,
+    "total_duties_taxes_php": 111853151334.0,
+    "total_fines_php": 17570278967.0
+  },
+  {
+    "year": 2016,
+    "port": "Port of Cebu",
+    "shipments": 189936,
+    "total_dutiable_php": 526720185854.0,
+    "total_duties_taxes_php": 20651277882.0,
+    "total_fines_php": 79153207.0
+  },
+  {
+    "year": 2016,
+    "port": "Port of Manila",
+    "shipments": 415942,
+    "total_dutiable_php": 498817256329.0,
+    "total_duties_taxes_php": 57944185792.0,
+    "total_fines_php": 967502479.0
+  },
+  {
+    "year": 2016,
+    "port": "Port of Limay",
+    "shipments": 1313,
+    "total_dutiable_php": 312886300378.0,
+    "total_duties_taxes_php": 41170255385.0,
+    "total_fines_php": 55171.0
+  },
+  {
+    "year": 2016,
+    "port": "Port of Subic",
+    "shipments": 34466,
+    "total_dutiable_php": 149399909737.0,
+    "total_duties_taxes_php": 22519476768.0,
+    "total_fines_php": 8409433.0
+  },
+  {
+    "year": 2016,
+    "port": "Port of Davao",
+    "shipments": 58606,
+    "total_dutiable_php": 126447434876.0,
+    "total_duties_taxes_php": 14354709087.0,
+    "total_fines_php": 17531852.0
+  },
+  {
+    "year": 2016,
+    "port": "Port of Cagayan de Oro",
+    "shipments": 29641,
+    "total_dutiable_php": 109994417561.0,
+    "total_duties_taxes_php": 10517168869.0,
+    "total_fines_php": 4620799.0
+  },
+  {
+    "year": 2016,
+    "port": "Port of Clark",
+    "shipments": 97132,
+    "total_dutiable_php": 49258602786.0,
+    "total_duties_taxes_php": 1124757414.0,
+    "total_fines_php": 0.0
+  },
+  {
+    "year": 2016,
+    "port": "Port of Iloilo",
+    "shipments": 565,
+    "total_dutiable_php": 25748306703.0,
+    "total_duties_taxes_php": 3062531243.0,
+    "total_fines_php": 725.0
+  },
+  {
+    "year": 2016,
+    "port": "Port of San Fernando",
+    "shipments": 1033,
+    "total_dutiable_php": 17870078436.0,
+    "total_duties_taxes_php": 1955639237.0,
+    "total_fines_php": 0.0
+  },
+  {
+    "year": 2016,
+    "port": "Port of Surigao",
+    "shipments": 131,
+    "total_dutiable_php": 3275140612.0,
+    "total_duties_taxes_php": 15190882.0,
+    "total_fines_php": 0.0
+  },
+  {
+    "year": 2016,
+    "port": "Port of Legaspi",
+    "shipments": 86,
+    "total_dutiable_php": 2556878813.0,
+    "total_duties_taxes_php": 159082217.0,
+    "total_fines_php": 0.0
+  },
+  {
+    "year": 2016,
+    "port": "Port of Aparri",
+    "shipments": 47,
+    "total_dutiable_php": 1239642622.0,
+    "total_duties_taxes_php": 83795536.0,
+    "total_fines_php": 8465.0
+  },
+  {
+    "year": 2017,
+    "port": "UNSPECIFIED",
+    "shipments": 1181391,
+    "total_dutiable_php": 1938355952668.0,
+    "total_duties_taxes_php": 168969308271.0,
+    "total_fines_php": 0.0
+  },
+  {
+    "year": 2017,
+    "port": "Ninoy Aquino Int'l Airport",
+    "shipments": 944265,
+    "total_dutiable_php": 1126225504516.0,
+    "total_duties_taxes_php": 22465294486.0,
+    "total_fines_php": 60188979.0
+  },
+  {
+    "year": 2017,
+    "port": "Manila Int'l Container Port",
+    "shipments": 720853,
+    "total_dutiable_php": 932380115192.0,
+    "total_duties_taxes_php": 91736511884.0,
+    "total_fines_php": 2597541311.0
+  },
+  {
+    "year": 2017,
+    "port": "Port of Batangas",
+    "shipments": 31596,
+    "total_dutiable_php": 507899850817.0,
+    "total_duties_taxes_php": 77595917108.0,
+    "total_fines_php": 20849819835.0
+  },
+  {
+    "year": 2017,
+    "port": "Port of Manila",
+    "shipments": 301274,
+    "total_dutiable_php": 382039633409.0,
+    "total_duties_taxes_php": 42536548543.0,
+    "total_fines_php": 1170090541.0
+  },
+  {
+    "year": 2017,
+    "port": "Port of Limay",
+    "shipments": 927,
+    "total_dutiable_php": 266487888762.0,
+    "total_duties_taxes_php": 34418535504.0,
+    "total_fines_php": 110240.0
+  },
+  {
+    "year": 2017,
+    "port": "Port of Cebu",
+    "shipments": 131171,
+    "total_dutiable_php": 213994156826.0,
+    "total_duties_taxes_php": 16571793394.0,
+    "total_fines_php": 229053431.0
+  },
+  {
+    "year": 2017,
+    "port": "Port of Cagayan de Oro",
+    "shipments": 23445,
+    "total_dutiable_php": 121365965959.0,
+    "total_duties_taxes_php": 11867158358.0,
+    "total_fines_php": 4534473.0
+  },
+  {
+    "year": 2017,
+    "port": "Port of Subic",
+    "shipments": 27372,
+    "total_dutiable_php": 117173451612.0,
+    "total_duties_taxes_php": 16344061122.0,
+    "total_fines_php": 3579590.0
+  },
+  {
+    "year": 2017,
+    "port": "Port of Davao",
+    "shipments": 46049,
+    "total_dutiable_php": 115503425509.0,
+    "total_duties_taxes_php": 13046572443.0,
+    "total_fines_php": 28413242.0
+  },
+  {
+    "year": 2017,
+    "port": "Port of Clark",
+    "shipments": 80172,
+    "total_dutiable_php": 59218006774.0,
+    "total_duties_taxes_php": 763756836.0,
+    "total_fines_php": 0.0
+  },
+  {
+    "year": 2017,
+    "port": "Port of Tacloban",
+    "shipments": 378,
+    "total_dutiable_php": 57811057561.0,
+    "total_duties_taxes_php": 212783468.0,
+    "total_fines_php": 0.0
+  },
+  {
+    "year": 2017,
+    "port": "Port of Iloilo",
+    "shipments": 401,
+    "total_dutiable_php": 22833811273.0,
+    "total_duties_taxes_php": 2618396027.0,
+    "total_fines_php": 50824.0
+  },
+  {
+    "year": 2017,
+    "port": "Port of San Fernando",
+    "shipments": 579,
+    "total_dutiable_php": 21576477463.0,
+    "total_duties_taxes_php": 2691580409.0,
+    "total_fines_php": 0.0
+  },
+  {
+    "year": 2017,
+    "port": "Port of Surigao",
+    "shipments": 120,
+    "total_dutiable_php": 3733791158.0,
+    "total_duties_taxes_php": 12486110.0,
+    "total_fines_php": 0.0
+  },
+  {
+    "year": 2018,
+    "port": "UNSPECIFIED",
+    "shipments": 3753118,
+    "total_dutiable_php": 6494395230146.0,
+    "total_duties_taxes_php": 572965225790.0,
+    "total_fines_php": 0.0
+  },
+  {
+    "year": 2019,
+    "port": "UNSPECIFIED",
+    "shipments": 3794763,
+    "total_dutiable_php": 10933685716458.27,
+    "total_duties_taxes_php": 607613538558.0,
+    "total_fines_php": 0.0
+  },
+  {
+    "year": 2020,
+    "port": "UNSPECIFIED",
+    "shipments": 3173563,
+    "total_dutiable_php": 4119516899710.2,
+    "total_duties_taxes_php": 704287038944.36,
+    "total_fines_php": 0.0
+  },
+  {
+    "year": 2021,
+    "port": "UNSPECIFIED",
+    "shipments": 6813301,
+    "total_dutiable_php": 25997988207043.95,
+    "total_duties_taxes_php": 5923287148774.06,
+    "total_fines_php": 0.0
+  },
+  {
+    "year": 2022,
+    "port": "UNSPECIFIED",
+    "shipments": 8031537,
+    "total_dutiable_php": 8379782516847.11,
+    "total_duties_taxes_php": 1304400935050.62,
+    "total_fines_php": 0.0
+  },
+  {
+    "year": 2023,
+    "port": "UNSPECIFIED",
+    "shipments": 8467089,
+    "total_dutiable_php": 7777068744041.39,
+    "total_duties_taxes_php": 1267418962767.7,
+    "total_fines_php": 0.0
+  },
+  {
+    "year": 2024,
+    "port": "UNSPECIFIED",
+    "shipments": 8992137,
+    "total_dutiable_php": 8238271225214.78,
+    "total_duties_taxes_php": 1313850042539.79,
+    "total_fines_php": 0.0
+  },
+  {
+    "year": 2025,
+    "port": "UNSPECIFIED",
+    "shipments": 9430481,
+    "total_dutiable_php": 8569015737898.43,
+    "total_duties_taxes_php": 1345627259142.06,
+    "total_fines_php": 0.0
   }
 ]

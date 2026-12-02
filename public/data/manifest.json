@@ -1,9 +1,10 @@
 {
   "dataset": "bettergovph/open-customs-data",
   "source_url": "https://huggingface.co/datasets/bettergovph/open-customs-data",
+  "schema_version": 2,
   "sha": "9c80d8118aeaccc62d9f52b1adff8c522b4fa5f9",
   "last_modified": "2026-10-26T14:35:12.000Z",
-  "aggregated_at": "2026-12-02T22:46:23.549231+00:00",
+  "aggregated_at": "2026-12-02T23:27:22.454559+00:00",
   "total_rows": 65163468,
   "is_partial": false,
   "years": [
