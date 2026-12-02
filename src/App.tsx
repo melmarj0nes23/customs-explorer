@@ -45,6 +45,18 @@ function readInitialUrlState(): { tab: TabId; year: number; q: string } {
   return { tab, year, q };
 }
 
+async function fetchOptionalJson<T>(url: string, fallback: T): Promise<T> {
+  try {
+    const res = await fetch(url);
+    if (!res.ok) return fallback;
+    const ct = res.headers.get('content-type') ?? '';
+    if (!ct.includes('application/json')) return fallback;
+    return (await res.json()) as T;
+  } catch {
+    return fallback;
+  }
+}
+
 export default function App() {
   const initial = useMemo(() => readInitialUrlState(), []);
 
@@ -87,15 +99,15 @@ export default function App() {
     let cancelled = false;
     async function load() {
       try {
-        const [mRes, yRes, coRes, cmRes, pRes, qRes, chRes, prefRes] = await Promise.all([
+        const [mRes, yRes, coRes, cmRes, pRes, qData, chData, prefData] = await Promise.all([
           fetch('/data/manifest.json'),
           fetch('/data/yearly_summary.json'),
           fetch('/data/top_countries.json'),
           fetch('/data/top_commodities.json'),
           fetch('/data/top_ports.json'),
-          fetch('/data/quarterly_summary.json'),
-          fetch('/data/hs_chapters.json'),
-          fetch('/data/preference_codes.json'),
+          fetchOptionalJson<QuarterlySummary[]>('/data/quarterly_summary.json', []),
+          fetchOptionalJson<HsChapterSummary[]>('/data/hs_chapters.json', []),
+          fetchOptionalJson<PreferenceCodeSummary[]>('/data/preference_codes.json', []),
         ]);
         if (!mRes.ok || !yRes.ok || !coRes.ok || !cmRes.ok || !pRes.ok) {
           throw new Error('Aggregated customs data files not found.');
@@ -107,9 +119,6 @@ export default function App() {
           cmRes.json() as Promise<CommoditySummary[]>,
           pRes.json() as Promise<PortSummary[]>,
         ]);
-        const qData = qRes.ok ? ((await qRes.json()) as QuarterlySummary[]) : [];
-        const chData = chRes.ok ? ((await chRes.json()) as HsChapterSummary[]) : [];
-        const prefData = prefRes.ok ? ((await prefRes.json()) as PreferenceCodeSummary[]) : [];
 
         if (!cancelled) {
           setManifest(mData);
